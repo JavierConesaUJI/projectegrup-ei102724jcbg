@@ -1,0 +1,11 @@
+CREATE TABLE Ofrece (
+    codCompeticion  VARCHAR(20),
+    dniVoluntario   VARCHAR(20),
+
+    CONSTRAINT calt_ofrece_competicion FOREIGN KEY (codCompeticion)
+        REFERENCES Competicion(cod)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT calt_ofrece_voluntario FOREIGN KEY (dniVoluntario)
+        REFERENCES Voluntario(dni)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);

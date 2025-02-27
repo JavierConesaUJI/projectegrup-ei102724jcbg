@@ -1,0 +1,15 @@
+CREATE TABLE RegistroTiempo (
+    cod             VARCHAR(20),
+    tiempo          TIME,
+    comentarios     VARCHAR(200),
+    codPuntoControl VARCHAR(20),
+    codInscripcion  VARCHAR(20),
+
+    CONSTRAINT cp_registrotiempo PRIMARY KEY (cod),
+    CONSTRAINT calt_registrotiempo_puntocontrol FOREIGN KEY (codPuntoControl)
+        REFERENCES PuntoControl(cod)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT calt_registrotiempo_inscripcion FOREIGN KEY (codInscripcion)
+        REFERENCES Inscripcion(cod)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
