@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestionar participante s</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<h1>Lista de participantes</h1>
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Dni</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Categoria</th>
+        <th>Fecha de nacimiento</th>
+        <th>Email</th>
+        <th>Método de pago</th>
+        <th></th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="participante : ${participantes}">
+        <td th:text="${participante.dni}"></td>
+        <td th:text="${participante.nombre}"></td>
+        <td th:text="${participante.apellido}"></td>
+        <td th:text="${participante.categoria}"></td>
+        <td th:text="${participante.fechaNacimiento}"></td>
+        <td th:text="${participante.email}"></td>
+        <td th:text="${participante.metodoDePago}"></td>
+        <td><a class="btn btn-warning" th:href="@{/participante/update/{dni}(dni=${participante.dni})}">Edita</a>
+        </td>
+        <td><a class="btn btn-danger" th:href="@{/participante/delete/{dni}(dni=${participante.dni})}">Borra</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a class="btn btn-success" href="add">Añade participante</a>
+<br><br>
+<a class="btn btn-info" href="/">Volver</a>
+</body>
+</html>
