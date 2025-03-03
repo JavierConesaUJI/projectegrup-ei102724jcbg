@@ -1,0 +1,66 @@
+package es.uji.ei1027.project.dao;
+
+import es.uji.ei1027.project.model.Carrera;
+import es.uji.ei1027.project.model.Participante;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import java.util.ArrayList;
+import java.util.List;
+
+@Repository
+public class CarreraDao {
+    private static final Logger log = LoggerFactory.getLogger( CarreraDao.class);
+    private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    public void setDataSource(DataSource dataSource) {
+        jdbcTemplate = new JdbcTemplate(dataSource);
+    }
+
+    public void addCarrera(Carrera carrera) {
+        jdbcTemplate.update("INSERT INTO Carrera VALUES(?, ?, ?, ?, ?, ?, ?)",
+                carrera.getCod(), carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion());
+    }
+    public void deleteCarrera(Carrera carrera) {
+        jdbcTemplate.update("DELETE FROM Carrera WHERE cod=?", carrera.getCod());
+    }
+
+    public void deleteCarrera(String cod) {
+        jdbcTemplate.update("DELETE FROM Carrera WHERE dni=?", cod);
+    }
+
+
+    public void updateCarrera(Carrera carrera) {
+        jdbcTemplate.update("UPDATE Participante SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, codcompeticion=? WHERE cod=?",
+                carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion(), carrera.getCod());
+    }
+
+    public Carrera getCarrera(String codCarrera) {
+        try {
+            return jdbcTemplate.queryForObject("SELECT * FROM Carrera WHERE cod=?",
+                    new CarreraRowMapper(),
+                    codCarrera);
+        }
+        catch(EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
+    public List<Carrera> getCarrera() {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Carrera",
+                    new CarreraRowMapper());
+        }
+        catch(EmptyResultDataAccessException e) {
+            return new ArrayList<Carrera>();
+        }
+
+    }
+
+}
