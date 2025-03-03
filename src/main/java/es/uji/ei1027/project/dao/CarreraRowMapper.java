@@ -1,12 +1,11 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Carrera;
-import es.uji.ei1027.project.model.Promotor;
 import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Date;
+
 
 public class CarreraRowMapper implements RowMapper<Carrera> {
     public Carrera mapRow(ResultSet rs, int rowNum) throws SQLException {
