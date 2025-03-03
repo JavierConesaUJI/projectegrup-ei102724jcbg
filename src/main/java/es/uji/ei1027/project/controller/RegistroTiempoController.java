@@ -1,0 +1,64 @@
+package es.uji.ei1027.project.controller;
+
+import es.uji.ei1027.project.dao.RegistroTiempoDao;
+import es.uji.ei1027.project.model.RegistroTiempo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/registroTiempo")
+public class RegistroTiempoController {
+
+    private RegistroTiempoDao registroTiempoDao;
+
+    @Autowired
+    public void setRegistroTiempoDao(RegistroTiempoDao registroTiempoDao) {
+        this.registroTiempoDao = registroTiempoDao;
+    }
+
+    @RequestMapping("/list")
+    public String listRegistrosTiempo(Model model) {
+        model.addAttribute("registrosTiempo", registroTiempoDao.getRegistrosTiempo());
+        return "registroTiempo/list";
+    }
+
+    @RequestMapping(value="/add")
+    public String addRegistroTiempo(Model model) {
+        model.addAttribute("registroTiempo", new RegistroTiempo());
+        return "registroTiempo/add";
+    }
+
+    @RequestMapping(value="/add", method= RequestMethod.POST)
+    public String processAddSubmit(@ModelAttribute("registroTiempo") RegistroTiempo registro,
+                                   BindingResult bindingResult) {
+        if (bindingResult.hasErrors())
+            return "registroTiempo/add";
+        registroTiempoDao.addRegistroTiempo(registro);
+        return "redirect:list";
+    }
+
+    @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
+    public String editRegistroTiempo(Model model, @PathVariable String cod) {
+        model.addAttribute("registroTiempo", registroTiempoDao.getRegistroTiempo(cod));
+        return "registroTiempo/update";
+    }
+
+    @RequestMapping(value="/update", method = RequestMethod.POST)
+    public String processUpdateSubmit(
+            @ModelAttribute("registroTiempo") RegistroTiempo registro,
+            BindingResult bindingResult) {
+        if (bindingResult.hasErrors())
+            return "registroTiempo/update";
+        registroTiempoDao.updateRegistroTiempo(registro);
+        return "redirect:list";
+    }
+
+    @RequestMapping(value="/delete/{cod}")
+    public String processDelete(@PathVariable String cod) {
+        registroTiempoDao.deleteRegistroTiempo(cod);
+        return "redirect:../list";
+    }
+}
