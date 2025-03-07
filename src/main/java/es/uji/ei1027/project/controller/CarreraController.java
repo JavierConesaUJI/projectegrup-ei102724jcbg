@@ -1,6 +1,4 @@
 package es.uji.ei1027.project.controller;
-
-
 import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.model.Participante;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,15 +32,15 @@ public class CarreraController {
 
     @RequestMapping(value="/add")
     public String addCarrera(Model model) {
-        model.addAttribute("participante", new Participante());
-        return "participante/add";
+        model.addAttribute("carrera", new Participante());
+        return "carrera/add";
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
-            return "participante/add";
+            return "carrera/add";
         carreraDao.addCarrera(carrera);
         return "redirect:list";
     }

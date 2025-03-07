@@ -1,0 +1,50 @@
+package es.uji.ei1027.project.dao;
+
+import es.uji.ei1027.project.model.Asignan;
+import es.uji.ei1027.project.model.Club;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import java.util.ArrayList;
+import java.util.List;
+
+
+@Repository
+public class AsignanDao {
+    private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    public void setDataSource(DataSource dataSource) {
+        this.jdbcTemplate = new JdbcTemplate(dataSource);
+    }
+
+    public void addAsignan(Asignan asignan) {
+        jdbcTemplate.update("INSERT INTO Asignan (dniVoluntario, codPuntoControl) VALUES(?, ?)",
+                asignan.getDniVoluntario(), asignan.getCodPuntoControl(););
+    }
+
+    public void deleteAsignan(String dniVoluntario, String codPuntoControl) {
+        jdbcTemplate.update("DELETE FROM Asignan WHERE dniVoluntario=? AND codPuntoControl=?",
+               dniVoluntario, codPuntoControl);
+    }
+    public Asignan getAsignan(String dniVoluntario, String codPuntoControl) {
+        try {
+            return jdbcTemplate.queryForObject("SELECT * FROM Asignan WHERE dniVoluntario=? AND codPuntoControl=?",
+                    new AsignanRowMapper(), dniVoluntario, codPuntoControl);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
+    public List<Asignan> getAsignan() {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Asignan",
+                    new AsignanRowMapper());
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+}
