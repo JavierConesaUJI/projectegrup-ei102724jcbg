@@ -8,6 +8,7 @@ import java.sql.SQLException;
 
 
 public class CarreraRowMapper implements RowMapper<Carrera> {
+    @Override
     public Carrera mapRow(ResultSet rs, int rowNum) throws SQLException {
         Carrera Carrera = new Carrera();
         Carrera.setCod(rs.getString("cod"));
