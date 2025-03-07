@@ -10,5 +10,5 @@ CREATE TABLE Carrera (
     CONSTRAINT cp_carrera PRIMARY KEY (cod),
     CONSTRAINT calt_carrera FOREIGN KEY(codCompeticion)
             REFERENCES Competicion(cod)
-            ON DELETE CASCADE ON UPDATE CASCADE
+            ON DELETE RESTRICT ON UPDATE CASCADE
 );

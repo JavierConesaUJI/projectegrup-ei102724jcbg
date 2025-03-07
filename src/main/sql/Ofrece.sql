@@ -4,8 +4,8 @@ CREATE TABLE Ofrece (
 
     CONSTRAINT calt_ofrece_competicion FOREIGN KEY (codCompeticion)
         REFERENCES Competicion(cod)
-        ON DELETE CASCADE ON UPDATE CASCADE,
+        ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT calt_ofrece_voluntario FOREIGN KEY (dniVoluntario)
         REFERENCES Voluntario(dni)
-        ON DELETE CASCADE ON UPDATE CASCADE
+        ON DELETE RESTRICT ON UPDATE CASCADE
 );

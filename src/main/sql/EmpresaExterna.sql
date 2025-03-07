@@ -7,5 +7,5 @@ CREATE TABLE EmpresaExterna(
 
     CONSTRAINT calt_empresaexterna_promotor FOREIGN KEY (dniPromotor)
             REFERENCES Promotor(dni)
-            ON DELETE CASCADE ON UPDATE CASCADE
+            ON DELETE RESTRICT ON UPDATE CASCADE
 );

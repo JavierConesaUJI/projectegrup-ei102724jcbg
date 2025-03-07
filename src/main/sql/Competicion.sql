@@ -10,6 +10,6 @@ CREATE TABLE Competicion (
     CONSTRAINT cp_competicion PRIMARY KEY (cod),
     CONSTRAINT calt_competicion FOREIGN KEY (dniPromotor)
         REFERENCES Promotor(dni),
-    ON DELETE CASCADE,
+    ON DELETE RESTRICT,
     ON UPDATE CASCADE
 );

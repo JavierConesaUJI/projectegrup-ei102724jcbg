@@ -11,6 +11,6 @@ CREATE TABLE SolicitudPrevia (
     CONSTRAINT cp_solicitudprevia PRIMARY KEY (id),
     CONSTRAINT calt_solicitudprevia FOREIGN KEY (dniPromotor)
         REFERENCES Promotor(dni),
-    ON DELETE CASCADE,
+    ON DELETE RESTRICT,
     ON UPDATE CASCADE
 );

@@ -8,8 +8,8 @@ CREATE TABLE RegistroTiempo (
     CONSTRAINT cp_registrotiempo PRIMARY KEY (cod),
     CONSTRAINT calt_registrotiempo_puntocontrol FOREIGN KEY (codPuntoControl)
         REFERENCES PuntoControl(cod)
-        ON DELETE CASCADE ON UPDATE CASCADE,
+        ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT calt_registrotiempo_inscripcion FOREIGN KEY (codInscripcion)
         REFERENCES Inscripcion(cod)
-        ON DELETE CASCADE ON UPDATE CASCADE
+        ON DELETE RESTRICT ON UPDATE CASCADE
 );
