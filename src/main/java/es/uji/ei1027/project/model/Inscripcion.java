@@ -1,10 +1,11 @@
 package es.uji.ei1027.project.model;
 
 import java.sql.Time;
+import java.util.Date;
 
 public class Inscripcion {
     private String cod;
-    private Time hora;
+    private Date hora;
     private String codCarrera;
     private String dniParticipante;
 
@@ -19,11 +20,11 @@ public class Inscripcion {
         this.cod = cod;
     }
 
-    public Time getHora() {
+    public Date getHora() {
         return hora;
     }
 
-    public void setHora(Time hora) {
+    public void setHora(Date hora) {
         this.hora = hora;
     }
 

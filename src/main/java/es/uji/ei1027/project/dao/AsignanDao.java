@@ -23,7 +23,7 @@ public class AsignanDao {
 
     public void addAsignan(Asignan asignan) {
         jdbcTemplate.update("INSERT INTO Asignan (dniVoluntario, codPuntoControl) VALUES(?, ?)",
-                asignan.getDniVoluntario(), asignan.getCodPuntoControl(););
+                asignan.getDniVoluntario(), asignan.getCodPuntoControl());
     }
 
     public void deleteAsignan(String dniVoluntario, String codPuntoControl) {
