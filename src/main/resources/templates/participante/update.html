@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Modificar un participante</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body>
+<h2>Modifica participante</h2>
+<form action="#" th:action="@{/participante/update}"
+      th:object="${participante}" method="post">
+  <table>
+    <tr>
+      <td><label>Nombre</label></td>
+      <td><input type="text" th:field="*{nombre}" /></td>
+    </tr>
+    <tr>
+      <td><label>Apellido</label></td>
+      <td><input type="text" th:field="*{apellido}" /></td>
+    </tr>
+    <tr>
+      <td><label>Categoria</label></td>
+      <td><input type="text" th:field="*{categoria}" /></td>
+    </tr>
+    <tr>
+      <td><label>Fecha de nacimiento</label></td>
+      <td><input type="date" th:field="*{fechaNacimiento}" /></td>
+    </tr>
+    <tr>
+      <td><label>Email</label></td>
+      <td><input type="text" th:field="*{email}" /></td>
+    </tr>
+    <tr>
+      <td><label>Método de pago</label></td>
+      <td><input type="text" th:field="*{metodoDePago}" /></td>
+    </tr>
+    <tr>
+      <td colspan="2"><input type="submit" value="Modificar participante" /></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>

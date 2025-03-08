@@ -1,6 +1,6 @@
 package es.uji.ei1027.project.model;
 
-import java.util.Date;
+import java.sql.Date;
 
 public class Participante {
     private String dni;

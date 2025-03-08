@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Gestionar participante s</title>
+    <title>Gestionar participantes</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
@@ -30,14 +30,14 @@
         <td th:text="${participante.fechaNacimiento}"></td>
         <td th:text="${participante.email}"></td>
         <td th:text="${participante.metodoDePago}"></td>
-        <td><a class="btn btn-warning" th:href="@{/participante/update/{dni}(dni=${participante.dni})}">Edita</a>
+        <td><a class="btn btn-warning" th:href="@{/participante/update/{dni}(dni=${participante.dni})}">Editar</a>
         </td>
-        <td><a class="btn btn-danger" th:href="@{/participante/delete/{dni}(dni=${participante.dni})}">Borra</a>
+        <td><a class="btn btn-danger" th:href="@{/participante/delete/{dni}(dni=${participante.dni})}">Borrar</a>
         </td>
     </tr>
     </tbody>
 </table>
-<a class="btn btn-success" href="add">Añade participante</a>
+<a class="btn btn-success" href="add">Añadir participante</a>
 <br><br>
 <a class="btn btn-info" href="/">Volver</a>
 </body>

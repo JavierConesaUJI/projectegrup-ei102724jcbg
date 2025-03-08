@@ -25,31 +25,31 @@ public class ParticipanteDao {
 
     /* Afegeix el participante a la base de dades */
     public void addParticipante(Participante participante) {
-        jdbcTemplate.update("INSERT INTO Participante VALUES(?, ?, ?, ?, ?, ?, ?)",
+        jdbcTemplate.update("INSERT INTO participante VALUES(?, ?, ?, ?, ?, ?, ?)",
                 participante.getDni(), participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago());
     }
 
     /* Esborra el Participante de la base de dades */
-    public void deleteParticipante(Participante Participante) {
-        jdbcTemplate.update("DELETE FROM Participante WHERE dni=?", Participante.getDni());
+    public void deleteParticipante(Participante participante) {
+        jdbcTemplate.update("DELETE FROM participante WHERE dni=?", participante.getDni());
     }
     /* Esborra el Participante de la base de dades */
     public void deleteParticipante(String dni) {
-        jdbcTemplate.update("DELETE FROM Participante WHERE dni=?", dni);
+        jdbcTemplate.update("DELETE FROM participante WHERE dni=?", dni);
     }
 
     /* Actualitza els atributs del Participante */
-    public void updateParticipante(Participante Participante) {
-        jdbcTemplate.update("UPDATE Participante SET nom=?, apellido=?, categoria=?, fechaNacimiento=?, email=?, metodoDePago=? WHERE dni=?",
-                Participante.getNombre(), Participante.getApellido(), Participante.getCategoria(), Participante.getFechaNacimiento(), Participante.getEmail(), Participante.getMetodoDePago(), Participante.getDni());
+    public void updateParticipante(Participante participante) {
+        jdbcTemplate.update("UPDATE participante SET nombre=?, apellido=?, categoria=?, fechaNacimiento=?, email=?, metodoDePago=? WHERE dni=?",
+                participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getDni());
     }
 
     /* Obté el Participante amb el dni donat. Torna null si no existeix. */
-    public Participante getParticipante(String dniParticipante) {
+    public Participante getParticipante(String dni) {
         try {
-            return jdbcTemplate.queryForObject("SELECT * FROM Participante WHERE dni=?",
+            return jdbcTemplate.queryForObject("SELECT * FROM participante WHERE dni=?",
                     new ParticipanteRowMapper(),
-                    dniParticipante);
+                    dni);
         }
         catch(EmptyResultDataAccessException e) {
             return null;
@@ -59,7 +59,7 @@ public class ParticipanteDao {
     /* Obté tots els Participantes. Torna una llista buida si no n'hi ha cap. */
     public List<Participante> getParticipantes() {
         try {
-            return jdbcTemplate.query("SELECT * FROM Participante",
+            return jdbcTemplate.query("SELECT * FROM participante",
                     new ParticipanteRowMapper());
         }
         catch(EmptyResultDataAccessException e) {

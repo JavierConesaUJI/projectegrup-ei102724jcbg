@@ -5,7 +5,7 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Date;
+import java.sql.Date;
 
 public class ParticipanteRowMapper implements RowMapper<Participante> {
     public Participante mapRow(ResultSet rs, int rowNum) throws SQLException {

@@ -5,5 +5,5 @@ CREATE TABLE Voluntario (
     email           VARCHAR(50),
     disponibilidad  VARCHAR(100),
 
-    CONSTRAINT cp_voluntario PRIMARY KEY (dni),
+    CONSTRAINT cp_voluntario PRIMARY KEY (dni)
 );
