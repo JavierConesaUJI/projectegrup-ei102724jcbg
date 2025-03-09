@@ -1,5 +1,6 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.PuntoControlDao;
 import es.uji.ei1027.project.model.PuntoControl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -11,10 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
 @Controller
-@RequestMapping("puntoControl")
+@RequestMapping("/puntoControl")
 public class PuntoControlController {
 
-    private puntoControlDao puntoControlDao;
+    private PuntoControlDao puntoControlDao;
 
     @Autowired
     public void setPuntoControlDao(PuntoControlDao puntoControlDao){
@@ -35,7 +36,7 @@ public class PuntoControlController {
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("puntoControl") PuntoControl puntoControl,
-                                   BindingResult result, BindingResult bindingResult){
+                                   BindingResult bindingResult){
         if(bindingResult.hasErrors()){
             return "puntoControl/add";
         }

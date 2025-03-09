@@ -17,34 +17,34 @@ public class ParticipanteDao {
     private static final Logger log = LoggerFactory.getLogger(ParticipanteDao.class);
     private JdbcTemplate jdbcTemplate;
 
-    // Obté el jdbcTemplate a partir del Data Source
+    // Obtiene el jdbcTemplate a partir del Data Source
     @Autowired
     public void setDataSource(DataSource dataSource) {
         jdbcTemplate = new JdbcTemplate(dataSource);
     }
 
-    /* Afegeix el participante a la base de dades */
+    /* Añade el participante a la base de datos */
     public void addParticipante(Participante participante) {
         jdbcTemplate.update("INSERT INTO participante VALUES(?, ?, ?, ?, ?, ?, ?)",
                 participante.getDni(), participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago());
     }
 
-    /* Esborra el Participante de la base de dades */
+    /* Borra el Participante de la base de datos */
     public void deleteParticipante(Participante participante) {
         jdbcTemplate.update("DELETE FROM participante WHERE dni=?", participante.getDni());
     }
-    /* Esborra el Participante de la base de dades */
+    /* Borra el Participante de la base de datos */
     public void deleteParticipante(String dni) {
         jdbcTemplate.update("DELETE FROM participante WHERE dni=?", dni);
     }
 
-    /* Actualitza els atributs del Participante */
+    /* Actualiza los atributos del Participante */
     public void updateParticipante(Participante participante) {
         jdbcTemplate.update("UPDATE participante SET nombre=?, apellido=?, categoria=?, fechaNacimiento=?, email=?, metodoDePago=? WHERE dni=?",
                 participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getDni());
     }
 
-    /* Obté el Participante amb el dni donat. Torna null si no existeix. */
+    /* Obtiene el Participante con el dni dado. Devuelve null si no existe. */
     public Participante getParticipante(String dni) {
         try {
             return jdbcTemplate.queryForObject("SELECT * FROM participante WHERE dni=?",
@@ -56,7 +56,7 @@ public class ParticipanteDao {
         }
     }
 
-    /* Obté tots els Participantes. Torna una llista buida si no n'hi ha cap. */
+    /* Obtiene todos los Participantes. Devuelve una lista vacía si no hay ninguno. */
     public List<Participante> getParticipantes() {
         try {
             return jdbcTemplate.query("SELECT * FROM participante",

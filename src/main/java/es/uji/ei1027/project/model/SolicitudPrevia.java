@@ -1,12 +1,12 @@
 package es.uji.ei1027.project.model;
 
-import java.time.LocalDate;
+import java.sql.Date;
 
 public class SolicitudPrevia {
     private String id;
     private String nombre;
     private String estadoSolicitud;
-    private LocalDate fechaAprobacion;
+    private Date fechaAprobacion;
     private String motivo;
     private String personaContacto;
     private String mailEmpresaContacto;
@@ -15,7 +15,7 @@ public class SolicitudPrevia {
     public SolicitudPrevia() {
     }
 
-    public SolicitudPrevia(String id, String nombre, String estadoSolicitud, LocalDate fechaAprobacion,
+    public SolicitudPrevia(String id, String nombre, String estadoSolicitud, Date fechaAprobacion,
                            String motivo, String personaContacto, String mailEmpresaContacto, String dniPromotor) {
         this.id = id;
         this.nombre = nombre;
@@ -36,8 +36,8 @@ public class SolicitudPrevia {
     public String getEstadoSolicitud() { return estadoSolicitud; }
     public void setEstadoSolicitud(String estadoSolicitud) { this.estadoSolicitud = estadoSolicitud; }
 
-    public LocalDate getFechaAprobacion() { return fechaAprobacion; }
-    public void setFechaAprobacion(LocalDate fechaAprobacion) { this.fechaAprobacion = fechaAprobacion; }
+    public Date getFechaAprobacion() { return fechaAprobacion; }
+    public void setFechaAprobacion(Date fechaAprobacion) { this.fechaAprobacion = fechaAprobacion; }
 
     public String getMotivo() { return motivo; }
     public void setMotivo(String motivo) { this.motivo = motivo; }

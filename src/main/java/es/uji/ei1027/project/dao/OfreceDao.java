@@ -1,7 +1,6 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Ofrece;
-import es.uji.ei1027.project.model.Promotor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;

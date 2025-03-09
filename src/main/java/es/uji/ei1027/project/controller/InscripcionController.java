@@ -1,9 +1,7 @@
 package es.uji.ei1027.project.controller;
 
 
-import es.uji.ei1027.project.dao.FichaClubDao;
 import es.uji.ei1027.project.dao.InscripcionDao;
-import es.uji.ei1027.project.model.FichaClub;
 import es.uji.ei1027.project.model.Inscripcion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

@@ -21,7 +21,7 @@ public class ParticipanteController {
         this.participanteDao=participanteDao;
     }
 
-    // Operacions: Crear, llistar, actualitzar, esborrar
+    // Operaciones: Crear, listar, actualizar, borrar
 
     @RequestMapping("/list")
     public String listParticipantes(Model model) {

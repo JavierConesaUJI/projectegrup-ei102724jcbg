@@ -2,7 +2,6 @@ package es.uji.ei1027.project.controller;
 
 
 import es.uji.ei1027.project.dao.PromotorDao;
-import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.model.Promotor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

@@ -3,7 +3,6 @@ package es.uji.ei1027.project.controller;
 
 
 import es.uji.ei1027.project.dao.CompeticionDao;
-import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.Competicion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

@@ -1,7 +1,6 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Carrera;
-import es.uji.ei1027.project.model.Participante;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +36,7 @@ public class CarreraDao {
 
 
     public void updateCarrera(Carrera carrera) {
-        jdbcTemplate.update("UPDATE Participante SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, codcompeticion=? WHERE cod=?",
+        jdbcTemplate.update("UPDATE Participante SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, codCompeticion=? WHERE cod=?",
                 carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion(), carrera.getCod());
     }
 

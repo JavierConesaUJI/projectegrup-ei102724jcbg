@@ -1,7 +1,6 @@
 package es.uji.ei1027.project.dao;
 
 
-import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.Competicion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;

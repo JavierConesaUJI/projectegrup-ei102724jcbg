@@ -1,17 +1,17 @@
 package es.uji.ei1027.project.model;
 
-import java.time.LocalDate;
+import java.sql.Date;
 
 public class FichaClub {
     private String id;
-    private LocalDate validezFecha;
+    private Date validezFecha;
     private String dniParticipante;
     private String cifClub;
 
     public FichaClub() {
     }
 
-    public FichaClub(String id, LocalDate validezFecha, String dniParticipante, String cifClub) {
+    public FichaClub(String id, Date validezFecha, String dniParticipante, String cifClub) {
         this.id = id;
         this.validezFecha = validezFecha;
         this.dniParticipante = dniParticipante;
@@ -26,11 +26,11 @@ public class FichaClub {
         this.id = id;
     }
 
-    public LocalDate getValidezFecha() {
+    public Date getValidezFecha() {
         return validezFecha;
     }
 
-    public void setValidezFecha(LocalDate validezFecha) {
+    public void setValidezFecha(Date validezFecha) {
         this.validezFecha = validezFecha;
     }
 

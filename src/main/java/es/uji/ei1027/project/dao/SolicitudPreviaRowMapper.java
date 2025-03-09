@@ -5,7 +5,7 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
+import java.sql.Date;
 
 public class SolicitudPreviaRowMapper implements RowMapper<SolicitudPrevia> {
     @Override
@@ -14,7 +14,7 @@ public class SolicitudPreviaRowMapper implements RowMapper<SolicitudPrevia> {
         solicitud.setId(rs.getString("id"));
         solicitud.setNombre(rs.getString("nombre"));
         solicitud.setEstadoSolicitud(rs.getString("estadoSolicitud"));
-        solicitud.setFechaAprobacion(rs.getDate("fechaAprobacion") != null ? rs.getDate("fechaAprobacion").toLocalDate() : null);
+        solicitud.setFechaAprobacion(rs.getObject("fechaAprobacion") != null ? rs.getObject("fechaAprobacion", Date.class) : null);
         solicitud.setMotivo(rs.getString("motivo"));
         solicitud.setPersonaContacto(rs.getString("personaContacto"));
         solicitud.setMailEmpresaContacto(rs.getString("mailEmpresaContacto"));

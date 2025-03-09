@@ -1,13 +1,12 @@
 package es.uji.ei1027.project.dao;
 
 
-import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.Competicion;
 import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Date;
+import java.sql.Date;
 
 public class CompeticionRowMapper implements RowMapper<Competicion> {
     @Override

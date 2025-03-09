@@ -1,7 +1,6 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Aportacion;
-import es.uji.ei1027.project.model.Carrera;
 import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
@@ -11,7 +10,7 @@ public class AportacionRowMapper implements RowMapper<Aportacion>{
     @Override
     public Aportacion mapRow(ResultSet rs, int rowNum) throws SQLException {
         Aportacion aportacion = new Aportacion();
-        aportacion.setCodCompeticion(rs.getString("codCompetion"));
+        aportacion.setCodCompeticion(rs.getString("codCompeticion"));
         aportacion.setCodSponsor(rs.getString("codSponsor"));
         return aportacion;
     }

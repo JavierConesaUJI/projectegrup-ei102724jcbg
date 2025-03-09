@@ -12,6 +12,10 @@
       th:object="${participante}" method="post">
   <table>
     <tr>
+      <td><label>Dni</label></td>
+      <td><input type="text" th:field="*{dni}" /></td>
+    </tr>
+    <tr>
       <td><label>Nombre</label></td>
       <td><input type="text" th:field="*{nombre}" /></td>
     </tr>

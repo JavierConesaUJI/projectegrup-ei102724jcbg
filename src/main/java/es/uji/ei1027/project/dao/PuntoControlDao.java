@@ -1,15 +1,16 @@
 package es.uji.ei1027.project.dao;
 
-import es.uji.ei1027.project.model.Promotor;
 import es.uji.ei1027.project.model.PuntoControl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class PuntoControlDao {
 
     private JdbcTemplate jdbcTemplate;
