@@ -1,0 +1,51 @@
+body {
+    font-family: 'Inter';
+}
+
+header {
+    background-color: white;
+}
+
+header img {
+    height: 100px;
+    margin-left: 50px;
+    margin-top: 10px;
+}
+
+.logo {
+    display: flex;
+    padding: 20px;
+}
+
+.contenido {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin: auto;
+    padding-top: 70px;
+}
+
+.accesos {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenido a {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.imagen {
+    width: 50%;
+    object-fit: cover;
+    padding: 20px;
+}
+
+.imagen img {
+    width: 100%;
+    border-radius: 8px;
+    justify-content: center;
+}
+
