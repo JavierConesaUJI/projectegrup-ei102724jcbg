@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Crear nuevo voluntario</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body>
+<h2>Nuevo voluntario</h2>
+<form action="#" th:action="@{/voluntario/add}"
+      th:object="${voluntario}" method="post">
+    <table>
+        <tr>
+            <td><label>Dni</label></td>
+            <td><input type="text" th:field="*{dni}" /></td>
+        </tr>
+        <tr>
+            <td><label>Nombre</label></td>
+            <td><input type="text" th:field="*{nombre}" /></td>
+        </tr>
+        <tr>
+            <td><label>Apellido</label></td>
+            <td><input type="text" th:field="*{apellido}" /></td>
+        </tr>
+        <tr>
+            <td><label>Email</label></td>
+            <td><input type="text" th:field="*{email}" /></td>
+        </tr>
+        <tr>
+            <td><label>Disponibilidad</label></td>
+            <td><input type="text" th:field="*{disponibilidad}" /></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input type="submit" value="Añadir voluntario" /></td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>
