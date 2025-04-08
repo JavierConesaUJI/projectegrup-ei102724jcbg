@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Excepción</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css"
+          href="/css/bootstrap.css"
+          th:href="@{/css/bootstrap.css}"/>
+    <link rel="stylesheet"       href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body>
+<div class="container">
+    <div class="alert"
+         th:classappend="${#strings.equals(errorName, 'Error inesperado')} ?
+                         'alert-warning' : 'alert-info'">
+        <h3 th:text="${errorName}"></h3>
+        <p th:text="${message}"></p>
+        <hr>
+        <a href="/" class="btn"
+           th:classappend="${#strings.equals(errorName, 'Error inesperado')} ?
+             'btn-warning' : 'btn-info'" th:align="left">Volver al inicio</a>
+    </div>
+</div>
+</body>
+</html>

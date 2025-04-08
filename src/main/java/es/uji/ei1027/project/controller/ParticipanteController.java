@@ -1,6 +1,7 @@
 package es.uji.ei1027.project.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -40,7 +41,13 @@ public class ParticipanteController {
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "participante/add";
-        participanteDao.addParticipante(participante);
+        try {
+            participanteDao.addParticipante(participante);
+        }catch (DuplicateKeyException e){
+            throw new ProjectException(
+                    "Ya existe el participante " + participante.getNombre() + " con dni "
+                    + participante.getDni(), "Clave duplicada");
+        }
         return "redirect:list";
     }
 
