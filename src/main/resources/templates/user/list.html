@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de usuarios del sistema</title>
+    <meta charset="UTF-8"/>
+    <!-- Añadimos una hoja de estilos (Bootstrap) -->
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/latest/css/bootstrap.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/natacio.css"
+          th:href="@{/styles/style.css}"/>
+</head>
+
+<body>
+<h1>Lista de usuarios del sistema</h1>
+<div th:replace="fragments/logininfo" ></div>
+<div th:replace="fragments/nav" ></div>
+<div th:if="${#lists.isEmpty(users)}">
+    No hay usuarios
+</div>
+<table th:unless="${#lists.isEmpty(users)}"  class="table table-condensed">
+    <thead>
+    <tr>
+        <th>Nombre de usuario</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="user: ${users}">
+        <td th:text="${user.username}"></td>
+    </tr>
+    </tbody>
+</table>
+<a href="/" class="btn btn-primary" role="button">Volver</a>
+</body>
+</html>
