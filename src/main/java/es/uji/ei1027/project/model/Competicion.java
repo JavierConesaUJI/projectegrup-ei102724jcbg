@@ -1,12 +1,16 @@
 package es.uji.ei1027.project.model;
 
 import java.util.Date;
+import org.springframework.format.annotation.DateTimeFormat;
+
 
 public class Competicion {
     private String cod;
     private String nombre;
     private String localizacion;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date fechaInicio;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date fechaFin;
     private double tasaDeRegistro;
     private String dniPromotor;

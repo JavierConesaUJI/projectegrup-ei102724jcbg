@@ -25,14 +25,14 @@ public class CompeticionController {
 
     @RequestMapping("/list")
     public String listCompeticiones(Model model) {
-        model.addAttribute("competiciones", competicionDao.getCompeticion());
-        return "competiciones/list";
+        model.addAttribute("competicion", competicionDao.getCompeticion());
+        return "competicion/list";
     }
 
     @RequestMapping(value="/add")
     public String addCompeticiones(Model model) {
         model.addAttribute("competicion", new Competicion());
-        return "competiciones/add";
+        return "competicion/add";
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)

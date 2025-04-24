@@ -1,4 +1,4 @@
-package es.uji.ei1027.clubesportiu.controller;
+package es.uji.ei1027.project.controller;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -7,8 +7,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import es.uji.ei1027.clubesportiu.dao.UserDao;
-import es.uji.ei1027.clubesportiu.model.UserDetails;
+import es.uji.ei1027.project.dao.UserDao;
+import es.uji.ei1027.project.model.UserDetails;
 
 @Controller
 @RequestMapping("/user")
