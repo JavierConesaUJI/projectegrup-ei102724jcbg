@@ -30,19 +30,13 @@ public class CarreraController {
         return "carrera/list";
     }
 
-    @RequestMapping(value="/add")
-    public String addCarrera(Model model) {
-        model.addAttribute("carrera", new Participante());
-        return "carrera/add";
-    }
-
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "carrera/add";
         carreraDao.addCarrera(carrera);
-        return "redirect:list";
+        return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
 
     @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
@@ -58,13 +52,38 @@ public class CarreraController {
         if (bindingResult.hasErrors())
             return "carrera/update";
         carreraDao.updateCarrera(carrera);
-        return "redirect:list";
+        return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
 
     @RequestMapping(value="/delete/{cod}")
     public String processDelete(@PathVariable String cod) {
-        carreraDao.deleteCarrera(cod);
-        return "redirect:../list";
+        Carrera carrera = carreraDao.getCarrera(cod);
+        if (carrera != null) {
+            carreraDao.deleteCarrera(cod);
+            return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
+        } else {
+            return "redirect:/competicion/list";
+        }
+    }
+
+
+
+    @RequestMapping("/porCompeticion/{codCompeticion}")
+    public String listCarrerasPorCompeticion(@PathVariable String codCompeticion, Model model) {
+        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        model.addAttribute("codCompeticion", codCompeticion);  // para mostrarlo en la vista
+        return "carrera/listByCompeticion";
+    }
+
+    @RequestMapping(value="/add")
+    public String addCarrera(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCompeticion,
+                             Model model) {
+        Carrera carrera = new Carrera();
+        if (codCompeticion != null) {
+            carrera.setCodCompeticion(codCompeticion);
+        }
+        model.addAttribute("carrera", carrera);
+        return "carrera/add";
     }
 
 

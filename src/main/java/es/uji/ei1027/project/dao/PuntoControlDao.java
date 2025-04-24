@@ -20,11 +20,6 @@ public class PuntoControlDao {
         jdbcTemplate = new JdbcTemplate(dataSource);
     }
 
-    // Añade promotor a la base de datos
-    public void addPuntoControl(PuntoControl puntoControl){
-        jdbcTemplate.update("INSERT INTO PuntoControl VALUES(?, ?)",
-                puntoControl.getCod(), puntoControl.getLocalizacion());
-    }
 
     // Borra promotor de la base de datos
     public void deletePuntoControl(PuntoControl puntoControl){
@@ -64,5 +59,21 @@ public class PuntoControlDao {
             return new ArrayList<PuntoControl>();
         }
     }
+
+    public List<PuntoControl> getPuntosPorCarrera(String codCarrera) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM PuntoControl WHERE codCarrera = ?",
+                    new PuntoControlRowMapper(), codCarrera);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+    public void addPuntoControl(PuntoControl puntoControl){
+        jdbcTemplate.update("INSERT INTO PuntoControl (cod, localizacion, codCarrera) VALUES (?, ?, ?)",
+                puntoControl.getCod(), puntoControl.getLocalizacion(), puntoControl.getCodCarrera());
+    }
+
+
 
 }

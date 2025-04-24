@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Puntos de control por carrera</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<h1>Puntos de control de la carrera <span th:text="${codCarrera}"></span></h1>
+
+<a class="btn btn-success"
+   th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">
+    Añadir nuevo punto de control
+</a>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Código</th>
+        <th>Localización</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="punto : ${puntosControl}">
+        <td th:text="${punto.cod}"></td>
+        <td th:text="${punto.localizacion}"></td>
+        <td><a class="btn btn-warning" th:href="@{/puntoControl/update/{cod}(cod=${punto.cod})}">Editar</a></td>
+        <td><a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a></td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn btn-info" href="/carrera/list">Volver a carreras</a>
+</body>
+</html>

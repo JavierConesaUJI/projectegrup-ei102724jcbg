@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Editar Punto de Control</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<h2>Editar Punto de Control</h2>
+
+<form th:action="@{/puntoControl/update}" th:object="${puntoControl}" method="post">
+  <table>
+    <tr>
+      <td><label>Código:</label></td>
+      <td><input type="text" th:field="*{cod}" readonly="readonly"/></td>
+    </tr>
+    <tr>
+      <td><label>Localización:</label></td>
+      <td><input type="text" th:field="*{localizacion}" /></td>
+    </tr>
+    <tr>
+      <td><label>Código de carrera:</label></td>
+      <td><input type="text" th:field="*{codCarrera}" readonly="readonly"/></td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <input class="btn btn-success" type="submit" value="Guardar cambios" />
+      </td>
+    </tr>
+  </table>
+</form>
+
+<a class="btn btn-secondary" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${puntoControl.codCarrera})}">Volver</a>
+</body>
+</html>

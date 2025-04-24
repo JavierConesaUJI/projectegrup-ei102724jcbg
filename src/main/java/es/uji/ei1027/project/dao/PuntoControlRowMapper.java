@@ -11,6 +11,7 @@ public class PuntoControlRowMapper implements RowMapper<PuntoControl> {
         PuntoControl puntoControl = new PuntoControl();
         puntoControl.setCod(rs.getString("cod"));
         puntoControl.setLocalizacion(rs.getString("localizacion"));
+        puntoControl.setCodCarrera(rs.getString("codCarrera"));
         return puntoControl;
     }
 }
