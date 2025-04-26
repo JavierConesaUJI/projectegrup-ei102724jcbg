@@ -1,10 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8"/>
+    <title>Editar Registro de Tiempo</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
-<body>
+<body class="p-4">
+
+<h2>Editar registro – Carrera <span th:text="${codCarrera}"></span></h2>
+
+<form th:action="@{/registroTiempo/update(
+                    codCarrera=${codCarrera},
+                    codCompeticion=${codCompeticion})}"
+      th:object="${registroTiempo}"
+      method="post">
+
+    <table class="table table-borderless">
+        <tr>
+            <td><label>Código registro</label></td>
+            <td><input type="text" th:field="*{cod}" readonly class="form-control"/></td>
+        </tr>
+        <tr>
+            <td><label>Código inscripción</label></td>
+            <td><input type="text" th:field="*{codInscripcion}" class="form-control"/></td>
+        </tr>
+        <tr>
+            <td><label>Punto de control</label></td>
+            <td><input type="text" th:field="*{codPuntoControl}" class="form-control"/></td>
+        </tr>
+        <tr>
+            <td><label>Tiempo</label></td>
+            <td><input type="time" th:field="*{tiempo}" step="1" class="form-control"/></td>
+        </tr>
+        <tr>
+            <td><label>Comentarios</label></td>
+            <td><input type="text" th:field="*{comentarios}" class="form-control"/></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit" class="btn btn-success">Guardar cambios</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+<a class="btn btn-secondary"
+   th:href="@{/registroTiempo/porCarrera/{codCarrera}(
+                  codCarrera=${codCarrera},
+                  codCompeticion=${codCompeticion})}">
+    Volver
+</a>
 
 </body>
 </html>

@@ -8,10 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -76,11 +73,17 @@ public class PuntoControlController {
 
 
     @RequestMapping("/porCarrera/{codCarrera}")
-    public String listPuntosPorCarrera(@PathVariable String codCarrera, Model model) {
-        model.addAttribute("puntosControl", puntoControlDao.getPuntosPorCarrera(codCarrera));
+    public String listPuntosPorCarrera(
+            @PathVariable String codCarrera,
+            @RequestParam("codCompeticion") String codCompeticion,
+            Model model) {
         model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("puntosControl",
+                puntoControlDao.getPuntosPorCarrera(codCarrera));
         return "puntoControl/listByCarrera";
     }
+
 
     @RequestMapping(value = "/add", method = RequestMethod.GET)
     public String addPuntoControl(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCarrera,

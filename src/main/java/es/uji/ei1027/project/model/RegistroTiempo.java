@@ -1,16 +1,28 @@
 package es.uji.ei1027.project.model;
 
+import java.time.LocalTime;
+import org.springframework.format.annotation.DateTimeFormat;
+
 public class RegistroTiempo {
+
     private String cod;
-    private double tiempo;
+
+    /** Spring sabe convertir HTML5 <input type="time"> a LocalTime */
+    @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
+    private LocalTime tiempo;
+
     private String comentarios;
     private String codPuntoControl;
     private String codInscripcion;
 
-    public RegistroTiempo() {
-    }
+    public RegistroTiempo() { }
 
-    public RegistroTiempo(String cod, double tiempo, String comentarios, String codPuntoControl, String codInscripcion) {
+    /** Constructor con LocalTime */
+    public RegistroTiempo(String cod,
+                          LocalTime tiempo,
+                          String comentarios,
+                          String codPuntoControl,
+                          String codInscripcion) {
         this.cod = cod;
         this.tiempo = tiempo;
         this.comentarios = comentarios;
@@ -21,23 +33,21 @@ public class RegistroTiempo {
     public String getCod() {
         return cod;
     }
-
     public void setCod(String cod) {
         this.cod = cod;
     }
 
-    public double getTiempo() {
+    /** Getter/Setter deben usar LocalTime, no java.sql.Time */
+    public LocalTime getTiempo() {
         return tiempo;
     }
-
-    public void setTiempo(double tiempo) {
+    public void setTiempo(LocalTime tiempo) {
         this.tiempo = tiempo;
     }
 
     public String getComentarios() {
         return comentarios;
     }
-
     public void setComentarios(String comentarios) {
         this.comentarios = comentarios;
     }
@@ -45,7 +55,6 @@ public class RegistroTiempo {
     public String getCodPuntoControl() {
         return codPuntoControl;
     }
-
     public void setCodPuntoControl(String codPuntoControl) {
         this.codPuntoControl = codPuntoControl;
     }
@@ -53,7 +62,6 @@ public class RegistroTiempo {
     public String getCodInscripcion() {
         return codInscripcion;
     }
-
     public void setCodInscripcion(String codInscripcion) {
         this.codInscripcion = codInscripcion;
     }

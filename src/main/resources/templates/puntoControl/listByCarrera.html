@@ -30,7 +30,10 @@
     </tbody>
 </table>
 
-<a class="btn btn-info" href="/competicion/listByCompeticion">Volver a Carreras</a>
+<a class="btn btn-info"
+   th:href="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}">
+    Volver a Carreras
+</a>
 
 
 

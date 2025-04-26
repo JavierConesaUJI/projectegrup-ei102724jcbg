@@ -7,6 +7,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+
 
 @Controller
 @RequestMapping("/registroTiempo")
@@ -33,28 +35,31 @@ public class RegistroTiempoController {
     }
 
     @PostMapping("/add")
-    public String processAddSubmit(@ModelAttribute RegistroTiempo registro, BindingResult bindingResult, @RequestParam("codCarrera") String codCarrera) {
-        if (bindingResult.hasErrors())
-            return "registroTiempo/add";
+    public String processAddSubmit(@ModelAttribute RegistroTiempo registro,
+                                   @RequestParam("codCarrera") String codCarrera) {
         registroTiempoDao.addRegistroTiempo(registro);
         return "redirect:/registroTiempo/porCarrera/" + codCarrera;
     }
 
 
-    @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
-    public String editRegistroTiempo(Model model, @PathVariable String cod) {
-        model.addAttribute("registroTiempo", registroTiempoDao.getRegistroTiempo(cod));
+
+
+    @GetMapping("/update/{cod}")
+    public String editRegistroTiempo(Model model, @PathVariable("cod") String cod, @RequestParam("codCarrera") String codCarrera) {
+        RegistroTiempo rt = registroTiempoDao.getRegistroTiempo(cod);
+        model.addAttribute("registroTiempo", rt);
+        model.addAttribute("codCarrera", codCarrera);
         return "registroTiempo/update";
     }
 
-    @RequestMapping(value="/update", method = RequestMethod.POST)
-    public String processUpdateSubmit(
-            @ModelAttribute("registroTiempo") RegistroTiempo registro,
-            BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+    @PostMapping("/update")
+    public String processUpdateSubmit(@ModelAttribute("registroTiempo") RegistroTiempo registro, BindingResult bindingResult, @RequestParam("codCarrera") String codCarrera, Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("codCarrera", codCarrera);
             return "registroTiempo/update";
+        }
         registroTiempoDao.updateRegistroTiempo(registro);
-        return "redirect:list";
+        return "redirect:/registroTiempo/porCarrera/" + codCarrera;
     }
 
     @RequestMapping(value="/delete/{cod}")
@@ -65,11 +70,16 @@ public class RegistroTiempoController {
 
 
     @GetMapping("/porCarrera/{codCarrera}")
-    public String listByCarrera(@PathVariable String codCarrera, Model model) {
+    public String listByCarrera(
+            @PathVariable String codCarrera,
+            @RequestParam("codCompeticion") String codCompeticion,
+            Model model) {
         model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("registrosTiempo",
                 registroTiempoDao.getRegistrosPorCarrera(codCarrera));
         return "registroTiempo/listByCarrera";
     }
+
 
 }

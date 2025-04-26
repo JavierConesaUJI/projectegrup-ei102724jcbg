@@ -34,7 +34,9 @@
     <td th:text="${rt.comentarios}"></td>
     <td>
       <a class="btn btn-warning"
-         th:href="@{/registroTiempo/update/{cod}(cod=${rt.cod})}">
+         th:href="@{/registroTiempo/update/{cod}
+                  (cod=${rt.cod},
+                   codCarrera=${codCarrera})}">
         Editar
       </a>
     </td>
@@ -48,9 +50,13 @@
   </tbody>
 </table>
 
-<a class="btn btn-link mt-3"
-   th:href="@{/carrera/listByCompeticion/{cod}(cod=${codCarrera})}">
-  ← Volver a Carreras
+<a class="btn btn-secondary mt-3"
+   th:href="@{/carrera/porCompeticion/{codCompeticion}
+                (codCompeticion=${codCompeticion})}">
+  Volver a Carreras
 </a>
+
+
+
 </body>
 </html>
