@@ -39,6 +39,7 @@
         <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
         <td><a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a></td>
         <td><a class="btn btn-primary" th:href="@{/puntoControl/porCarrera/{cod}(cod=${carrera.cod})}">Ver Puntos de Control</a></td>
+        <td><a class="btn btn-info" th:href="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${carrera.cod})}">Ver resultados</a></td>
 
     </tr>
     </tbody>

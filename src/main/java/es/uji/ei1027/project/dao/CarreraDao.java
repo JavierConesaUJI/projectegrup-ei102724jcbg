@@ -73,4 +73,13 @@ public class CarreraDao {
         }
     }
 
+    public List<Carrera> getCarrerasByCompeticion(String codCompeticion) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Carrera WHERE codCompeticion = ?",
+                    new CarreraRowMapper(), codCompeticion);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
 }

@@ -8,10 +8,7 @@
 <body>
 <h1>Puntos de control de la carrera <span th:text="${codCarrera}"></span></h1>
 
-<a class="btn btn-success"
-   th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">
-    Añadir nuevo punto de control
-</a>
+<a class="btn btn-success" th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">Añadir nuevo punto de control</a>
 
 <table class="table table-striped">
     <thead>
@@ -27,10 +24,15 @@
         <td th:text="${punto.localizacion}"></td>
         <td><a class="btn btn-warning" th:href="@{/puntoControl/update/{cod}(cod=${punto.cod})}">Editar</a></td>
         <td><a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a></td>
+        <td><a class="btn btn-info" th:href="@{/asignan/add(codPuntoControl=${punto.cod})}">Asignar voluntario</a></td>
+        <td><a class="btn btn-info" th:href="@{/asignan/voluntarios/{cod}(cod=${punto.cod})}">Ver voluntarios</a></td>
     </tr>
     </tbody>
 </table>
 
-<a class="btn btn-info" href="/carrera/list">Volver a carreras</a>
+<a class="btn btn-info" href="/competicion/listByCompeticion">Volver a Carreras</a>
+
+
+
 </body>
 </html>

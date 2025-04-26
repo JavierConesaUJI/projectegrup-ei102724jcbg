@@ -3,19 +3,22 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.AsignanDao;
 import es.uji.ei1027.project.model.Asignan;
+import es.uji.ei1027.project.model.PuntoControl;
+import es.uji.ei1027.project.dao.PuntoControlDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/asignan")
 public class AsignanController {
     private AsignanDao asignanDao;
+    @Autowired
+    private PuntoControlDao puntoControlDao;
 
     @Autowired
     public void setClubDao(AsignanDao asignanDao) {
@@ -34,13 +37,46 @@ public class AsignanController {
         return "asignan/add";
     }
 
-    @RequestMapping(value="/add", method= RequestMethod.POST)
-    public String processAddSubmit(@ModelAttribute("asignan") Asignan asignan,
-                                   BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
-            return "asignan/add";
+    @RequestMapping(value="/add", method=RequestMethod.POST)
+    public String processAddSubmit(@ModelAttribute Asignan asignan) {
         asignanDao.addAsignan(asignan);
-        return "redirect:list";
+
+        PuntoControl puntoControl = puntoControlDao.getPuntoControl(asignan.getCodPuntoControl());
+
+        if (puntoControl != null) {
+            String codCarrera = puntoControl.getCodCarrera();
+
+            return "redirect:/puntoControl/porCarrera/" + codCarrera;
+        }
+
+        return "redirect:/error";
+    }
+
+
+
+
+    @RequestMapping(value = "/add", method = RequestMethod.GET)
+    public String addAsignan(@RequestParam(required = false) String codPuntoControl, Model model) {
+        Asignan asignan = new Asignan();
+        if (codPuntoControl != null) {
+            asignan.setCodPuntoControl(codPuntoControl);
+        }
+
+        PuntoControl puntoControl = puntoControlDao.getPuntoControl(codPuntoControl);
+        if (puntoControl != null) {
+            String codCarrera = puntoControl.getCodCarrera();
+            model.addAttribute("codCarrera", codCarrera);  // Añadir codCarrera al modelo
+        }
+
+        model.addAttribute("asignan", asignan);
+        model.addAttribute("codPuntoControl", codPuntoControl);
+        return "asignan/add";
+    }
+
+    @RequestMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}", method = RequestMethod.GET)
+    public String deleteAsignan(@PathVariable String dniVoluntario, @PathVariable String codPuntoControl) {
+        asignanDao.deleteAsignan(dniVoluntario, codPuntoControl);
+        return "redirect:/asignan/voluntarios/" + codPuntoControl;
     }
 
     @RequestMapping(value="/delete/{dniVoluntario}{codPuntoControl}")
@@ -48,4 +84,28 @@ public class AsignanController {
         asignanDao.deleteAsignan(dniVoluntario, codPuntoControlString);
         return "redirect:../list";
     }
+
+    @RequestMapping("/voluntarios/{codPuntoControl}")
+    public String listVoluntariosPorPuntoControl(@PathVariable String codPuntoControl, Model model) {
+        List<Asignan> voluntarios = asignanDao.getVoluntariosByPuntoControl(codPuntoControl);
+        model.addAttribute("voluntarios", voluntarios);
+
+        PuntoControl puntoControl = puntoControlDao.getPuntoControl(codPuntoControl);
+        if (puntoControl != null) {
+            model.addAttribute("codCarrera", puntoControl.getCodCarrera());
+        }
+
+        return "asignan/voluntarios";
+    }
+
+    @RequestMapping("/porCarrera/{codCarrera}")
+    public String listPuntosPorCarrera(@PathVariable String codCarrera, Model model) {
+        List<PuntoControl> puntos = puntoControlDao.getPuntosPorCarrera(codCarrera);
+        model.addAttribute("puntosControl", puntos);
+        model.addAttribute("codCarrera", codCarrera);
+        return "puntoControl/listByCarrera";  // Aquí es donde debes asegurarte de que 'listByCarrera' esté bien definida en tu carpeta de vistas
+    }
+
+
+
 }

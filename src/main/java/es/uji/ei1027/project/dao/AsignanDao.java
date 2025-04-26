@@ -46,4 +46,16 @@ public class AsignanDao {
             return new ArrayList<>();
         }
     }
+
+
+
+    public List<Asignan> getVoluntariosByPuntoControl(String codPuntoControl) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Asignan WHERE codPuntoControl = ?",
+                    new AsignanRowMapper(), codPuntoControl);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>(); // Retorna una lista vacía si no hay asignaciones
+        }
+    }
+
 }

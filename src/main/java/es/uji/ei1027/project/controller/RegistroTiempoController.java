@@ -25,20 +25,21 @@ public class RegistroTiempoController {
         return "registroTiempo/list";
     }
 
-    @RequestMapping(value="/add")
-    public String addRegistroTiempo(Model model) {
+    @GetMapping("/add")
+    public String addRegistroTiempo(Model model, @RequestParam("codCarrera") String codCarrera) {
         model.addAttribute("registroTiempo", new RegistroTiempo());
+        model.addAttribute("codCarrera", codCarrera);
         return "registroTiempo/add";
     }
 
-    @RequestMapping(value="/add", method= RequestMethod.POST)
-    public String processAddSubmit(@ModelAttribute("registroTiempo") RegistroTiempo registro,
-                                   BindingResult bindingResult) {
+    @PostMapping("/add")
+    public String processAddSubmit(@ModelAttribute RegistroTiempo registro, BindingResult bindingResult, @RequestParam("codCarrera") String codCarrera) {
         if (bindingResult.hasErrors())
             return "registroTiempo/add";
         registroTiempoDao.addRegistroTiempo(registro);
-        return "redirect:list";
+        return "redirect:/registroTiempo/porCarrera/" + codCarrera;
     }
+
 
     @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
     public String editRegistroTiempo(Model model, @PathVariable String cod) {
@@ -61,4 +62,14 @@ public class RegistroTiempoController {
         registroTiempoDao.deleteRegistroTiempo(cod);
         return "redirect:../list";
     }
+
+
+    @GetMapping("/porCarrera/{codCarrera}")
+    public String listByCarrera(@PathVariable String codCarrera, Model model) {
+        model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("registrosTiempo",
+                registroTiempoDao.getRegistrosPorCarrera(codCarrera));
+        return "registroTiempo/listByCarrera";
+    }
+
 }

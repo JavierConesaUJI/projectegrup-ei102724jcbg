@@ -62,4 +62,15 @@ public class RegistroTiempoDao {
             return new ArrayList<>();
         }
     }
+
+    public List<RegistroTiempo> getRegistrosPorCarrera(String codCarrera) {
+        String sql = "SELECT rt.* " + "FROM RegistroTiempo rt " + "JOIN Inscripcion i ON rt.codInscripcion = i.cod " + "WHERE i.codCarrera = ?";
+        try {
+            return jdbcTemplate.query(sql, new RegistroTiempoRowMapper(), codCarrera);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+
 }
