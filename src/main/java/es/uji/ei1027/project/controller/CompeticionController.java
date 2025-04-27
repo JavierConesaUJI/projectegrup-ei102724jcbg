@@ -39,8 +39,7 @@ public class CompeticionController {
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
-    public String processAddSubmit(@ModelAttribute("competicion") Competicion competicion,
-                                   BindingResult bindingResult) {
+    public String processAddSubmit(@ModelAttribute("competicion") Competicion competicion, BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "competicion/add";
         competicionDao.addCompeticion(competicion);
@@ -54,9 +53,7 @@ public class CompeticionController {
     }
 
     @RequestMapping(value="/update", method = RequestMethod.POST)
-    public String processUpdateSubmit(
-            @ModelAttribute("competicion") Competicion competicion,
-            BindingResult bindingResult) {
+    public String processUpdateSubmit(@ModelAttribute("competicion") Competicion competicion, BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "competicion/update";
         competicionDao.updateCompeticion(competicion);

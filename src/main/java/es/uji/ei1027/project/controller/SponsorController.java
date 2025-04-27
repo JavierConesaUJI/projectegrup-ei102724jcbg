@@ -37,8 +37,9 @@ public class SponsorController {
         if (bindingResult.hasErrors())
             return "sponsor/add";
         sponsorDao.addSponsor(sponsor);
-        return "redirect:list";
+        return "redirect:/sponsor/list";
     }
+
 
     @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
     public String editSponsor(Model model, @PathVariable String cod) {

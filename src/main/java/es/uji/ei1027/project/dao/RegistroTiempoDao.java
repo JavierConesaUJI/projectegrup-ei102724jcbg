@@ -20,30 +20,25 @@ public class RegistroTiempoDao {
         jdbcTemplate = new JdbcTemplate(dataSource);
     }
 
-    // Añadir un registro de tiempo
     public void addRegistroTiempo(RegistroTiempo registro) {
         jdbcTemplate.update("INSERT INTO RegistroTiempo (cod, tiempo, comentarios, codPuntoControl, codInscripcion) VALUES(?, ?, ?, ?, ?)",
                 registro.getCod(), registro.getTiempo(), registro.getComentarios(),
                 registro.getCodPuntoControl(), registro.getCodInscripcion());
     }
 
-    // Eliminar un registro de tiempo por objeto
     public void deleteRegistroTiempo(RegistroTiempo registro) {
         jdbcTemplate.update("DELETE FROM RegistroTiempo WHERE cod=?", registro.getCod());
     }
 
-    // Eliminar un registro de tiempo por código
     public void deleteRegistroTiempo(String cod) {
         jdbcTemplate.update("DELETE FROM RegistroTiempo WHERE cod=?", cod);
     }
 
-    // Actualizar un registro de tiempo
     public void updateRegistroTiempo(RegistroTiempo registro) {
         jdbcTemplate.update("UPDATE RegistroTiempo SET tiempo=?, comentarios=?, codPuntoControl=?, codInscripcion=? WHERE cod=?",
                 registro.getTiempo(), registro.getComentarios(), registro.getCodPuntoControl(), registro.getCodInscripcion(), registro.getCod());
     }
 
-    // Obtener un registro de tiempo por código
     public RegistroTiempo getRegistroTiempo(String cod) {
         try {
             return jdbcTemplate.queryForObject("SELECT * FROM RegistroTiempo WHERE cod=?",
@@ -53,7 +48,6 @@ public class RegistroTiempoDao {
         }
     }
 
-    // Obtener todos los registros de tiempo
     public List<RegistroTiempo> getRegistrosTiempo() {
         try {
             return jdbcTemplate.query("SELECT * FROM RegistroTiempo",

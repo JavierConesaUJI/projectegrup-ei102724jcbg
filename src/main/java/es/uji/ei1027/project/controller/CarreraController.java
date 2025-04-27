@@ -37,8 +37,7 @@ public class CarreraController {
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
-    public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
-                                   BindingResult bindingResult) {
+    public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera, BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "carrera/add";
         carreraDao.addCarrera(carrera);
@@ -52,9 +51,7 @@ public class CarreraController {
     }
 
     @RequestMapping(value="/update", method = RequestMethod.POST)
-    public String processUpdateSubmit(
-            @ModelAttribute("carrera") Carrera carrera,
-            BindingResult bindingResult) {
+    public String processUpdateSubmit(@ModelAttribute("carrera") Carrera carrera, BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "carrera/update";
         carreraDao.updateCarrera(carrera);
@@ -82,8 +79,7 @@ public class CarreraController {
     }
 
     @RequestMapping(value="/add")
-    public String addCarrera(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCompeticion,
-                             Model model) {
+    public String addCarrera(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCompeticion, Model model) {
         Carrera carrera = new Carrera();
         if (codCompeticion != null) {
             carrera.setCodCompeticion(codCompeticion);

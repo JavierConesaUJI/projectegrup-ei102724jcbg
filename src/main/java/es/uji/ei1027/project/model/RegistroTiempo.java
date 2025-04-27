@@ -7,7 +7,6 @@ public class RegistroTiempo {
 
     private String cod;
 
-    /** Spring sabe convertir HTML5 <input type="time"> a LocalTime */
     @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
     private LocalTime tiempo;
 
@@ -17,7 +16,6 @@ public class RegistroTiempo {
 
     public RegistroTiempo() { }
 
-    /** Constructor con LocalTime */
     public RegistroTiempo(String cod,
                           LocalTime tiempo,
                           String comentarios,
@@ -37,7 +35,6 @@ public class RegistroTiempo {
         this.cod = cod;
     }
 
-    /** Getter/Setter deben usar LocalTime, no java.sql.Time */
     public LocalTime getTiempo() {
         return tiempo;
     }

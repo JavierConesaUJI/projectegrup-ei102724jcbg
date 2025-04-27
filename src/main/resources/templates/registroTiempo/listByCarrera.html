@@ -32,29 +32,13 @@
     <td th:text="${rt.codPuntoControl}"></td>
     <td th:text="${rt.tiempo}"></td>
     <td th:text="${rt.comentarios}"></td>
-    <td>
-      <a class="btn btn-warning"
-         th:href="@{/registroTiempo/update/{cod}
-                  (cod=${rt.cod},
-                   codCarrera=${codCarrera})}">
-        Editar
-      </a>
-    </td>
-    <td>
-      <a class="btn btn-danger"
-         th:href="@{/registroTiempo/delete/{cod}(cod=${rt.cod})}">
-        Borrar
-      </a>
-    </td>
+    <td><a class="btn btn-warning" th:href="@{/registroTiempo/update/{cod}(cod=${rt.cod},codCarrera=${codCarrera})}">Editar</a></td>
+    <td><a class="btn btn-danger" th:href="@{/registroTiempo/delete/{cod}(cod=${rt.cod})}">Borrar</a></td>
   </tr>
   </tbody>
 </table>
 
-<a class="btn btn-secondary mt-3"
-   th:href="@{/carrera/porCompeticion/{codCompeticion}
-                (codCompeticion=${codCompeticion})}">
-  Volver a Carreras
-</a>
+<a class="btn btn-secondary mt-3" th:href="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}">Volver a Carreras</a>
 
 
 
