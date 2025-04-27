@@ -1,11 +1,3 @@
-body {
-    font-family: 'Inter';
-}
-
-header {
-    background-color: white;
-}
-
 header img {
     height: 100px;
     margin-left: 50px;
@@ -30,6 +22,9 @@ header img {
     display: flex;
     justify-content: center;
     align-items: center;
+
+    gap: 40px;
+    flex-direction: column;
 }
 
 .contenido a {
@@ -48,4 +43,3 @@ header img {
     border-radius: 8px;
     justify-content: center;
 }
-

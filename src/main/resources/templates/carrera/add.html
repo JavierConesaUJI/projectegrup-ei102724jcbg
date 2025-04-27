@@ -1,54 +1,48 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Añadir nueva carrera</title>
+    <title>Crear nuevo participante</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
-          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Nueva carrera</h2>
-
-<form th:action="@{/carrera/add}" th:object="${carrera}" method="post">
+<h2>Nuevo carrera</h2>
+<form action="#" th:action="@{/carrera/add}"
+      th:object="${carrera}" method="post">
     <table>
         <tr>
-            <td><label>Código:</label></td>
+            <td><label>Cod</label></td>
             <td><input type="text" th:field="*{cod}" /></td>
         </tr>
         <tr>
-            <td><label>Distancia (km):</label></td>
-            <td><input type="number" step="0.1" th:field="*{distancia}" /></td>
+            <td><label>Distancia</label></td>
+            <td><input type="text" th:field="*{distancia}" /></td>
         </tr>
         <tr>
-            <td><label>Altitud (m):</label></td>
-            <td><input type="number" step="0.1" th:field="*{altitud}" /></td>
+            <td><label>Altitud</label></td>
+            <td><input type="text" th:field="*{altitud}" /></td>
         </tr>
         <tr>
-            <td><label>Punto de inicio:</label></td>
+            <td><label>Inicio</label></td>
             <td><input type="text" th:field="*{inicio}" /></td>
         </tr>
         <tr>
-            <td><label>Punto de fin:</label></td>
-            <td><input type="text" th:field="*{fin}" /></td>
+            <td><label>Fin</label></td>
+            <td><input type="date" th:field="*{fin}" /></td>
         </tr>
         <tr>
-            <td><label>Categoría:</label></td>
+            <td><label>Categoria</label></td>
             <td><input type="text" th:field="*{categoria}" /></td>
         </tr>
         <tr>
-            <td><label>Código de competición:</label></td>
-            <td>
-                <input type="text" th:field="*{codCompeticion}" readonly="readonly" />
-            </td>
+            <td><label>Código Competición</label></td>
+            <td><input type="text" th:field="*{codCompeticion}" /></td>
         </tr>
         <tr>
-            <td colspan="2">
-                <input class="btn btn-success" type="submit" value="Añadir carrera" />
-            </td>
+            <td colspan="2"><input type="submit" value="Añadir carrera" /></td>
         </tr>
     </table>
 </form>
-
-<a class="btn btn-secondary" href="/competicion/list">Volver</a>
 </body>
 </html>
