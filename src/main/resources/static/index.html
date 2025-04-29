@@ -14,46 +14,15 @@
     </div>
 </header>
 <section class="hero">
-    <div class="competiciones">
-        <h1>Listado de Competiciones</h1>
-        <table class="table table-striped">
-            <thead>
-            <tr>
-                <th>Cod</th>
-                <th>Nombre</th>
-                <th>Localización</th>
-                <th>Fecha de inicio</th>
-                <th>Fecha de fin</th>
-                <th>Tasa de registro</th>
-                <th>Dni promotor</th>
-                <th>Carreras</th>
-
-                <th></th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="competicion : ${competicion}">
-                <td th:text="${competicion.cod}"></td>
-                <td th:text="${competicion.nombre}"></td>
-                <td th:text="${competicion.localizacion}"></td>
-                <td th:text="${competicion.fechaInicio}"></td>
-                <td th:text="${competicion.fechaFin}"></td>
-                <td th:text="${competicion.tasaDeRegistro}"></td>
-                <td th:text="${competicion.dniPromotor}"></td>
-
-                <td><a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
-            </tr>
-            </tbody>
-        </table>
-        <br><br>
-</div>
 <div class="buttons">
     <div class="atleta">
         <a class="btn btn-primary" href="add">Acceso Atleta</a>
     </div>
     <div class="promotor">
         <a class="btn btn-primary" href="promotor/index">Acceso Promotor</a>
+    </div>
+    <div>
+        <a class="btn btn-primary" href="competicion/viewersList">Acceso visitante</a>
     </div>
 </div>
 </section>

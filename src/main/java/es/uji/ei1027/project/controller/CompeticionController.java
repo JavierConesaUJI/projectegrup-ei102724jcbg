@@ -26,6 +26,12 @@ public class CompeticionController {
         return "competicion/list";
     }
 
+    @RequestMapping("/viewersList")
+    public String listarCompeticiones(Model model) {
+        model.addAttribute("competicion", competicionDao.getCompeticion());
+        return "competicion/viewersList";
+    }
+
     @RequestMapping(value="/add")
     public String addCompeticiones(Model model) {
         model.addAttribute("competicion", new Competicion());

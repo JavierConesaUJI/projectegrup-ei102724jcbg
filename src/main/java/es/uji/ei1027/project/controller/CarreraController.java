@@ -30,6 +30,12 @@ public class CarreraController {
         return "carrera/list";
     }
 
+    @RequestMapping("/viewersList")
+    public String viewersListCarreras(Model model) {
+        model.addAttribute("carrera", carreraDao.getCarrera());
+        return "carrera/viewersList";
+    }
+
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
                                    BindingResult bindingResult) {

@@ -108,8 +108,8 @@ public class PuntoControlController {
         // Obtener todas las carreras de la competición
         List<Carrera> carreras = carreraDao.getCarrerasByCompeticion(codCompeticion);
         model.addAttribute("carreras", carreras);
-        model.addAttribute("codCompeticion", codCompeticion); // Pasamos el código de la competición
-        return "competicion/list"; // Asegúrate de que esta vista exista
+        model.addAttribute("codCompeticion", codCompeticion);
+        return "competicion/list";
     }
 
 
