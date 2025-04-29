@@ -13,11 +13,11 @@
   <table>
     <tr>
       <td><label>Código:</label></td>
-      <td><input type="text" th:field="*{cod}" /></td>
+      <td><input type="text" th:field="*{cod}" required/></td>
     </tr>
     <tr>
       <td><label>Localización:</label></td>
-      <td><input type="text" th:field="*{localizacion}" /></td>
+      <td><input type="text" th:field="*{localizacion}" required/></td>
     </tr>
     <tr>
       <td><label>Código de carrera:</label></td>
@@ -31,6 +31,6 @@
   </table>
 </form>
 
-<a class="btn btn-secondary" th:href="@{/carrera/porCompeticion/{cod}(cod=${puntoControl.codCarrera})}">Volver</a>
+<a class="btn btn-secondary" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver</a>
 </body>
 </html>

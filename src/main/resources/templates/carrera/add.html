@@ -1,48 +1,50 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Crear nuevo participante</title>
+    <title>Crear nueva carrera</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Nuevo carrera</h2>
+<h2>Nueva carrera</h2>
 <form action="#" th:action="@{/carrera/add}"
       th:object="${carrera}" method="post">
     <table>
         <tr>
             <td><label>Cod</label></td>
-            <td><input type="text" th:field="*{cod}" /></td>
+            <td><input type="text" th:field="*{cod}" required/></td>
         </tr>
         <tr>
             <td><label>Distancia</label></td>
-            <td><input type="text" th:field="*{distancia}" /></td>
+            <td><input type="text" th:field="*{distancia}" required/></td>
         </tr>
         <tr>
             <td><label>Altitud</label></td>
-            <td><input type="text" th:field="*{altitud}" /></td>
+            <td><input type="text" th:field="*{altitud}" required/></td>
         </tr>
         <tr>
             <td><label>Inicio</label></td>
-            <td><input type="text" th:field="*{inicio}" /></td>
+            <td><input type="text" th:field="*{inicio}" required/></td>
         </tr>
         <tr>
             <td><label>Fin</label></td>
-            <td><input type="date" th:field="*{fin}" /></td>
+            <td><input type="date" th:field="*{fin}" required/></td>
         </tr>
         <tr>
             <td><label>Categoria</label></td>
-            <td><input type="text" th:field="*{categoria}" /></td>
+            <td><input type="text" th:field="*{categoria}" required/></td>
         </tr>
         <tr>
             <td><label>Código Competición</label></td>
             <td><input type="text" th:field="*{codCompeticion}" /></td>
         </tr>
         <tr>
-            <td colspan="2"><input type="submit" value="Añadir carrera" /></td>
+            <td colspan="2"><input class="btn btn-success" type="submit" value="Añadir carrera" /></td>
         </tr>
     </table>
 </form>
+<a class="btn btn-secondary" th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">Volver</a>
+
 </body>
 </html>

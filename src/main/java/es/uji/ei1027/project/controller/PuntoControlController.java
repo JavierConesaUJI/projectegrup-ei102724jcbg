@@ -24,6 +24,11 @@ public class PuntoControlController {
         this.puntoControlDao = puntoControlDao;
     }
 
+    @Autowired
+    public void setCarreraDao(CarreraDao carreraDao) {
+        this.carreraDao = carreraDao;
+    }
+
     @RequestMapping("/list")
     public String listPuntosControl(Model model){
         model.addAttribute("puntosControl", puntoControlDao.getPuntosControl());
@@ -31,29 +36,48 @@ public class PuntoControlController {
     }
 
     @RequestMapping(value="/add")
-    public String addPuntoControl(Model model){
+    public String addPuntoControl(Model model,  @RequestParam("codCarrera") String codCarrera){
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+
+        model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("puntoControl", new PuntoControl());
         return "puntoControl/add";
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("puntoControl") PuntoControl puntoControl,
-                                   BindingResult bindingResult){
+                                   BindingResult bindingResult,
+                                   Model model){
+        String codCarrera = puntoControl.getCodCarrera();
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
         if(bindingResult.hasErrors()){
             return "puntoControl/add";
         }
         puntoControlDao.addPuntoControl(puntoControl);
-        return "redirect:/puntoControl/porCarrera/" + puntoControl.getCodCarrera();
+        return "redirect:porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
+    }
+
+    @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
+    public String editPuntoControl(Model model, @PathVariable String cod) {
+        PuntoControl puntoControl = puntoControlDao.getPuntoControl(cod);
+        String codCarrera = puntoControl.getCodCarrera();
+        model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("puntoControl", puntoControl);
+        model.addAttribute("codCompeticion", carreraDao.getCarrera(puntoControl.getCodCarrera()).getCodCompeticion());
+        return "puntoControl/update";
     }
 
     @RequestMapping(value="/update", method = RequestMethod.POST)
     public String processUpdateSubmit(@ModelAttribute("puntoControl") PuntoControl puntoControl,
                                       BindingResult bindingResult) {
+        String codCarrera = puntoControl.getCodCarrera();
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
         if (bindingResult.hasErrors()) {
             return "puntoControl/update";
         }
         puntoControlDao.updatePuntoControl(puntoControl);
-        return "redirect:/puntoControl/porCarrera/" + puntoControl.getCodCarrera();
+        return "redirect:porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
 
     @RequestMapping(value="/delete/{cod}", method = RequestMethod.GET)
@@ -67,10 +91,8 @@ public class PuntoControlController {
 
             return "redirect:/puntoControl/porCarrera/" + codCarrera;
         }
-        return "redirect:/error"; // O una página de error
+        return "redirect:/error";
     }
-
-
 
     @RequestMapping("/porCarrera/{codCarrera}")
     public String listPuntosPorCarrera(
@@ -82,24 +104,6 @@ public class PuntoControlController {
         model.addAttribute("puntosControl",
                 puntoControlDao.getPuntosPorCarrera(codCarrera));
         return "puntoControl/listByCarrera";
-    }
-
-
-    @RequestMapping(value = "/add", method = RequestMethod.GET)
-    public String addPuntoControl(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCarrera,
-                                  Model model) {
-        PuntoControl puntoControl = new PuntoControl();
-        if (codCarrera != null) {
-            puntoControl.setCodCarrera(codCarrera);
-        }
-        model.addAttribute("puntoControl", puntoControl);
-        return "puntoControl/add";
-    }
-
-    @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
-    public String editPuntoControl(Model model, @PathVariable String cod) {
-        model.addAttribute("puntoControl", puntoControlDao.getPuntoControl(cod));
-        return "puntoControl/update";
     }
 
 

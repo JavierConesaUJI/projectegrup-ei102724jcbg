@@ -40,9 +40,11 @@
             <td><input type="text" th:field="*{metodoDePago}" /></td>
         </tr>
         <tr>
-            <td colspan="2"><input type="submit" value="Añadir participante" /></td>
+            <td colspan="2"><input type="submit" class="btn btn-success" value="Añadir participante" /></td>
         </tr>
     </table>
 </form>
+<a class="btn btn-secondary" th:href="@{/participante/list}">Volver a la lista</a>
+
 </body>
 </html>

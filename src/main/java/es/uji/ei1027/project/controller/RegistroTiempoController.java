@@ -33,17 +33,25 @@ public class RegistroTiempoController {
 
     @GetMapping("/add")
     public String addRegistroTiempo(Model model, @RequestParam("codCarrera") String codCarrera) {
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+
+
         model.addAttribute("registroTiempo", new RegistroTiempo());
         model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
         return "registroTiempo/add";
     }
 
     @PostMapping("/add")
     public String processAddSubmit(@ModelAttribute RegistroTiempo registro,
-                                   @RequestParam("codCarrera") String codCarrera) {
+                                   @RequestParam("codCarrera") String codCarrera,
+                                   BindingResult bindingResult) {
+        if(bindingResult.hasErrors()){
+            return "registroTiempo/add";
+        }
         registroTiempoDao.addRegistroTiempo(registro);
         String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
-        return "redirect:/registroTiempo/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
+        return "redirect:porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
 
 
@@ -52,15 +60,17 @@ public class RegistroTiempoController {
     @GetMapping("/update/{cod}")
     public String editRegistroTiempo(Model model, @PathVariable("cod") String cod, @RequestParam("codCarrera") String codCarrera) {
         RegistroTiempo rt = registroTiempoDao.getRegistroTiempo(cod);
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+
         model.addAttribute("registroTiempo", rt);
         model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
         return "registroTiempo/update";
     }
 
     @PostMapping("/update")
     public String processUpdateSubmit(@ModelAttribute("registroTiempo") RegistroTiempo registro, BindingResult bindingResult, @RequestParam("codCarrera") String codCarrera, Model model) {
         if (bindingResult.hasErrors()) {
-            model.addAttribute("codCarrera", codCarrera);
             return "registroTiempo/update";
         }
         registroTiempoDao.updateRegistroTiempo(registro);
