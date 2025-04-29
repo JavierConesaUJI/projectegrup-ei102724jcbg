@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Crear nueva competición</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body>
+<h2>Nueva competicion</h2>
+<form action="#" th:action="@{/competicion/add}"
+      th:object="${competicion}" method="post">
+  <table>
+    <tr>
+      <td><label>Cod</label></td>
+      <td><input type="text" th:field="*{cod}" /></td>
+    </tr>
+    <tr>
+      <td><label>Nombre</label></td>
+      <td><input type="text" th:field="*{nombre}" /></td>
+    </tr>
+    <tr>
+      <td><label>Localizacion</label></td>
+      <td><input type="text" th:field="*{localizacion}" /></td>
+    </tr>
+    <tr>
+      <td><label>Fecha de inicio</label></td>
+      <td><input type="date" th:field="*{fechaInicio}" /></td>
+    </tr>
+    <tr>
+      <td><label>Fecha de fin</label></td>
+      <td><input type="date" th:field="*{fechaFin}" /></td>
+    </tr>
+    <tr>
+      <td><label>Tasa de registro</label></td>
+      <td><input type="text" th:field="*{tasaDeRegistro}" /></td>
+    </tr>
+    <tr>
+      <td><label>DNI de promotor</label></td>
+      <td><input type="text" th:field="*{dniPromotor}" /></td>
+    </tr>
+    <tr>
+      <td colspan="2"><input type="submit" value="Añadir competicion" /></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>

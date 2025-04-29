@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo registro de tiempo</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body class="p-4">
+<h2>Nuevo registro – Carrera <span th:text="${codCarrera}"></span></h2>
+
+<form th:action="@{/registroTiempo/add(codCarrera=${codCarrera})}"
+      th:object="${registroTiempo}"
+      method="post">
+    <table class="table table-borderless">
+        <tr><td><label>Código registro</label></td><td><input type="text" th:field="*{cod}" class="form-control"/></td></tr>
+        <tr><td><label>Código inscripción</label></td><td><input type="text" th:field="*{codInscripcion}" class="form-control"/></td></tr>
+        <tr><td><label>Punto de control</label></td><td><input type="text" th:field="*{codPuntoControl}" class="form-control"/></td></tr>
+        <tr><td><label>Tiempo</label></td><td><input type="time" th:field="*{tiempo}" step="1" class="form-control"/></td></tr>
+        <tr><td><label>Comentarios</label></td><td><input type="text" th:field="*{comentarios}" class="form-control"/></td></tr>
+        <tr><td colspan="2"><input type="submit" class="btn btn-success" value="Añadir registro"/></td></tr>
+    </table>
+</form>
+<a class="btn btn-secondary" th:href="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver</a>
+</body>
+</html>

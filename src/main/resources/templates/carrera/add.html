@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Crear nuevo participante</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body>
+<h2>Nuevo carrera</h2>
+<form action="#" th:action="@{/carrera/add}"
+      th:object="${carrera}" method="post">
+    <table>
+        <tr>
+            <td><label>Cod</label></td>
+            <td><input type="text" th:field="*{cod}" /></td>
+        </tr>
+        <tr>
+            <td><label>Distancia</label></td>
+            <td><input type="text" th:field="*{distancia}" /></td>
+        </tr>
+        <tr>
+            <td><label>Altitud</label></td>
+            <td><input type="text" th:field="*{altitud}" /></td>
+        </tr>
+        <tr>
+            <td><label>Inicio</label></td>
+            <td><input type="text" th:field="*{inicio}" /></td>
+        </tr>
+        <tr>
+            <td><label>Fin</label></td>
+            <td><input type="date" th:field="*{fin}" /></td>
+        </tr>
+        <tr>
+            <td><label>Categoria</label></td>
+            <td><input type="text" th:field="*{categoria}" /></td>
+        </tr>
+        <tr>
+            <td><label>Código Competición</label></td>
+            <td><input type="text" th:field="*{codCompeticion}" /></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input type="submit" value="Añadir carrera" /></td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>

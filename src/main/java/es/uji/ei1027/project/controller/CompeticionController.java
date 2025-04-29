@@ -8,10 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/competicion")
@@ -25,14 +22,20 @@ public class CompeticionController {
 
     @RequestMapping("/list")
     public String listCompeticiones(Model model) {
-        model.addAttribute("competiciones", competicionDao.getCompeticion());
-        return "competiciones/list";
+        model.addAttribute("competicion", competicionDao.getCompeticion());
+        return "competicion/list";
+    }
+
+    @RequestMapping("/viewersList")
+    public String listarCompeticiones(Model model) {
+        model.addAttribute("competicion", competicionDao.getCompeticion());
+        return "competicion/viewersList";
     }
 
     @RequestMapping(value="/add")
     public String addCompeticiones(Model model) {
         model.addAttribute("competicion", new Competicion());
-        return "competiciones/add";
+        return "competicion/add";
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)

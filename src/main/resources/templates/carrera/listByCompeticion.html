@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Carreras por competición</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
+
+<a class="btn btn-success"
+   th:href="@{/carrera/add(codCompeticion=${codCompeticion})}">
+    Añadir nueva carrera
+</a>
+
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Código</th>
+        <th>Distancia</th>
+        <th>Altitud</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Categoría</th>
+        <th></th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="carrera : ${carreras}">
+        <td th:text="${carrera.cod}"></td>
+        <td th:text="${carrera.distancia}"></td>
+        <td th:text="${carrera.altitud}"></td>
+        <td th:text="${carrera.inicio}"></td>
+        <td th:text="${carrera.fin}"></td>
+        <td th:text="${carrera.categoria}"></td>
+        <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
+        <td><a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a></td>
+        <td>
+            <a class="btn btn-primary"
+               th:href="@{/puntoControl/porCarrera/{cod}(
+                    cod=${carrera.cod},
+                    codCompeticion=${codCompeticion})}">
+                Ver Puntos de Control
+            </a>
+        </td>
+        <td>
+            <a class="btn btn-info"
+               th:href="@{/registroTiempo/porCarrera/{codCarrera}(
+                  codCarrera=${carrera.cod},
+                  codCompeticion=${codCompeticion})}">
+                Ver resultados
+            </a>
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn btn-info" href="/competicion/list">Volver a Competiciones</a>
+</body>
+</html>

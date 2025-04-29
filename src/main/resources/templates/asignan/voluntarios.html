@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Voluntarios asignados</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<h2>Voluntarios asignados al punto de control <span th:text="${codPuntoControl}"></span></h2>
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>DNI Voluntario</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="asignan : ${voluntarios}">
+    <td th:text="${asignan.dniVoluntario}"></td>
+    <td><a class="btn btn-danger" th:href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${asignan.dniVoluntario}, codPuntoControl=${codPuntoControl})}">Eliminar</a></td>
+  </tr>
+  </tbody>
+</table>
+
+<a class="btn btn-info" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver a los puntos de control</a>
+
+</body>
+</html>

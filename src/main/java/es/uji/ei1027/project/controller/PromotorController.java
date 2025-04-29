@@ -23,6 +23,11 @@ public class PromotorController {
         this.promotorDao = promotorDao;
     }
 
+    @RequestMapping("/index")
+    public String acceso(){
+        return "promotor/index";
+    }
+
     @RequestMapping("/list")
     public String listPromotores(Model model){
         model.addAttribute("promotores", promotorDao.getPromotores());

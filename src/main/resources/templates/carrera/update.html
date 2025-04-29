@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Modificar carrera</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+</head>
+<body>
+<h2>Modificar carrera</h2>
+
+<form th:action="@{/carrera/update}" th:object="${carrera}" method="post">
+    <table>
+        <tr>
+            <td><label>Código:</label></td>
+            <td><input type="text" th:field="*{cod}" readonly /></td>
+        </tr>
+        <tr>
+            <td><label>Distancia (km):</label></td>
+            <td><input type="number" step="0.1" th:field="*{distancia}" /></td>
+        </tr>
+        <tr>
+            <td><label>Altitud (m):</label></td>
+            <td><input type="number" step="0.1" th:field="*{altitud}" /></td>
+        </tr>
+        <tr>
+            <td><label>Punto de inicio:</label></td>
+            <td><input type="text" th:field="*{inicio}" /></td>
+        </tr>
+        <tr>
+            <td><label>Punto de fin:</label></td>
+            <td><input type="text" th:field="*{fin}" /></td>
+        </tr>
+        <tr>
+            <td><label>Categoría:</label></td>
+            <td><input type="text" th:field="*{categoria}" /></td>
+        </tr>
+        <tr>
+            <td><label>Código de competición:</label></td>
+            <td><input type="text" th:field="*{codCompeticion}" readonly /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input class="btn btn-success" type="submit" value="Modificar carrera" />
+            </td>
+        </tr>
+    </table>
+</form>
+
+<a class="btn btn-secondary"
+   th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.codCompeticion})}">
+    Volver
+</a>
+
+</body>
+</html>

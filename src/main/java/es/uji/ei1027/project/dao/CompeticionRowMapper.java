@@ -15,9 +15,9 @@ public class CompeticionRowMapper implements RowMapper<Competicion> {
         competicion.setCod(rs.getString("cod"));
         competicion.setNombre(rs.getString("nombre"));
         competicion.setLocalizacion(rs.getString("localizacion"));
-        competicion.setFechaFin(rs.getObject("fechaInicio", Date.class));
+        competicion.setFechaInicio(rs.getObject("fechaInicio", Date.class));
         competicion.setFechaFin(rs.getObject("fechaFin", Date.class));
-        competicion.setTasaDeRegistro(rs.getDouble("tasaDeResgistro"));
+        competicion.setTasaDeRegistro(rs.getDouble("tasaDeRegistro"));
         competicion.setDniPromotor(rs.getString("dniPromotor"));
 
         return competicion;

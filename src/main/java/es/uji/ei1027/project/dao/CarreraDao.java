@@ -31,12 +31,14 @@ public class CarreraDao {
     }
 
     public void deleteCarrera(String cod) {
-        jdbcTemplate.update("DELETE FROM Carrera WHERE dni=?", cod);
+        jdbcTemplate.update("DELETE FROM Carrera WHERE cod=?", cod);
     }
 
 
+
+
     public void updateCarrera(Carrera carrera) {
-        jdbcTemplate.update("UPDATE Participante SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, codCompeticion=? WHERE cod=?",
+        jdbcTemplate.update("UPDATE Carrera SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, codCompeticion=? WHERE cod=?",
                 carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion(), carrera.getCod());
     }
 
@@ -60,6 +62,24 @@ public class CarreraDao {
             return new ArrayList<Carrera>();
         }
 
+    }
+
+    public List<Carrera> getCarrerasPorCompeticion(String codCompeticion) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Carrera WHERE codCompeticion = ?",
+                    new CarreraRowMapper(), codCompeticion);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Carrera> getCarrerasByCompeticion(String codCompeticion) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Carrera WHERE codCompeticion = ?",
+                    new CarreraRowMapper(), codCompeticion);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
 }
