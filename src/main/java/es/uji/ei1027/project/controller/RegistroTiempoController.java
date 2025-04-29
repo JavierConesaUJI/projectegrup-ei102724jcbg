@@ -1,5 +1,6 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.dao.RegistroTiempoDao;
 import es.uji.ei1027.project.model.RegistroTiempo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class RegistroTiempoController {
 
     private RegistroTiempoDao registroTiempoDao;
+
+    @Autowired
+    private CarreraDao carreraDao;
 
     @Autowired
     public void setRegistroTiempoDao(RegistroTiempoDao registroTiempoDao) {
@@ -38,7 +42,8 @@ public class RegistroTiempoController {
     public String processAddSubmit(@ModelAttribute RegistroTiempo registro,
                                    @RequestParam("codCarrera") String codCarrera) {
         registroTiempoDao.addRegistroTiempo(registro);
-        return "redirect:/registroTiempo/porCarrera/" + codCarrera;
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+        return "redirect:/registroTiempo/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
 
 
@@ -59,7 +64,8 @@ public class RegistroTiempoController {
             return "registroTiempo/update";
         }
         registroTiempoDao.updateRegistroTiempo(registro);
-        return "redirect:/registroTiempo/porCarrera/" + codCarrera;
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+        return "redirect:/registroTiempo/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
 
     @RequestMapping(value="/delete/{cod}")

@@ -2,6 +2,7 @@ package es.uji.ei1027.project.controller;
 
 
 import es.uji.ei1027.project.dao.AsignanDao;
+import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.model.Asignan;
 import es.uji.ei1027.project.model.PuntoControl;
 import es.uji.ei1027.project.dao.PuntoControlDao;
@@ -19,6 +20,9 @@ public class AsignanController {
     private AsignanDao asignanDao;
     @Autowired
     private PuntoControlDao puntoControlDao;
+
+    @Autowired
+    private CarreraDao carreraDao;
 
     @Autowired
     public void setClubDao(AsignanDao asignanDao) {
@@ -45,8 +49,9 @@ public class AsignanController {
 
         if (puntoControl != null) {
             String codCarrera = puntoControl.getCodCarrera();
+            String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
 
-            return "redirect:/puntoControl/porCarrera/" + codCarrera;
+            return "redirect:/puntoControl/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
         }
 
         return "redirect:/error";
@@ -65,7 +70,10 @@ public class AsignanController {
         PuntoControl puntoControl = puntoControlDao.getPuntoControl(codPuntoControl);
         if (puntoControl != null) {
             String codCarrera = puntoControl.getCodCarrera();
-            model.addAttribute("codCarrera", codCarrera);  // Añadir codCarrera al modelo
+            model.addAttribute("codCarrera", codCarrera);
+
+            String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+            model.addAttribute("codCompeticion",codCompeticion);
         }
 
         model.addAttribute("asignan", asignan);
@@ -79,7 +87,7 @@ public class AsignanController {
         return "redirect:/asignan/voluntarios/" + codPuntoControl;
     }
 
-    @RequestMapping(value="/delete/{dniVoluntario}{codPuntoControl}")
+    @RequestMapping(value="/delete/{dniVoluntario}/{codPuntoControl}")
     public String processDelete(@PathVariable String dniVoluntario, @PathVariable String codPuntoControlString) {
         asignanDao.deleteAsignan(dniVoluntario, codPuntoControlString);
         return "redirect:../list";
@@ -99,11 +107,14 @@ public class AsignanController {
     }
 
     @RequestMapping("/porCarrera/{codCarrera}")
-    public String listPuntosPorCarrera(@PathVariable String codCarrera, Model model) {
+    public String listPuntosPorCarrera(@PathVariable String codCarrera,
+                                       @RequestParam(value = "codCompeticion", required = false) String codCompeticion,
+                                       Model model) {
         List<PuntoControl> puntos = puntoControlDao.getPuntosPorCarrera(codCarrera);
         model.addAttribute("puntosControl", puntos);
         model.addAttribute("codCarrera", codCarrera);
-        return "puntoControl/listByCarrera";  // Aquí es donde debes asegurarte de que 'listByCarrera' esté bien definida en tu carpeta de vistas
+        model.addAttribute("codCompeticion", codCompeticion);
+        return "puntoControl/listByCarrera";
     }
 
 
