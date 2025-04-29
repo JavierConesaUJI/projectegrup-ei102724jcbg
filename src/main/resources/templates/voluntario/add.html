@@ -4,9 +4,13 @@
     <title>Crear nuevo voluntario</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
+          href="/css/style.css"/>
+    <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
+<section class="hero">
+    <div class="competiciones">
 <h2>Nuevo voluntario</h2>
 <form action="#" th:action="@{/voluntario/add}"
       th:object="${voluntario}" method="post">
@@ -32,9 +36,14 @@
             <td><input type="text" th:field="*{disponibilidad}" /></td>
         </tr>
         <tr>
-            <td colspan="2"><input type="submit" value="Añadir voluntario" /></td>
+            <td colspan="2"><input type="submit" class="btn btn-success" value="Añadir voluntario" /></td>
+        </tr>
+        <tr>
+            <td><a class="btn btn-info" href="../voluntario/list">Volver</a></td>
         </tr>
     </table>
 </form>
+    </div>
+</section>
 </body>
 </html>

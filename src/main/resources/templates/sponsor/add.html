@@ -3,26 +3,34 @@
 <head>
     <title>Crear nuevo sponsor</title>
     <meta charset="UTF-8" />
-    <link rel="stylesheet"
-          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/add.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Nuevo sponsor</h2>
-<form action="#" th:action="@{/sponsor/add}"
-      th:object="${sponsor}" method="post">
-    <table>
-        <tr>
-            <td><label>Codigo</label></td>
-            <td><input type="text" th:field="*{cod}" /></td>
-        </tr>
-        <tr>
-            <td><label>Nombre</label></td>
-            <td><input type="text" th:field="*{nombre}" /></td>
-        </tr>
-        <tr>
-            <td colspan="2"><input type="submit" value="Añadir sponsor" /></td>
-        </tr>
-    </table>
-</form>
+<section class="hero">
+    <div class="competiciones">
+        <h2>Nuevo sponsor</h2>
+        <form action="#" th:action="@{/sponsor/add}"
+              th:object="${sponsor}" method="post">
+            <table>
+                <tr>
+                    <td><label>Codigo</label></td>
+                    <td><input type="text" th:field="*{cod}" /></td>
+                </tr>
+                <tr>
+                    <td><label>Nombre</label></td>
+                    <td><input type="text" th:field="*{nombre}" /></td>
+                </tr>
+                <tr class="addbtn">
+                    <td colspan="2"><input type="submit" value="Añadir sponsor" class="btn btn-success"/></td>
+                </tr>
+                <tr>
+                    <td><a class="btn btn-info" href="../sponsor/list">Volver</a></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</section>
 </body>
 </html>

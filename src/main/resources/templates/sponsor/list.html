@@ -3,32 +3,37 @@
 <head>
   <title>Gestionar sponsors</title>
   <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
 <body>
-<h1>Lista de sponsors</h1>
-<table class="table table-striped">
-  <thead>
-  <tr>
-    <th>Código</th>
-    <th>Nombre</th>
-    <th></th>
-    <th></th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr th:each="sponsor : ${sponsor}">
-    <td th:text="${sponsor.cod}"></td>
-    <td th:text="${sponsor.nombre}"></td>
-    <td><a class="btn btn-warning" th:href="@{/sponsor/update/{cod}(cod=${sponsor.dni})}">Editar</a>
-    </td>
-    <td><a class="btn btn-danger" th:href="@{/sponsor/delete/{cod}(cod=${sponsor.dni})}">Borrar</a>
-    </td>
-  </tr>
-  </tbody>
-</table>
-<a class="btn btn-success" href="add">Añadir sponsor</a>
-<br><br>
-<a class="btn btn-info" href="../promotor/index">Volver</a>
+<section class="hero">
+  <div class="competiciones">
+  <h1>Lista de sponsors</h1>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Código</th>
+      <th>Nombre</th>
+      <th></th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="sponsor : ${sponsor}">
+      <td th:text="${sponsor.cod}"></td>
+      <td th:text="${sponsor.nombre}"></td>
+      <td><a class="btn btn-warning" th:href="@{/sponsor/update/{cod}(cod=${sponsor.dni})}">Editar</a>
+      </td>
+      <td><a class="btn btn-danger" th:href="@{/sponsor/delete/{cod}(cod=${sponsor.dni})}">Borrar</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <a class="btn btn-success" href="add">Añadir sponsor</a>
+  <br><br>
+  <a class="btn btn-info" href="../promotor/index">Volver</a>
+  </div>
+</section>
 </body>
 </html>
