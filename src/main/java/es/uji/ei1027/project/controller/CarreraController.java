@@ -92,5 +92,13 @@ public class CarreraController {
         return "carrera/add";
     }
 
+    @RequestMapping("/porParticipante/{dni}")
+    public String listCarrerasPorParticipante(@PathVariable String dni, Model model) {
+        model.addAttribute("carreras", carreraDao.getCarrerasPorParticipante(dni));
+        model.addAttribute("codParticipante", dni);
+        return "carrera/listByParticipante";
+    }
+
+
 
 }

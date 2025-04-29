@@ -81,5 +81,14 @@ public class CarreraDao {
             return null;
         }
     }
+    public List<Carrera> getCarrerasPorParticipante(String dniParticipante) {
+        try {
+            return jdbcTemplate.query(
+                    "SELECT c.* FROM Carrera c JOIN Inscripcion i ON c.cod = i.codCarrera WHERE i.dniParticipante = ?",
+                    new CarreraRowMapper(), dniParticipante);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
 
 }

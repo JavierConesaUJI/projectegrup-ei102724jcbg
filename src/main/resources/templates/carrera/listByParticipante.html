@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Carreras del Participante</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body class="container mt-5">
+
+<h1 class="mb-4">Información Atleta</h1>
+
+<h2 class="mb-4">Carreras en las que estas inscrito:</h2>
+
+<p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>Distancia</th>
+    <th>Altitud</th>
+    <th>Inicio</th>
+    <th>Fin</th>
+    <th>Categoría</th>
+    <th>Acciones</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="carrera : ${carreras}">
+    <td th:text="${carrera.distancia}"></td>
+    <td th:text="${carrera.altitud}"></td>
+    <td th:text="${carrera.inicio}"></td>
+    <td th:text="${carrera.fin}"></td>
+    <td th:text="${carrera.categoria}"></td>
+    <td>
+      <a class="btn btn-danger btn-sm"
+         th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}">
+        Desinscribirse
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<a class="btn btn-info" th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>
