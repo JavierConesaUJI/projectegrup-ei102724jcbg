@@ -5,10 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Carrera;
 
 
@@ -80,6 +77,17 @@ public class CarreraController {
         model.addAttribute("codCompeticion", codCompeticion);  // para mostrarlo en la vista
         return "carrera/listByCompeticion";
     }
+
+    @RequestMapping("/porCompeticionViewer/{codCompeticion}")
+    public String listCarrerasPorCompeticionViewer(@PathVariable String codCompeticion,
+                                                   @RequestParam String dniParticipante,
+                                                   Model model) {
+        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("dniParticipante", dniParticipante);  // ✨ nuevo
+        return "carrera/listByCompeticionViewer";
+    }
+
 
     @RequestMapping(value="/add")
     public String addCarrera(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCompeticion,

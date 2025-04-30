@@ -91,4 +91,12 @@ public class CarreraDao {
         }
     }
 
+    public Carrera getCarreraCod(String cod) {
+        try {
+            return jdbcTemplate.queryForObject("SELECT * FROM Carrera WHERE cod=?", new CarreraRowMapper(), cod);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
 }

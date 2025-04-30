@@ -28,7 +28,10 @@
     <td th:text="${competicion.fechaInicio}"></td>
     <td th:text="${competicion.fechaFin}"></td>
     <td th:text="${competicion.tasaDeRegistro}"></td>
-    <td><a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
+    <td><a th:href="@{/carrera/porCompeticionViewer/{cod}(cod=${competicion.cod}, dniParticipante='20924430N')}">
+      Ver Carreras
+    </a>
+    </td>
 
   </tr>
   </tbody>

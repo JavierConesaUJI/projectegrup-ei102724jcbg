@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Inscripción Exitosa</title></head>
+<body>
+<h2 th:text="${mensaje}"></h2>
+<p>Te has inscrito a la carrera con código: <span th:text="${carrera.cod}"></span></p>
+<a href="/competicion/list">Volver</a>
+</body>
+</html>

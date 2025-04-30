@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Carreras por competición</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
+
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>Distancia</th>
+    <th>Altitud</th>
+    <th>Inicio</th>
+    <th>Fin</th>
+    <th>Categoría</th>
+    <th>Inscripciones</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="carrera : ${carreras}">
+    <td th:text="${carrera.distancia}"></td>
+    <td th:text="${carrera.altitud}"></td>
+    <td th:text="${carrera.inicio}"></td>
+    <td th:text="${carrera.fin}"></td>
+    <td th:text="${carrera.categoria}"></td>
+    <td>
+      <a class="btn btn-success"
+         th:href="@{/inscripcion/inscribirCompeticion(
+       codCompeticion=${codCompeticion},
+       dniParticipante='20924430N')}">
+        Inscribirse a la competición
+      </a>
+    </td>
+    <td>
+      <a class="btn btn-info"
+         th:href="@{/registroTiempo/porCarrera/{codCarrera}(
+                  codCarrera=${carrera.cod},
+                  codCompeticion=${codCompeticion})}">
+        Ver resultados
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+<a class="btn btn-info" href="/competicion/list">Volver a Competiciones</a>
+</body>
+</html>

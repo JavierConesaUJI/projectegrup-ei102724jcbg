@@ -1,16 +1,23 @@
 package es.uji.ei1027.project.controller;
 
 
+import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.dao.InscripcionDao;
+import es.uji.ei1027.project.dao.ParticipanteDao;
+import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.Inscripcion;
+import es.uji.ei1027.project.model.Participante;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/inscripcion")
@@ -64,5 +71,55 @@ public class InscripcionController {
         inscripcionDao.deleteInscripcion(cod);
         return "redirect:../list";
     }
+
+    @Autowired
+    ParticipanteDao participanteDao;
+
+    @Autowired
+    CarreraDao carreraDao;
+
+    @RequestMapping("/inscribirCompeticion")
+    public String inscribirCompeticion(@RequestParam String codCompeticion,
+                                       @RequestParam String dniParticipante,
+                                       Model model) {
+
+        Participante participante = participanteDao.getParticipante(dniParticipante);
+        if (participante == null) {
+            model.addAttribute("error", "Participante no encontrado.");
+            return "inscripcion/error";
+        }
+
+        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
+        List<Inscripcion> inscripcionesExistentes = inscripcionDao.getInscripcion();
+
+        List<Carrera> carrerasInscritas = new ArrayList<>();
+
+        for (Carrera carrera : carreras) {
+            boolean yaInscrito = inscripcionesExistentes.stream()
+                    .anyMatch(ins -> ins.getCodCarrera().equals(carrera.getCod()) &&
+                            ins.getDniParticipante().equals(dniParticipante));
+            if (!yaInscrito) {
+                Inscripcion inscripcion = new Inscripcion();
+                inscripcion.setCod(UUID.randomUUID().toString());
+                inscripcion.setHora(new Date());
+                inscripcion.setCodCarrera(carrera.getCod());
+                inscripcion.setDniParticipante(dniParticipante);
+                inscripcionDao.addInscripcion(inscripcion);
+                carrerasInscritas.add(carrera);
+            }
+        }
+
+        if (carrerasInscritas.isEmpty()) {
+            model.addAttribute("error", "Ya estás inscrito en todas las carreras de esta competición.");
+            return "inscripcion/error";
+        }
+
+        model.addAttribute("mensaje", "Te has inscrito correctamente a la competición.");
+        model.addAttribute("carreras", carrerasInscritas);
+        return "inscripcion/successCompeticion";
+    }
+
+
+
 
 }

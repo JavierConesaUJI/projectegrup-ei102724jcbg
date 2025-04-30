@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Inscripción Completa</title></head>
+<body>
+<h2 th:text="${mensaje}"></h2>
+
+<h4>Carreras inscritas:</h4>
+<ul>
+  <li th:each="carrera : ${carreras}" th:text="'Carrera: ' + ${carrera.cod} + ', Categoría: ' + ${carrera.categoria}"></li>
+</ul>
+
+<a href="/competicion/list">Volver</a>
+</body>
+</html>
