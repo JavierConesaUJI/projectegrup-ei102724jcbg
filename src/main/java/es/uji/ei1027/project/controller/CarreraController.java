@@ -30,9 +30,10 @@ public class CarreraController {
         return "carrera/list";
     }
 
-    @RequestMapping("/viewersList")
-    public String viewersListCarreras(Model model) {
-        model.addAttribute("carrera", carreraDao.getCarrera());
+    @RequestMapping("/viewersList/{codCompeticion}")
+    public String viewersListCarreras(@PathVariable String codCompeticion, Model model) {
+        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        model.addAttribute("codCompeticion", codCompeticion);
         return "carrera/viewersList";
     }
 

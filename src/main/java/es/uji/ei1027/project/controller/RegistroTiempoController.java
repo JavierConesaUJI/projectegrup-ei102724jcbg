@@ -96,6 +96,17 @@ public class RegistroTiempoController {
                 registroTiempoDao.getRegistrosPorCarrera(codCarrera));
         return "registroTiempo/listByCarrera";
     }
+    @GetMapping("/porCarreraViewer/{codCarrera}")
+    public String listByCarreraViewer(
+            @PathVariable String codCarrera,
+            @RequestParam("codCompeticion") String codCompeticion,
+            Model model) {
+        model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("registrosTiempo",
+                registroTiempoDao.getRegistrosPorCarrera(codCarrera));
+        return "registroTiempo/listByCarreraViewer";
+    }
 
 
 }
