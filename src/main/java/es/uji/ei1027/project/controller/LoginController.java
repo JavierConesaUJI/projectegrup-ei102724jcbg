@@ -53,15 +53,13 @@ public class LoginController {
     @GetMapping("/login")
     public String loginForm(Model model) {
         model.addAttribute("user", new UserDetails());
-        System.out.println("Cargando formulario de login...");
-        return "login"; // Usa un formulario de login genérico (login.html)
+        return "login";
     }
 
     @PostMapping("/login")
     public String checkLogin(@ModelAttribute("user") UserDetails user,
                              BindingResult bindingResult, HttpSession session,
                              RedirectAttributes redirectAttributes) {
-        // Validación de campos vacíos
         UserValidator userValidator = new UserValidator();
         userValidator.validate(user, bindingResult);
         if (bindingResult.hasErrors()) {
