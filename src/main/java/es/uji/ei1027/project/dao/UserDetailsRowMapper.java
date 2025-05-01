@@ -13,6 +13,7 @@ public class UserDetailsRowMapper implements RowMapper<UserDetails> {
         user.setUsername(rs.getString("username"));
         user.setPassword(rs.getString("password"));
         user.setTipoUsuario(rs.getString("tipo_usuario"));
+
         return user;
     }
 }

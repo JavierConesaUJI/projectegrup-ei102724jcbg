@@ -8,6 +8,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @Controller
 @RequestMapping("/sponsor")
 public class SponsorController {
@@ -36,6 +38,10 @@ public class SponsorController {
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "sponsor/add";
+
+        String generatedCode = generateSponsorCode();
+        sponsor.setCod(generatedCode);
+
         sponsorDao.addSponsor(sponsor);
         return "redirect:list";
     }
@@ -60,5 +66,10 @@ public class SponsorController {
     public String processDelete(@PathVariable String cod) {
         sponsorDao.deleteSponsor(cod);
         return "redirect:../list";
+    }
+
+
+    private String generateSponsorCode() {
+        return "S" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }
