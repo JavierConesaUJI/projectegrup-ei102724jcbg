@@ -3,21 +3,17 @@ package es.uji.ei1027.project.controller;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.servlet.ModelAndView;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
-
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import es.uji.ei1027.project.dao.UserDao;
 import es.uji.ei1027.project.model.UserDetails;
-
-import java.util.Arrays;
-import java.util.List;
+import org.springframework.web.bind.annotation.PostMapping;
 
 class UserValidator implements Validator {
     @Override
@@ -40,47 +36,52 @@ class UserValidator implements Validator {
 
 @Controller
 public class LoginController {
-    @Autowired
+
     private UserDao userDao;
 
-    @RequestMapping("/login")
-    public String login(Model model) {
+    @Autowired
+    @Qualifier("jdbcUsuarioDao")
+    public void setUserDao(UserDao userDao) {this.userDao = userDao;}
+
+
+    @GetMapping("/login") // Mapeo a la raíz para mostrar el formulario de login
+    public String loginForm(Model model) {
         model.addAttribute("user", new UserDetails());
-        return "login";
+        System.out.println("Cargando formulario de login...");
+        return "login"; // Usa un formulario de login genérico (login.html)
     }
 
-    @RequestMapping(value="/login", method=RequestMethod.POST)
+    @PostMapping("/login") // Mapeo a la raíz para procesar el login
     public String checkLogin(@ModelAttribute("user") UserDetails user,
                              BindingResult bindingResult, HttpSession session) {
+        // Validación de campos vacíos
         UserValidator userValidator = new UserValidator();
         userValidator.validate(user, bindingResult);
         if (bindingResult.hasErrors()) {
             return "login";
         }
-        // Comprova que el login siga correcte
-        // intentant carregar les dades de l'usuari
-        user = userDao.loadUserByUsername(user.getUsername(), user.getPassword());
-        if (user == null) {
-            bindingResult.rejectValue("password", "badpw", "Contrasenya incorrecta");
+
+        // Verificación en la base de datos
+        UserDetails loggedUser = userDao.loadUserByUsername(user.getUsername(), user.getPassword());
+        if (loggedUser == null) {
+            bindingResult.rejectValue("password", "badpw", "Credenciales incorrectas");
             return "login";
         }
-        // Autenticats correctament.
-        // Guardem les dades de l'usuari autenticat a la sessió
-        session.setAttribute("user", user);
 
-        String nextUrl = (String) session.getAttribute("nextUrl");
+        // Guardar usuario en sesión
+        session.setAttribute("user", loggedUser);
 
-        if (nextUrl != null) {
-            session.removeAttribute("nextUrl");
-            return "redirect:" + nextUrl;
+        // Redirigir según el tipo de usuario
+        if (loggedUser.getTipoUsuario().equals("promotor")) {
+            return "redirect:/promotor/index";
+        } else if (loggedUser.getTipoUsuario().equals("participante")) {
+            return "redirect:/participante/index";
+        } else {
+            // Manejar otros tipos de usuarios o un caso por defecto
+            return "redirect:/"; // Redirigir a la página principal por defecto
         }
-        // Torna a la pàgina principal
-        return "redirect:/";
     }
 
-    @RequestMapping("/logout")
-    public String logout(HttpSession session) {
-        session.invalidate();
-        return "redirect:/";
-    }
 }
+
+

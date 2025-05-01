@@ -1,0 +1,3 @@
+Username	Password (Encrypted)
+bob	GiSkKq1wJyWHEi7xuAIfSLHj9bmxUuR9
+alice	xcob/CIOwIQe4tGgZlL5caLTQTqqeSpb
