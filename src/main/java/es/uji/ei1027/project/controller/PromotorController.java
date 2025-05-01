@@ -83,4 +83,15 @@ public class PromotorController {
             return "redirect:/login";
         }
     }
+
+    @RequestMapping(value="/ajustes", method = RequestMethod.GET)
+    public String mostrarAjustes(HttpSession session, Model model) {
+        if (session.getAttribute("user") == null)
+            return "redirect:/login/promotor";
+        Promotor promotor = (Promotor) session.getAttribute("user");
+        model.addAttribute("promotor", promotor);
+        return "promotor/ajustes";
+    }
+
+
 }

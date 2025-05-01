@@ -12,6 +12,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @Controller
 @RequestMapping("/competicion")
 public class CompeticionController {
@@ -70,6 +72,10 @@ public class CompeticionController {
             BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "competicion/update";
+
+        String generatedCode = generateCompeticionCode();
+        competicion.setCod(generatedCode);
+
         competicionDao.updateCompeticion(competicion);
         return "redirect:list";
     }
@@ -78,5 +84,9 @@ public class CompeticionController {
     public String processDelete(@PathVariable String cod) {
         competicionDao.deleteCompeticion(cod);
         return "redirect:../list";
+    }
+
+    private String generateCompeticionCode() {
+        return "C" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }

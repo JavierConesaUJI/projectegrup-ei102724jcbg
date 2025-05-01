@@ -14,8 +14,7 @@
       th:object="${competicion}" method="post">
   <table>
     <tr>
-      <td><label>Cod</label></td>
-      <td><input type="text" th:field="*{cod}" /></td>
+      <td><input type="text" th:field="*{cod}" readonly="readonly" hidden="true" /></td>
     </tr>
     <tr>
       <td><label>Nombre</label></td>
