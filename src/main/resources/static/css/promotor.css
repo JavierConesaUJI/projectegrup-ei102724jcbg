@@ -1,12 +1,33 @@
+body{
+    font-family: 'Inter';
+    height: 100%;
+    margin: 0;
+    padding: 0;
+
+    background-image: url(../img/mont.jpg);
+    background-size: cover;
+}
+
 header img {
     height: 100px;
     margin-left: 50px;
     margin-top: 10px;
 }
 
-.logo {
-    display: flex;
+.header{
+    background-color: #abb9c546;
     padding: 20px;
+}
+
+.logo {
+    align-items: center;
+    margin-left: 20px;
+}
+
+.logo img{
+    height: 100px;
+    object-fit: cover;
+    width: 350px;
 }
 
 .contenido {
@@ -18,18 +39,23 @@ header img {
 }
 
 .accesos {
-    width: 50%;
+    width: 30%;
     display: flex;
     justify-content: center;
     align-items: center;
 
     gap: 40px;
     flex-direction: column;
+    background-color:  #abb9c5b9;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
 }
 
 .contenido a {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 25px;
+    font-weight: 600;
+    color: black;
 }
 
 .imagen {
