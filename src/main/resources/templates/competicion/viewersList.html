@@ -3,9 +3,21 @@
 <head>
   <title>Listado de Competiciones</title>
   <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
 </head>
 <body>
+<header class="header">
+  <div class="logo">
+    <img src="/img/logo.png" alt="Gestión de MoRMaS">
+  </div>
+</header>
+<section class="hero">
+<div class="competiciones">
+
+
 <h1>Listado de Competiciones</h1>
 <table class="table table-striped">
   <thead>
@@ -28,12 +40,14 @@
     <td th:text="${competicion.fechaInicio}"></td>
     <td th:text="${competicion.fechaFin}"></td>
     <td th:text="${competicion.tasaDeRegistro}"></td>
-    <td><a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
+    <td><a class="btn btn-info" th:href="@{/carrera/viewersList/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
 
   </tr>
   </tbody>
 </table>
 <br><br>
 <a class="btn btn-info" href="/">Volver</a>
+</div>
+</section>
 </body>
 </html>

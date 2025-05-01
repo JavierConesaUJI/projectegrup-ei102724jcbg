@@ -24,12 +24,12 @@ class UserValidator implements Validator {
     public void validate(Object obj, Errors errors) {
         UserDetails user = (UserDetails) obj;
         if (user.getUsername().trim().equals(""))
-            errors.rejectValue("username", "obligatori",
-                    "Cal introduir un valor");
+            errors.rejectValue("username", "obligatorio",
+                    "Hace falta introducir un valor");
 
         if (user.getPassword().trim().equals(""))
             errors.rejectValue("password", "obligatoria",
-                    "Cal introduir un valor");
+                    "Hace falta introducir un valor");
 
     }
 }
