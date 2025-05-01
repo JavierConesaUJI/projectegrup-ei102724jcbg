@@ -1,3 +1,3 @@
 Username	Password (Encrypted)
-bob	GiSkKq1wJyWHEi7xuAIfSLHj9bmxUuR9
-alice	xcob/CIOwIQe4tGgZlL5caLTQTqqeSpb
+bob	4G6XYmDw/UOgEgTPY9yObUdy83g03KS6
+alice	2Rkp/Jj8MHP1rdtRqDV88MmN25Lmvcj8
