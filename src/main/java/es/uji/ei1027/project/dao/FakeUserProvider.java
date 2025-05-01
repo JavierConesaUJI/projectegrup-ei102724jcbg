@@ -44,5 +44,10 @@ public class FakeUserProvider implements UserDao {
     public Collection<UserDetails> listAllUsers() {
         return knownUsers.values();
     }
+
+    @Override
+    public void addUser(UserDetails user) {
+        knownUsers.put(user.getUsername(), user);
+    }
 }
 
