@@ -39,7 +39,7 @@
     </tr>
     <tr>
       <td><label>DNI de promotor</label></td>
-      <td><input type="text" th:field="*{dniPromotor}" /></td>
+      <td><input type="text" th:field="*{dniPromotor}" th:value="${dniPromotor}" readonly/></td>
     </tr>
     <tr>
       <td colspan="2"><input type="submit" class="btn btn-success" value="Añadir competicion" /></td>

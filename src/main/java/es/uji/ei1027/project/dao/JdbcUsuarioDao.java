@@ -56,4 +56,14 @@ public class JdbcUsuarioDao implements UserDao {
         jdbcTemplate.update(sql, user.getUsername(), encryptedPassword, user.getTipoUsuario());
     }
 
+    @Override
+    public String getPromotorDniByUsername(String username) {
+        String sql = "SELECT username FROM Usuario WHERE username = ? AND tipo_usuario = 'promotor'";
+        try {
+            return jdbcTemplate.queryForObject(sql, String.class, username);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
 }

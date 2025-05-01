@@ -18,14 +18,14 @@
         </div>
 
         <div class="mb-3">
-            <label for="username" class="form-label">Nombre de usuario:</label>
-            <input type="text" th:field="*{username}" class="form-control" id="username"/>
+            <label for="username" class="form-label">DNI:</label>
+            <input type="text" th:field="*{username}" class="form-control" id="username" maxlength="50"/>
             <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger"></div>
         </div>
 
         <div class="mb-3">
             <label for="password" class="form-label">Contraseña:</label>
-            <input type="password" th:field="*{password}" class="form-control" id="password"/>
+            <input type="password" th:field="*{password}" class="form-control" id="password" maxlength="50"/>
             <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
         </div>
 

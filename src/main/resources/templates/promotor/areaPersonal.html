@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/base}">
+<head>
+  <meta charset="UTF-8" />
+  <title>Área Personal del Promotor</title>
+  <link rel="stylesheet" href="/css/promotor.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="container mt-4">
+    <h1>Área Personal del Promotor</h1>
+
+    <div th:if="${session.promotor != null}">
+      <h2>Información del Promotor</h2>
+      <p><strong>Nombre:</strong> <span th:text="${session.promotor.nombre}"></span></p>
+      <p><strong>DNI:</strong> <span th:text="${session.promotor.dni}"></span></p>
+      <p><strong>Organización:</strong> <span th:text="${session.promotor.nombreOrganizacion}"></span></p>
+      <p><strong>Email:</strong> <span th:text="${session.promotor.email}"></span></p>
+      <p><strong>Teléfono:</strong> <span th:text="${session.promotor.telefono}"></span></p>
+    </div>
+
+    <div th:unless="${session.promotor != null}">
+      <p>No se pudo cargar la información del promotor. Por favor, intente iniciar sesión nuevamente.</p>
+    </div>
+
+    <h2>Otras Acciones</h2>
+    <ul>
+      <li><a href="/competicion/list">Gestionar Competiciones</a></li>
+      <li><a href="/participante/list">Gestionar Participantes</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

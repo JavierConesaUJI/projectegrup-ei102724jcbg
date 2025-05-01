@@ -1,5 +1,7 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.PromotorDao;
+import es.uji.ei1027.project.model.Promotor;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import es.uji.ei1027.project.dao.UserDao;
 import es.uji.ei1027.project.model.UserDetails;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 class UserValidator implements Validator {
     @Override
@@ -38,22 +41,26 @@ class UserValidator implements Validator {
 public class LoginController {
 
     private UserDao userDao;
+    private PromotorDao promotorDao;
 
     @Autowired
     @Qualifier("jdbcUsuarioDao")
     public void setUserDao(UserDao userDao) {this.userDao = userDao;}
 
+    @Autowired
+    public void setPromotorDao(PromotorDao promotorDao) {this.promotorDao = promotorDao;}
 
-    @GetMapping("/login") // Mapeo a la raíz para mostrar el formulario de login
+    @GetMapping("/login")
     public String loginForm(Model model) {
         model.addAttribute("user", new UserDetails());
         System.out.println("Cargando formulario de login...");
         return "login"; // Usa un formulario de login genérico (login.html)
     }
 
-    @PostMapping("/login") // Mapeo a la raíz para procesar el login
+    @PostMapping("/login")
     public String checkLogin(@ModelAttribute("user") UserDetails user,
-                             BindingResult bindingResult, HttpSession session) {
+                             BindingResult bindingResult, HttpSession session,
+                             RedirectAttributes redirectAttributes) {
         // Validación de campos vacíos
         UserValidator userValidator = new UserValidator();
         userValidator.validate(user, bindingResult);
@@ -73,13 +80,32 @@ public class LoginController {
 
         // Redirigir según el tipo de usuario
         if (loggedUser.getTipoUsuario().equals("promotor")) {
-            return "redirect:/promotor/index";
+            String promotorDni = userDao.getPromotorDniByUsername(loggedUser.getUsername());
+            if (promotorDni != null) {
+                Promotor promotor = promotorDao.getPromotor(promotorDni);
+                if (promotor != null) {
+                    session.setAttribute("promotor", promotor);
+                    return "redirect:/promotor/index";
+                } else {
+                    redirectAttributes.addFlashAttribute("errorMessage", "No se encontró información del promotor.");
+                    return "redirect:/login";
+                }
+            } else {
+                redirectAttributes.addFlashAttribute("errorMessage", "No se encontró el DNI del promotor.");
+                return "redirect:/login";
+            }
         } else if (loggedUser.getTipoUsuario().equals("participante")) {
             return "redirect:/participante/index";
         } else {
-            // Manejar otros tipos de usuarios o un caso por defecto
-            return "redirect:/"; // Redirigir a la página principal por defecto
+            return "redirect:/";
         }
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session, RedirectAttributes redirectAttributes) {
+        session.invalidate();
+        redirectAttributes.addFlashAttribute("message", "Sesión cerrada correctamente.");
+        return "redirect:/";
     }
 
 }

@@ -7,5 +7,5 @@ public interface UserDao {
     UserDetails loadUserByUsername(String username, String password);
     Collection<UserDetails> listAllUsers();
     void addUser(UserDetails user);
-
+    String getPromotorDniByUsername(String username);
 }

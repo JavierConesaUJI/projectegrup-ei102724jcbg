@@ -4,6 +4,8 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.CompeticionDao;
 import es.uji.ei1027.project.model.Competicion;
+import es.uji.ei1027.project.model.Promotor;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,8 +35,17 @@ public class CompeticionController {
     }
 
     @RequestMapping(value="/add")
-    public String addCompeticiones(Model model) {
-        model.addAttribute("competicion", new Competicion());
+    public String addCompeticiones(Model model, HttpSession session) {
+        Competicion competicion = new Competicion();
+        Promotor promotor = (Promotor) session.getAttribute("promotor");
+        System.out.println(promotor.toString());
+        if (promotor != null) {
+            competicion.setDniPromotor(promotor.getDni());
+            model.addAttribute("dniPromotor", promotor.getDni());
+        } else {
+            model.addAttribute("dniPromotor", null);
+        }
+        model.addAttribute("competicion", competicion);
         return "competicion/add";
     }
 
