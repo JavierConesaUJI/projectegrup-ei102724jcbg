@@ -7,6 +7,7 @@ import es.uji.ei1027.project.dao.ParticipanteDao;
 import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.Inscripcion;
 import es.uji.ei1027.project.model.Participante;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -80,14 +81,16 @@ public class InscripcionController {
 
     @RequestMapping("/inscribirCompeticion")
     public String inscribirCompeticion(@RequestParam String codCompeticion,
-                                       @RequestParam String dniParticipante,
+                                       HttpSession session,
                                        Model model) {
 
-        Participante participante = participanteDao.getParticipante(dniParticipante);
-        if (participante == null) {
-            model.addAttribute("error", "Participante no encontrado.");
+        Participante participante = (Participante) session.getAttribute("participante");
+        if (participante == null){
+            model.addAttribute("error", "Debes iniciar sesión como atleta para inscribirte.");
             return "inscripcion/error";
         }
+
+        String dniParticipante = participante.getDni();
 
         List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
         List<Inscripcion> inscripcionesExistentes = inscripcionDao.getInscripcion();
@@ -118,6 +121,7 @@ public class InscripcionController {
         model.addAttribute("carreras", carrerasInscritas);
         return "inscripcion/successCompeticion";
     }
+
 
 
 

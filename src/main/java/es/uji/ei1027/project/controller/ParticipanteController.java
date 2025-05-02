@@ -5,10 +5,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.dao.ParticipanteDao;
 
@@ -69,5 +66,10 @@ public class ParticipanteController {
     public String processDelete(@PathVariable String dni) {
         participanteDao.deleteParticipante(dni);
         return "redirect:../list";
+    }
+
+    @GetMapping("/menu")
+    public String mostrarMenuParticipante() {
+        return "participante/menu";
     }
 }

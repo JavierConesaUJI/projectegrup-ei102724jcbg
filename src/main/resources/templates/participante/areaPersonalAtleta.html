@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/base}">
+<head>
+  <meta charset="UTF-8" />
+  <title>Área Personal del Atleta</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div layout:fragment="content">
+  <div class="container mt-4">
+    <h1>Área Personal del Atleta</h1>
+
+    <div th:if="${session.participante != null}">
+      <h2>Información del Atleta</h2>
+      <p><strong>Nombre:</strong> <span th:text="${session.participante.nombre}"></span> <span th:text="${session.participante.apellido}"></span></p>
+      <p><strong>DNI:</strong> <span th:text="${session.participante.dni}"></span></p>
+      <p><strong>Fecha de nacimiento:</strong> <span th:text="${session.participante.fechaNacimiento}"></span></p>
+      <p><strong>Categoría:</strong> <span th:text="${session.participante.categoria}"></span></p>
+      <p><strong>Email:</strong> <span th:text="${session.participante.email}"></span></p>
+      <p><strong>Método de pago:</strong> <span th:text="${session.participante.metodoDePago}"></span></p>
+    </div>
+
+    <div th:unless="${session.participante != null}">
+      <p>No se pudo cargar la información del atleta. Por favor, vuelva a iniciar sesión.</p>
+    </div>
+
+    <a class="btn btn-info mt-4" href="/atleta/menu">Volver</a>
+  </div>
+</div>
+</body>
+</html>

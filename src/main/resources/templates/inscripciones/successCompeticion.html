@@ -1,14 +1,49 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Inscripción Completa</title></head>
+<head>
+  <meta charset="UTF-8" />
+  <title>Inscripción Completada</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
 <body>
-<h2 th:text="${mensaje}"></h2>
+<header class="header">
+  <div class="logo">
+    <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+  </div>
+</header>
 
-<h4>Carreras inscritas:</h4>
-<ul>
-  <li th:each="carrera : ${carreras}" th:text="'Carrera: ' + ${carrera.cod} + ', Categoría: ' + ${carrera.categoria}"></li>
-</ul>
+<section class="container mt-4">
+  <h2 class="text-success">¡Inscripción realizada con éxito!</h2>
 
-<a href="/competicion/list">Volver</a>
+  <p class="mt-3" th:text="${mensaje}"></p>
+
+  <h4 class="mt-4">Carreras en las que te has inscrito:</h4>
+
+  <table class="table table-bordered mt-3">
+    <thead>
+    <tr>
+      <th>Distancia</th>
+      <th>Altitud</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Categoría</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="carrera : ${carreras}">
+      <td th:text="${carrera.distancia}"></td>
+      <td th:text="${carrera.altitud}"></td>
+      <td th:text="${carrera.inicio}"></td>
+      <td th:text="${carrera.fin}"></td>
+      <td th:text="${carrera.categoria}"></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <a class="btn btn-primary mt-4" href="/competicion/viewersList">Volver a competiciones</a>
+</section>
+
 </body>
 </html>

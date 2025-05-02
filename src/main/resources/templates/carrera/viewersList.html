@@ -10,48 +10,62 @@
 <body>
 
 <header class="header">
-        <div class="logo">
-            <img src="/img/logo.png" alt="Gestión de MoRMaS">
-        </div>
+    <div class="logo">
+        <img src="/img/logo.png" alt="Gestión de MoRMaS">
+    </div>
 </header>
+
 <section class="hero">
     <div class="competiciones">
-<h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
+        <h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
 
-<table class="table table-striped">
-    <thead>
-    <tr>
-        <th>Distancia</th>
-        <th>Altitud</th>
-        <th>Inicio</th>
-        <th>Fin</th>
-        <th>Categoría</th>
-        <th></th>
-        <th></th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="carrera : ${carreras}">
-        <td th:text="${carrera.distancia}"></td>
-        <td th:text="${carrera.altitud}"></td>
-        <td th:text="${carrera.inicio}"></td>
-        <td th:text="${carrera.fin}"></td>
-        <td th:text="${carrera.categoria}"></td>
-        <td>
-            <a class="btn btn-info"
-               th:href="@{/registroTiempo/porCarreraViewer/{codCarrera}(
-                  codCarrera=${carrera.cod},
-                  codCompeticion=${codCompeticion})}">
-                Ver resultados
-            </a>
-        </td>
+        <!-- Mostrar error si no hay participante en sesión -->
+        <div class="alert alert-danger" th:if="${session.participante == null}">
+            Debes iniciar sesión como atleta para inscribirte.
+        </div>
 
-    </tr>
-    </tbody>
-</table>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Distancia</th>
+                <th>Altitud</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Categoría</th>
+                <th>Inscripciones</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="carrera : ${carreras}">
+                <td th:text="${carrera.distancia}"></td>
+                <td th:text="${carrera.altitud}"></td>
+                <td th:text="${carrera.inicio}"></td>
+                <td th:text="${carrera.fin}"></td>
+                <td th:text="${carrera.categoria}"></td>
+                <td>
+                    <a class="btn btn-success"
+                       th:if="${session.participante != null}"
+                       th:href="@{/inscripcion/inscribirCompeticion(codCompeticion=${codCompeticion})}">
+                        Inscribirse a la competición
+                    </a>
 
-<a class="btn btn-info" href="/competicion/viewersList">Volver a Competiciones</a>
-</div>
+                </td>
+                <td>
+                    <a class="btn btn-info"
+                       th:href="@{/registroTiempo/porCarreraViewer/{codCarrera}(
+                      codCarrera=${carrera.cod},
+                      codCompeticion=${codCompeticion})}">
+                        Ver resultados
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a class="btn btn-info" href="/competicion/viewersList">Volver a Competiciones</a>
+    </div>
 </section>
+
 </body>
 </html>

@@ -1,9 +1,28 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Error</title></head>
+<head>
+    <meta charset="UTF-8" />
+    <title>Error de inscripción</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
 <body>
-<h2>Ha ocurrido un error</h2>
-<p th:text="${error}"></p>
-<a href="javascript:history.back()">Volver</a>
+
+<header class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS" /></a>
+    </div>
+</header>
+
+<section class="container mt-5">
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">¡Error al inscribirse!</h4>
+        <p th:text="${error}">Ha ocurrido un error durante la inscripción.</p>
+        <hr>
+        <a class="btn btn-secondary mt-3" href="/competicion/viewersList">Volver a competiciones</a>
+    </div>
+</section>
+
 </body>
 </html>
