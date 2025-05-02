@@ -15,8 +15,7 @@
               th:object="${sponsor}" method="post">
             <table>
                 <tr>
-                    <td><label>Codigo</label></td>
-                    <td><input type="text" th:field="*{cod}" /></td>
+                    <td><input type="text" th:field="*{cod}" readonly="readonly" hidden="true" /></td>
                 </tr>
                 <tr>
                     <td><label>Nombre</label></td>

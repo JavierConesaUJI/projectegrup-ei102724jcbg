@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resultados de la carrera</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<header class="header">
+  <div class="logo">
+    <img src="/img/logo.png" alt="Gestión de MoRMaS">
+  </div>
+</header>
+<section class="hero">
+  <div class="competiciones">
+<h1>Resultados de la carrera <span th:text="${codCarrera}"></span></h1>
+
+
+<table class="table table-striped mt-3">
+  <thead>
+  <tr>
+    <th>Punto control</th>
+    <th>Tiempo</th>
+    <th>Comentarios</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="rt : ${registrosTiempo}">
+    <td th:text="${rt.codPuntoControl}"></td>
+    <td th:text="${rt.tiempo}"></td>
+    <td th:text="${rt.comentarios}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<a class="btn btn-secondary mt-3"
+   th:href="@{/carrera/viewersList/{codCompeticion}
+                (codCompeticion=${codCompeticion})}">
+  Volver a Carreras
+</a>
+
+  </div>
+</section>
+</body>
+</html>

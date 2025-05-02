@@ -22,6 +22,11 @@ public class FakeUserProvider implements UserDao {
         userBob.setUsername("bob");
         userBob.setPassword(passwordEncryptor.encryptPassword("bob"));
         knownUsers.put("bob", userBob);
+
+        UserDetails user3 = new UserDetails();
+        userBob.setUsername("28189057X");
+        userBob.setPassword(passwordEncryptor.encryptPassword("28189057X"));
+        knownUsers.put("28189057X", user3);
     }
 
     @Override
@@ -43,6 +48,16 @@ public class FakeUserProvider implements UserDao {
     @Override
     public Collection<UserDetails> listAllUsers() {
         return knownUsers.values();
+    }
+
+    @Override
+    public void addUser(UserDetails user) {
+        knownUsers.put(user.getUsername(), user);
+    }
+
+    @Override
+    public String getPromotorDniByUsername(String username) {
+        return "";
     }
 }
 

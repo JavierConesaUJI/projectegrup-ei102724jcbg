@@ -14,8 +14,7 @@
       th:object="${competicion}" method="post">
   <table>
     <tr>
-      <td><label>Cod</label></td>
-      <td><input type="text" th:field="*{cod}" /></td>
+      <td><input type="text" th:field="*{cod}" readonly="readonly" hidden="true" /></td>
     </tr>
     <tr>
       <td><label>Nombre</label></td>
@@ -39,7 +38,7 @@
     </tr>
     <tr>
       <td><label>DNI de promotor</label></td>
-      <td><input type="text" th:field="*{dniPromotor}" /></td>
+      <td><input type="text" th:field="*{dniPromotor}" th:value="${dniPromotor}" readonly/></td>
     </tr>
     <tr>
       <td colspan="2"><input type="submit" class="btn btn-success" value="Añadir competicion" /></td>

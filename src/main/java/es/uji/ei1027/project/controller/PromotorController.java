@@ -3,6 +3,8 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.PromotorDao;
 import es.uji.ei1027.project.model.Promotor;
+import es.uji.ei1027.project.model.UserDetails;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -70,4 +72,26 @@ public class PromotorController {
         promotorDao.deletePromotor(dni);
         return "redirect:../list";
     }
+
+    @RequestMapping(value = "/areaPersonal", method = RequestMethod.GET)
+    public String viewPromotorArea(Model model, HttpSession session) {
+        Promotor promotor = (Promotor) session.getAttribute("promotor");
+        if (promotor != null) {
+            model.addAttribute("promotor", promotor);
+            return "promotor/areaPersonal";
+        } else {
+            return "redirect:/login";
+        }
+    }
+
+    @RequestMapping(value="/ajustes", method = RequestMethod.GET)
+    public String mostrarAjustes(HttpSession session, Model model) {
+        if (session.getAttribute("user") == null)
+            return "redirect:/login/promotor";
+        Promotor promotor = (Promotor) session.getAttribute("user");
+        model.addAttribute("promotor", promotor);
+        return "promotor/ajustes";
+    }
+
+
 }

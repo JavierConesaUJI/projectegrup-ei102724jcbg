@@ -4,11 +4,15 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.CompeticionDao;
 import es.uji.ei1027.project.model.Competicion;
+import es.uji.ei1027.project.model.Promotor;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/competicion")
@@ -33,8 +37,17 @@ public class CompeticionController {
     }
 
     @RequestMapping(value="/add")
-    public String addCompeticiones(Model model) {
-        model.addAttribute("competicion", new Competicion());
+    public String addCompeticiones(Model model, HttpSession session) {
+        Competicion competicion = new Competicion();
+        Promotor promotor = (Promotor) session.getAttribute("promotor");
+        System.out.println(promotor.toString());
+        if (promotor != null) {
+            competicion.setDniPromotor(promotor.getDni());
+            model.addAttribute("dniPromotor", promotor.getDni());
+        } else {
+            model.addAttribute("dniPromotor", null);
+        }
+        model.addAttribute("competicion", competicion);
         return "competicion/add";
     }
 
@@ -59,6 +72,10 @@ public class CompeticionController {
             BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "competicion/update";
+
+        String generatedCode = generateCompeticionCode();
+        competicion.setCod(generatedCode);
+
         competicionDao.updateCompeticion(competicion);
         return "redirect:list";
     }
@@ -67,5 +84,9 @@ public class CompeticionController {
     public String processDelete(@PathVariable String cod) {
         competicionDao.deleteCompeticion(cod);
         return "redirect:../list";
+    }
+
+    private String generateCompeticionCode() {
+        return "C" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }

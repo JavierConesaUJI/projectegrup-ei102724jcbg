@@ -1,32 +1,58 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{fragments/base}">>
 <head>
-    <link rel="stylesheet" type="text/css"
-          href="/css/natacio.css"
-          th:href="@{/css/style.css}"/>
-    <title>Login</title>
     <meta charset="UTF-8"/>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/latest/css/bootstrap.min.css"/>
-
+    <title>Login</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/latest/css/bootstrap.min.css" rel="stylesheet"/>
 </head>
 <body>
-<div layout:fragment="content">
-    <h2>Acceso</h2>
-    <form action="#" th:action="@{/login}"
-          th:object="${user}" method="post">
-        <p>
-            <label>Nombre de usuario:</label>
-            <input class="form_control" type="text" th:field="*{username}"/>
-        <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
-        </p>
-        <p>
-            <label>Contraseña:</label>
-            <input class="form_control" type="password" th:field="*{password}"/>
-        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
-        </p>
-        <input type="submit" value="Acceder" />
+<div class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
+        <div class="atleta">
+            <a href="/participante/list">Gestión de participantes</a>
+        </div>
+        <div class="promotor">
+            <a href="/promotor/areaPersonal">Área privada</a>
+        </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login" th:href="@{/login}">Entrar</a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
+        </div>
+    </div>
+</div>
+<div layout:fragment="content" class="container mt-5">
+    <h2>Acceso a la Plataforma</h2>
+    <p class="text-muted">Introduce tus credenciales para acceder.</p>
+
+    <form th:action="@{/login}" th:object="${user}" method="post" class="form-group">
+
+        <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
+            <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+        </div>
+
+        <div class="mb-3">
+            <label for="username" class="form-label">DNI:</label>
+            <input type="text" th:field="*{username}" class="form-control" id="username" maxlength="50"/>
+            <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña:</label>
+            <input type="password" th:field="*{password}" class="form-control" id="password" maxlength="50"/>
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Acceder</button>
     </form>
 </div>
 </body>

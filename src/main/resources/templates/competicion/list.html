@@ -13,7 +13,6 @@
     <table class="table table-striped">
       <thead>
       <tr>
-        <th>Cod</th>
         <th>Nombre</th>
         <th>Localización</th>
         <th>Fecha de inicio</th>
@@ -28,7 +27,6 @@
       </thead>
       <tbody>
       <tr th:each="competicion : ${competicion}">
-        <td th:text="${competicion.cod}"></td>
         <td th:text="${competicion.nombre}"></td>
         <td th:text="${competicion.localizacion}"></td>
         <td th:text="${competicion.fechaInicio}"></td>
@@ -44,7 +42,7 @@
       </tr>
       </tbody>
     </table>
-    <a class="btn btn-success" href="add">Añadir Competición</a>
+    <a class="btn btn-success" href="add">Crear Competición</a>
     <br><br>
     <a class="btn btn-info" href="../promotor/index">Volver</a>
   </div>
