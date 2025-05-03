@@ -46,8 +46,8 @@
                 <td>
                     <a class="btn btn-success"
                        th:if="${session.participante != null}"
-                       th:href="@{/inscripcion/inscribirCompeticion(codCompeticion=${codCompeticion})}">
-                        Inscribirse a la competición
+                       th:href="@{/inscripcion/inscribirCarrera/{codCarrera}(codCarrera=${carrera.cod})}">
+                        Inscribirse
                     </a>
 
                 </td>

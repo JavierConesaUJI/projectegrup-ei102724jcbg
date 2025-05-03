@@ -1,9 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Inscripción Exitosa</title></head>
+<head>
+  <title>Inscripción Correcta</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
 <body>
-<h2 th:text="${mensaje}"></h2>
-<p>Te has inscrito a la carrera con código: <span th:text="${carrera.cod}"></span></p>
-<a href="/competicion/list">Volver</a>
+
+<header>
+  <div class="header">
+    <div class="logo">
+      <a th:href="@{/}"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="loggeduser" th:object="${session}">
+      <p th:if="*{user == null}">
+        No autenticado
+        <a th:href="@{/login/participante}">Entrar</a>
+      </p>
+      <p th:unless="*{user == null}">
+        Autenticado como <strong th:text="*{user.username}"></strong>
+        <a th:href="@{/logout}">Salir</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<section class="container text-center mt-5">
+  <h2 class="mb-4" th:text="${mensaje}">¡Inscripción correcta!</h2>
+  <a class="btn btn-primary"
+     th:href="@{/participante/index}">
+    Volver
+  </a>
+</section>
+
 </body>
 </html>

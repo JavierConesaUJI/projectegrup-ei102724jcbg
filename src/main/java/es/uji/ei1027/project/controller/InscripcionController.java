@@ -73,54 +73,42 @@ public class InscripcionController {
         return "redirect:../list";
     }
 
-    @Autowired
-    ParticipanteDao participanteDao;
+    @RequestMapping(value="/delete/{codCarrera}/{dniParticipante}", method = RequestMethod.GET)
+    public String borrarInscripcion(@PathVariable String codCarrera,
+                                    @PathVariable String dniParticipante) {
 
-    @Autowired
-    CarreraDao carreraDao;
-
-    @RequestMapping("/inscribirCompeticion")
-    public String inscribirCompeticion(@RequestParam String codCompeticion,
-                                       HttpSession session,
-                                       Model model) {
-
-        Participante participante = (Participante) session.getAttribute("participante");
-        if (participante == null){
-            model.addAttribute("error", "Debes iniciar sesión como atleta para inscribirte.");
-            return "inscripcion/error";
-        }
-
-        String dniParticipante = participante.getDni();
-
-        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
-        List<Inscripcion> inscripcionesExistentes = inscripcionDao.getInscripcion();
-
-        List<Carrera> carrerasInscritas = new ArrayList<>();
-
-        for (Carrera carrera : carreras) {
-            boolean yaInscrito = inscripcionesExistentes.stream()
-                    .anyMatch(ins -> ins.getCodCarrera().equals(carrera.getCod()) &&
-                            ins.getDniParticipante().equals(dniParticipante));
-            if (!yaInscrito) {
-                Inscripcion inscripcion = new Inscripcion();
-                inscripcion.setCod(UUID.randomUUID().toString());
-                inscripcion.setHora(new Date());
-                inscripcion.setCodCarrera(carrera.getCod());
-                inscripcion.setDniParticipante(dniParticipante);
-                inscripcionDao.addInscripcion(inscripcion);
-                carrerasInscritas.add(carrera);
-            }
-        }
-
-        if (carrerasInscritas.isEmpty()) {
-            model.addAttribute("error", "Ya estás inscrito en todas las carreras de esta competición.");
-            return "inscripcion/error";
-        }
-
-        model.addAttribute("mensaje", "Te has inscrito correctamente a la competición.");
-        model.addAttribute("carreras", carrerasInscritas);
-        return "inscripcion/successCompeticion";
+        inscripcionDao.deleteByCarreraAndParticipante(codCarrera, dniParticipante);
+        return "redirect:/participante/index";
     }
+
+
+    @GetMapping("/inscribirCarrera/{codCarrera}")
+    public String inscribirCarrera(@PathVariable String codCarrera,
+                                   HttpSession session,
+                                   Model model) {
+        Participante p = (Participante) session.getAttribute("participante");
+        if (p == null) {
+            model.addAttribute("error", "Debes iniciar sesión como atleta para inscribirte.");
+            return "inscripciones/error";
+        }
+        String dni = p.getDni();
+        boolean yaInscrito = inscripcionDao.getInscripcion().stream()
+                .anyMatch(i -> i.getCodCarrera().equals(codCarrera) && i.getDniParticipante().equals(dni));
+        if (yaInscrito) {
+            model.addAttribute("error", "Ya estás inscrito en esta carrera.");
+            return "inscripciones/error";
+        }
+        Inscripcion ins = new Inscripcion();
+        ins.setCod(UUID.randomUUID().toString().substring(0,20));
+        ins.setCodCarrera(codCarrera);
+        ins.setDniParticipante(dni);
+        inscripcionDao.addInscripcion(ins);
+
+        model.addAttribute("mensaje", "Inscripción correcta en la carrera.");
+        model.addAttribute("dni", dni);
+        return "inscripciones/success";
+    }
+
 
 
 

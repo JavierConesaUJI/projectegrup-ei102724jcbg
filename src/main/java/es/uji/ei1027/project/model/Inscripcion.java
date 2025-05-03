@@ -5,7 +5,7 @@ import java.util.Date;
 
 public class Inscripcion {
     private String cod;
-    private Date hora;
+    private Time tiempometa;
     private String codCarrera;
     private String dniParticipante;
 
@@ -20,12 +20,12 @@ public class Inscripcion {
         this.cod = cod;
     }
 
-    public Date getHora() {
-        return hora;
+    public Time getTiempometa() {
+        return tiempometa;
     }
 
-    public void setHora(Date hora) {
-        this.hora = hora;
+    public void setTiempometa(Time tiempometa) {
+        this.tiempometa = tiempometa;
     }
 
     public String getCodCarrera() {
@@ -48,7 +48,7 @@ public class Inscripcion {
     public String toString() {
         return "Inscripcion{" +
                 "cod='" + cod + '\'' +
-                ", hora=" + hora +
+                ", hora=" + tiempometa +
                 ", codCarrera='" + codCarrera + '\'' +
                 ", dniParticipante='" + dniParticipante + '\'' +
                 '}';

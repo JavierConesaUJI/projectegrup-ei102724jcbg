@@ -21,8 +21,8 @@ public class InscripcionDao {
 
 
     public void addInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("INSERT INTO inscripcion (cod, hora, codCarrera, dniParticipante) VALUES(?, ?, ?, ?)",
-                inscripcion.getCod(), inscripcion.getHora(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante());
+        jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante) VALUES (?, ?, ?, ?)",
+                inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante());
     }
 
     public void deleteInscripcion(Inscripcion inscripcion) {
@@ -36,7 +36,7 @@ public class InscripcionDao {
 
     public void updateInscripcion(Inscripcion inscripcion) {
         jdbcTemplate.update("UPDATE inscripcion SET hora=?, codCarrera=?, dniParticipante=? WHERE cod=?",
-                inscripcion.getHora(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCod());
+                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCod());
     }
 
 
@@ -51,11 +51,17 @@ public class InscripcionDao {
 
     public List<Inscripcion> getInscripcion() {
         try {
-            return jdbcTemplate.query("SELECT * FROM Inscripcion", new InscripcionRowMapper());
+            return jdbcTemplate.query("SELECT * FROM inscripcion", new InscripcionRowMapper());
         } catch (Exception e) {
             System.err.println("Error al obtener inscripciones: " + e.getMessage());
             return new ArrayList<>();
         }
     }
+
+    public void deleteByCarreraAndParticipante(String codCarrera, String dniParticipante) {
+        jdbcTemplate.update("DELETE FROM inscripcion WHERE codCarrera = ? AND dniParticipante = ?",
+                codCarrera, dniParticipante);
+    }
+
 
 }
