@@ -3,9 +3,13 @@
 <head>
   <title>Editar Punto de Control</title>
   <meta charset="UTF-8" />
+  <link rel="stylesheet"
+        href="/css/style.css"/>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
 <body>
+<section class="hero">
+  <div class="competiciones">
 <h2>Editar Punto de Control</h2>
 
 <form th:action="@{/puntoControl/update}" th:object="${puntoControl}" method="post">
@@ -31,5 +35,7 @@
 </form>
 
 <a class="btn btn-secondary" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver</a>
+  </div>
+</section>
 </body>
 </html>

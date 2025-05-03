@@ -4,18 +4,15 @@
     <title>Carreras por competición</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
+          href="/css/style.css"/>
+    <link rel="stylesheet"
           href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
 <body>
-
+<section class="hero">
+    <div class="competiciones">
 
 <h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
-
-<a class="btn btn-success"
-   th:href="@{/carrera/add(codCompeticion=${codCompeticion})}">
-    Añadir nueva carrera
-</a>
-
 
 <table class="table table-striped">
     <thead>
@@ -60,7 +57,12 @@
     </tr>
     </tbody>
 </table>
-
+        <a class="btn btn-success"
+           th:href="@{/carrera/add(codCompeticion=${codCompeticion})}">
+            Añadir nueva carrera
+        </a>
 <a class="btn btn-info" href="/competicion/list">Volver a Competiciones</a>
+    </div>
+</section>
 </body>
 </html>

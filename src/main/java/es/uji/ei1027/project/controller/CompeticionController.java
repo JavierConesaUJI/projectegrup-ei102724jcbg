@@ -40,7 +40,6 @@ public class CompeticionController {
     public String addCompeticiones(Model model, HttpSession session) {
         Competicion competicion = new Competicion();
         Promotor promotor = (Promotor) session.getAttribute("promotor");
-        System.out.println(promotor.toString());
         if (promotor != null) {
             competicion.setDniPromotor(promotor.getDni());
             model.addAttribute("dniPromotor", promotor.getDni());

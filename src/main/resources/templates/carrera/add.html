@@ -4,9 +4,13 @@
     <title>Crear nueva carrera</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
+          href="/css/style.css"/>
+    <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
+<section class="hero">
+    <div class="competiciones">
 <h2>Nueva carrera</h2>
 <form action="#" th:action="@{/carrera/add}"
       th:object="${carrera}" method="post">
@@ -45,6 +49,7 @@
     </table>
 </form>
 <a class="btn btn-secondary" th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">Volver</a>
-
+    </div>
+</section>
 </body>
 </html>

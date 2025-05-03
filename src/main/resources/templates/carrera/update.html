@@ -4,9 +4,13 @@
     <title>Modificar carrera</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
+          href="/css/style.css"/>
+    <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
+<section class="hero">
+    <div class="competiciones">
 <h2>Modificar carrera</h2>
 
 <form th:action="@{/carrera/update}" th:object="${carrera}" method="post">
@@ -51,6 +55,7 @@
    th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">
     Volver
 </a>
-
+    </div>
+</section>
 </body>
 </html>

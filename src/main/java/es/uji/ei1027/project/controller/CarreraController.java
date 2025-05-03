@@ -1,6 +1,5 @@
 package es.uji.ei1027.project.controller;
 import es.uji.ei1027.project.dao.CarreraDao;
-import es.uji.ei1027.project.model.Participante;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -91,7 +90,7 @@ public class CarreraController {
 
 
     @RequestMapping(value="/add")
-    public String addCarrera(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCompeticion,
+    public String addCarrera(@RequestParam(required = false) String codCompeticion,
                              Model model) {
         Carrera carrera = new Carrera();
         if (codCompeticion != null) {

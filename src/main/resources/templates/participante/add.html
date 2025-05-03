@@ -4,16 +4,20 @@
     <title>Crear nuevo participante</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet"
+          href="/css/style.css"/>
+    <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Nuevo participante</h2>
+<section class="hero">
+    <div class="competiciones">
+    <h2>Nuevo participante</h2>
 <form action="#" th:action="@{/participante/add}"
       th:object="${participante}" method="post">
     <table>
         <tr>
             <td><label>Dni</label></td>
-            <td><input type="text" th:field="*{dni}" /></td>
+            <td><input type="text" th:field="*{dni}" required/></td>
         </tr>
         <tr>
             <td><label>Nombre</label></td>
@@ -39,12 +43,22 @@
             <td><label>Método de pago</label></td>
             <td><input type="text" th:field="*{metodoDePago}" /></td>
         </tr>
+        <!--<tr>
+            <td><label>Nombre de usuario</label></td>
+            <td><input type="text" name="username" required/></td>
+        </tr>
+        -->
         <tr>
-            <td colspan="2"><input type="submit" class="btn btn-success" value="Añadir participante" /></td>
+            <td><label>Contraseña</label></td>
+            <td><input type="password" name="password" required/></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input type="submit" class="btn btn-success" value="Registrarse" /></td>
         </tr>
     </table>
 </form>
-<a class="btn btn-secondary" th:href="@{/participante/list}">Volver a la lista</a>
-
+<a class="btn btn-secondary" th:href="@{/}">Volver</a>
+    </div>
+</section>
 </body>
 </html>

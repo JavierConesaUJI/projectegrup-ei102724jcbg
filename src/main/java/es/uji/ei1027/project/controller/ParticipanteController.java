@@ -1,5 +1,8 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.UsuarioDao;
+import es.uji.ei1027.project.model.UserDetails;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
@@ -14,10 +17,15 @@ import es.uji.ei1027.project.dao.ParticipanteDao;
 @RequestMapping("/participante")
 public class ParticipanteController {
     private ParticipanteDao participanteDao;
+    private UsuarioDao usuarioDao;
+
     @Autowired
     public void setParticipanteDao(ParticipanteDao participanteDao) {
         this.participanteDao=participanteDao;
     }
+
+    @Autowired
+    public void setUserDao(UsuarioDao usuarioDao) {this.usuarioDao=usuarioDao;}
 
     @RequestMapping("/list")
     public String listParticipantes(Model model) {
@@ -33,17 +41,29 @@ public class ParticipanteController {
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("participante") Participante participante,
-                                   BindingResult bindingResult) {
+                                   BindingResult bindingResult,
+                                   //@RequestParam("username") String username,
+                                   @RequestParam("password") String password,
+                                   HttpSession session) {
         if (bindingResult.hasErrors())
             return "participante/add";
         try {
             participanteDao.addParticipante(participante);
+            UserDetails user = new UserDetails();
+            user.setUsername(participante.getDni());
+            //user.setUsername(username);
+            user.setPassword(password);
+            user.setTipoUsuario("participante");
+            usuarioDao.addUser(user);
+            session.setAttribute("user", user);
+            session.setAttribute("participante", participante);
+
         }catch (DuplicateKeyException e){
             throw new ProjectException(
                     "Ya existe el participante " + participante.getNombre() + " con dni "
                     + participante.getDni(), "Clave duplicada");
         }
-        return "redirect:list";
+        return "redirect:index";
     }
 
     @RequestMapping(value="/update/{dni}", method = RequestMethod.GET)
@@ -64,12 +84,29 @@ public class ParticipanteController {
 
     @RequestMapping(value="/delete/{dni}")
     public String processDelete(@PathVariable String dni) {
+        usuarioDao.deleteUser(dni);
         participanteDao.deleteParticipante(dni);
         return "redirect:../list";
     }
 
-    @GetMapping("/menu")
-    public String mostrarMenuParticipante() {
-        return "participante/menu";
+    @GetMapping("/index")
+    public String mostrarMenuParticipante(HttpSession session, Model model) {
+        Participante participante = (Participante) session.getAttribute("participante");
+        if (participante == null) {
+            return "redirect:/login/participante";
+        }
+        model.addAttribute("participante", participante);
+        return "participante/index";
+    }
+
+    @RequestMapping(value = "/areaPersonalAtleta", method = RequestMethod.GET)
+    public String viewParticipanteArea(Model model, HttpSession session) {
+        Participante participante = (Participante) session.getAttribute("participante");
+        if (participante != null) {
+            model.addAttribute("participante", participante);
+            return "participante/areaPersonalAtleta";
+        } else {
+            return "redirect:/login";
+        }
     }
 }

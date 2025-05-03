@@ -9,7 +9,6 @@ import es.uji.ei1027.project.dao.PuntoControlDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -97,11 +96,11 @@ public class AsignanController {
     public String listVoluntariosPorPuntoControl(@PathVariable String codPuntoControl, Model model) {
         List<Asignan> voluntarios = asignanDao.getVoluntariosByPuntoControl(codPuntoControl);
         model.addAttribute("voluntarios", voluntarios);
-
         PuntoControl puntoControl = puntoControlDao.getPuntoControl(codPuntoControl);
-        if (puntoControl != null) {
-            model.addAttribute("codCarrera", puntoControl.getCodCarrera());
-        }
+        String codCarrera = puntoControl.getCodCarrera();
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+        model.addAttribute("codCarrera", puntoControl.getCodCarrera());
+        model.addAttribute("codCompeticion", codCompeticion);
 
         return "asignan/voluntarios";
     }

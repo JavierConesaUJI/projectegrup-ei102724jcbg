@@ -3,9 +3,13 @@
 <head>
   <title>Asignar voluntario</title>
   <meta charset="UTF-8" />
+  <link rel="stylesheet"
+        href="/css/style.css"/>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
 <body>
+<section class="hero">
+  <div class="competiciones">
 <h2>Asignar voluntario a punto de control</h2>
 
 <form th:action="@{/asignan/add}" th:object="${asignan}" method="post">
@@ -27,7 +31,8 @@
   </table>
 </form>
 <a class="btn btn-info" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver a los puntos de control</a>
-
+  </div>
+</section>
 </body>
 </html>
 

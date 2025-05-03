@@ -38,17 +38,17 @@ public class PuntoControlController {
     @RequestMapping(value="/add")
     public String addPuntoControl(Model model,  @RequestParam("codCarrera") String codCarrera){
         String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
-
+        PuntoControl puntoControl = new PuntoControl();
+        puntoControl.setCodCarrera(codCarrera);
         model.addAttribute("codCarrera", codCarrera);
         model.addAttribute("codCompeticion", codCompeticion);
-        model.addAttribute("puntoControl", new PuntoControl());
+        model.addAttribute("puntoControl", puntoControl);
         return "puntoControl/add";
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("puntoControl") PuntoControl puntoControl,
-                                   BindingResult bindingResult,
-                                   Model model){
+                                   BindingResult bindingResult){
         String codCarrera = puntoControl.getCodCarrera();
         String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
         if(bindingResult.hasErrors()){
@@ -88,8 +88,9 @@ public class PuntoControlController {
 
         if (puntoControl != null) {
             String codCarrera = puntoControl.getCodCarrera();
+            String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
 
-            return "redirect:/puntoControl/porCarrera/" + codCarrera;
+            return "redirect:/puntoControl/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
         }
         return "redirect:/error";
     }
