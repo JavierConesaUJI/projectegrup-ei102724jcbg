@@ -1,26 +1,19 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{fragments/base}">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8" />
   <title>Área Personal del Promotor</title>
-  <link rel="stylesheet" href="/css/promotor.css">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/montanas.png">
 
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
+
 <body>
-<div class="header">
-  <div class="logo">
-    <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
-  </div>
-  <div class="accesos">
-    <div class="atleta">
-      <a href="/participante/list">Gestión de participantes</a>
-    </div>
-    <div class="promotor">
-      <a href="/promotor/areaPersonal">Área privada</a>
+<header>
+  <div class="header">
+    <div class="logo">
+      <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
     </div>
     <div class="loggeduser" th:object="${session}">
       <p th:if="*{user == null}">
@@ -32,30 +25,47 @@
       </p>
     </div>
   </div>
-</div>
-<div layout:fragment="content">
-  <div class="container mt-4">
-    <h1>Área Personal del Promotor</h1>
+</header>
 
+<section class="hero" style="margin-top: -25px">
+  <div class="competiciones">
+    <h1>Área Personal del Promotor</h1>
+    <br>
     <div th:if="${session.promotor != null}">
       <h2>Información del Promotor</h2>
-      <p><strong>Nombre:</strong> <span th:text="${session.promotor.nombre}"></span></p>
-      <p><strong>DNI:</strong> <span th:text="${session.promotor.dni}"></span></p>
-      <p><strong>Organización:</strong> <span th:text="${session.promotor.nombreOrganizacion}"></span></p>
-      <p><strong>Email:</strong> <span th:text="${session.promotor.email}"></span></p>
-      <p><strong>Teléfono:</strong> <span th:text="${session.promotor.telefono}"></span></p>
+      <table class="table table-striped">
+        <tbody>
+        <tr>
+          <th>Nombre</th>
+          <td><span th:text="${session.promotor.nombre}"></span></td>
+        </tr>
+        <tr>
+          <th>DNI</th>
+          <td><span th:text="${session.promotor.dni}"></span></td>
+        </tr>
+        <tr>
+          <th>Organización</th>
+          <td><span th:text="${session.promotor.nombreOrganizacion}"></span></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td><span th:text="${session.promotor.email}"></span></td>
+        </tr>
+        <tr>
+          <th>Teléfono</th>
+          <td><span th:text="${session.promotor.telefono}"></span></td>
+        </tr>
+        </tbody>
+      </table>
     </div>
 
     <div th:unless="${session.promotor != null}">
-      <p>No se pudo cargar la información del promotor. Por favor, intente iniciar sesión nuevamente.</p>
+      <p>No se pudo cargar la información del promotor. Por favor, vuelva a iniciar sesión.</p>
     </div>
 
-    <h2>Otras Acciones</h2>
-    <ul>
-      <li><a href="/competicion/list">Gestionar Competiciones</a></li>
-      <li><a href="/participante/list">Gestionar Participantes</a></li>
-    </ul>
+    <a class="btn btn-info mt-4" th:href="@{/promotor/index}">Volver</a>
   </div>
-</div>
+</section>
+
 </body>
 </html>

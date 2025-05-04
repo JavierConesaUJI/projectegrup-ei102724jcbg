@@ -1,11 +1,12 @@
 package es.uji.ei1027.project.controller;
 
-
 import es.uji.ei1027.project.dao.AsignanDao;
 import es.uji.ei1027.project.dao.CarreraDao;
+import es.uji.ei1027.project.dao.VoluntarioDao;
 import es.uji.ei1027.project.model.Asignan;
 import es.uji.ei1027.project.model.PuntoControl;
 import es.uji.ei1027.project.dao.PuntoControlDao;
+import es.uji.ei1027.project.model.Voluntario;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,7 +25,10 @@ public class AsignanController {
     private CarreraDao carreraDao;
 
     @Autowired
-    public void setClubDao(AsignanDao asignanDao) {
+    private VoluntarioDao voluntarioDao;
+
+    @Autowired
+    public void setAsignanDao(AsignanDao asignanDao) {
         this.asignanDao = asignanDao;
     }
 
@@ -32,12 +36,6 @@ public class AsignanController {
     public String listAsignanDao(Model model) {
         model.addAttribute("Asignaciones", asignanDao.getAsignan());
         return "asignan/list";
-    }
-
-    @RequestMapping(value="/add")
-    public String addAsignan(Model model) {
-        model.addAttribute("asignan", new Asignan());
-        return "asignan/add";
     }
 
     @RequestMapping(value="/add", method=RequestMethod.POST)
@@ -56,9 +54,6 @@ public class AsignanController {
         return "redirect:/error";
     }
 
-
-
-
     @RequestMapping(value = "/add", method = RequestMethod.GET)
     public String addAsignan(@RequestParam(required = false) String codPuntoControl, Model model) {
         Asignan asignan = new Asignan();
@@ -75,10 +70,14 @@ public class AsignanController {
             model.addAttribute("codCompeticion",codCompeticion);
         }
 
+        List<Voluntario> voluntarios = voluntarioDao.getVoluntarios();
+        model.addAttribute("voluntarios", voluntarios);
+
         model.addAttribute("asignan", asignan);
         model.addAttribute("codPuntoControl", codPuntoControl);
         return "asignan/add";
     }
+
 
     @RequestMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}", method = RequestMethod.GET)
     public String deleteAsignan(@PathVariable String dniVoluntario, @PathVariable String codPuntoControl) {
@@ -115,7 +114,4 @@ public class AsignanController {
         model.addAttribute("codCompeticion", codCompeticion);
         return "puntoControl/listByCarrera";
     }
-
-
-
 }

@@ -3,25 +3,37 @@
 <head>
   <title>Modificar un sponsor</title>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/img/montanas.png">
+
+  <link rel="stylesheet"
+        href="/css/style.css"/>
   <link rel="stylesheet"
         href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Cambiar nombre</h2>
-<form action="#" th:action="@{/sponsor/update}"
-      th:object="${sponsor}" method="post">
-  <table>
-    <tr>
-      <td><input type="text" th:field="*{cod}" readonly="readonly" hidden="true" /></td>
-    </tr>
-    <tr>
-      <td><label>Nombre</label></td>
-      <td><input type="text" th:field="*{nombre}" /></td>
-    </tr>
-    <tr>
-      <td colspan="2"><input type="submit" value="Modificar Sponsor" /></td>
-    </tr>
-  </table>
-</form>
+<section class="hero">
+  <div class="competiciones">
+    <h2>Cambiar nombre</h2>
+    <form action="#" th:action="@{/sponsor/update}"
+          th:object="${sponsor}" method="post">
+      <table class="table">
+        <tr>
+          <td><input type="text" th:field="*{cod}" readonly="readonly" hidden="true" /></td>
+        </tr>
+        <tr>
+          <td><label>Nombre</label></td>
+          <td><input type="text" th:field="*{nombre}" /></td>
+        </tr>
+        <tr>
+          <td colspan="2"><input type="submit" value="Modificar Sponsor" class="btn btn-success"/></td>
+        </tr>
+        <tr>
+          <td><a class="btn btn-secondary" href="/sponsor/list">Volver a la lista</a></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</section>
+
 </body>
 </html>

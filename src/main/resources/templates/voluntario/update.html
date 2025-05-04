@@ -3,38 +3,50 @@
 <head>
     <title>Modificar un voluntario</title>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/img/montanas.png">
+
+    <link rel="stylesheet"
+          href="/css/style.css"/>
     <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Modifica voluntario</h2>
-<form action="#" th:action="@{/voluntario/update}"
-      th:object="${voluntario}" method="post">
-    <table>
-        <tr>
-            <td><label>Dni</label></td>
-            <td><input type="text" th:field="*{dni}" /></td>
-        </tr>
-        <tr>
-            <td><label>Nombre</label></td>
-            <td><input type="text" th:field="*{nombre}" /></td>
-        </tr>
-        <tr>
-            <td><label>Apellido</label></td>
-            <td><input type="text" th:field="*{apellido}" /></td>
-        </tr>
-        <tr>
-            <td><label>Email</label></td>
-            <td><input type="text" th:field="*{email}" /></td>
-        </tr>
-        <tr>
-            <td><label>Disponibilidad</label></td>
-            <td><input type="text" th:field="*{disponibilidad}" /></td>
-        </tr>
-        <tr>
-            <td colspan="2"><input type="submit" value="Modificar voluntario" /></td>
-        </tr>
-    </table>
-</form>
+<section class="hero">
+    <div class="competiciones">
+        <h2>Modifica voluntario</h2>
+        <form action="#" th:action="@{/voluntario/update}"
+              th:object="${voluntario}" method="post">
+            <table class="table">
+                <tr>
+                    <td><label>Dni</label></td>
+                    <td><input type="text" th:field="*{dni}" /></td>
+                </tr>
+                <tr>
+                    <td><label>Nombre</label></td>
+                    <td><input type="text" th:field="*{nombre}" /></td>
+                </tr>
+                <tr>
+                    <td><label>Apellido</label></td>
+                    <td><input type="text" th:field="*{apellido}" /></td>
+                </tr>
+                <tr>
+                    <td><label>Email</label></td>
+                    <td><input type="text" th:field="*{email}" /></td>
+                </tr>
+                <tr>
+                    <td><label>Disponibilidad</label></td>
+                    <td><input type="text" th:field="*{disponibilidad}" /></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><input type="submit" value="Modificar voluntario" class="btn btn-success"/></td>
+                </tr>
+                <tr>
+                    <td><a class="btn btn-secondary" href="/voluntario/list">Volver a la lista</a></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</section>
+
 </body>
 </html>

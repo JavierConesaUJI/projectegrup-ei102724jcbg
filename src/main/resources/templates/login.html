@@ -3,6 +3,8 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="UTF-8"/>
+    <link rel="icon" href="/img/montanas.png">
+
     <title>Login</title>
     <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/latest/css/bootstrap.min.css" rel="stylesheet"/>
@@ -13,15 +15,15 @@
         <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
     </div>
     <div class="accesos">
-        <div class="atleta">
-            <a href="/participante/list">Gestión de participantes</a>
-        </div>
-        <div class="promotor">
-            <a href="/promotor/areaPersonal">Área privada</a>
+        <!--<div class="atleta" th:if="*{user != null}">
+            <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
+        </div>!-->
+        <div class="promotor" th:if="*{user != null}">
+            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
         </div>
         <div class="loggeduser" th:object="${session}">
             <p th:if="*{user == null}">
-                No autenticado <a href="/login" th:href="@{/login}">Entrar</a>
+                No autenticado <a href="/login" th:href="@{/login}"></a>
             </p>
             <p th:unless="*{user == null}">
                 Autenticado como <span th:text="*{user.username}"></span>
@@ -56,4 +58,18 @@
     </form>
 </div>
 </body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("form");
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+
+        form.addEventListener("submit", function (e) {
+            if (username.value.trim() === "" || password.value.trim() === "") {
+                e.preventDefault();
+                alert("Por favor, rellena todos los campos antes de acceder.");
+            }
+        });
+    });
+</script>
 </html>

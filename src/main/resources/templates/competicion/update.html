@@ -3,6 +3,8 @@
 <head>
     <title>Modificar competición</title>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/img/montanas.png">
+
     <link rel="stylesheet"
           href="/css/style.css"/>
     <link rel="stylesheet"
@@ -15,7 +17,7 @@
 <h2>Modificar competición</h2>
 
 <form th:action="@{/competicion/update}" th:object="${competicion}" method="post">
-    <table>
+    <table class="table">
         <tr>
             <td><label>Código</label></td>
             <td><input type="text" th:field="*{cod}" readonly /></td>
@@ -47,10 +49,13 @@
         <tr>
             <td colspan="2"><input class="btn btn-success" type="submit" value="Modificar competición" /></td>
         </tr>
+        <tr>
+            <td><a class="btn btn-secondary" href="/competicion/list">Cancelar</a></td>
+        </tr>
     </table>
 </form>
 
-<a class="btn btn-secondary" href="/competicion/list">Cancelar</a>
+
     </div>
 </section>
 </body>

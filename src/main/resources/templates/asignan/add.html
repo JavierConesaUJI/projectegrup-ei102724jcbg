@@ -3,6 +3,7 @@
 <head>
   <title>Asignar voluntario</title>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/vnd.icon" href="/img/montana.png">
   <link rel="stylesheet"
         href="/css/style.css"/>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
@@ -12,12 +13,23 @@
   <div class="competiciones">
 <h2>Asignar voluntario a punto de control</h2>
 
-<form th:action="@{/asignan/add}" th:object="${asignan}" method="post">
+    <form th:action="@{/asignan/add}" th:object="${asignan}" method="post">
+
   <table>
     <tr>
       <td><label>DNI Voluntario:</label></td>
-      <td><input type="text" th:field="*{dniVoluntario}" /></td>
+      <td>
+        <select th:field="*{dniVoluntario}" class="form-control">
+          <option value="" disabled selected>Selecciona un DNI</option>
+          <option th:each="vol : ${voluntarios}"
+                  th:value="${vol.dni}"
+                  th:text="${vol.dni}">DNI</option>
+        </select>
+      </td>
     </tr>
+
+
+
     <tr>
       <td><label>Código punto de control:</label></td>
       <!-- Aseguramos que el valor del código de punto de control se pase desde el controlador -->

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Área Personal del Atleta</title>
-  <meta charset="UTF-8" />
+  <link rel="icon" href="/img/montanas.png">
+
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
@@ -25,18 +26,41 @@
     </div>
   </div>
 </header>
-<div>
-  <div class="container mt-4">
-    <h1>Área Personal del Atleta</h1>
 
+<section class="hero" style="margin-top: -25px">
+  <div class="competiciones">
+    <h1>Área Personal del Atleta</h1>
+    <br>
     <div th:if="${session.participante != null}">
       <h2>Información del Atleta</h2>
-      <p><strong>Nombre:</strong> <span th:text="${session.participante.nombre}"></span> <span th:text="${session.participante.apellido}"></span></p>
-      <p><strong>DNI:</strong> <span th:text="${session.participante.dni}"></span></p>
-      <p><strong>Fecha de nacimiento:</strong> <span th:text="${session.participante.fechaNacimiento}"></span></p>
-      <p><strong>Categoría:</strong> <span th:text="${session.participante.categoria}"></span></p>
-      <p><strong>Email:</strong> <span th:text="${session.participante.email}"></span></p>
-      <p><strong>Método de pago:</strong> <span th:text="${session.participante.metodoDePago}"></span></p>
+      <table class="table table-striped">
+        <tbody>
+        <tr>
+          <th>Nombre</th>
+          <td><span th:text="${session.participante.nombre}"></span> <span th:text="${session.participante.apellido}"></span></td>
+        </tr>
+        <tr>
+          <th>DNI</th>
+          <td><span th:text="${session.participante.dni}"></span></td>
+        </tr>
+        <tr>
+          <th>Fecha de nacimiento</th>
+          <td><span th:text="${session.participante.fechaNacimiento}"></span></td>
+        </tr>
+        <tr>
+          <th>Categoría</th>
+          <td><span th:text="${session.participante.categoria}"></span></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td><span th:text="${session.participante.email}"></span></td>
+        </tr>
+        <tr>
+          <th>Método de pago</th>
+          <td><span th:text="${session.participante.metodoDePago}"></span></td>
+        </tr>
+        </tbody>
+      </table>
     </div>
 
     <div th:unless="${session.participante != null}">
@@ -45,6 +69,7 @@
 
     <a class="btn btn-info mt-4" th:href="@{/participante/index}">Volver</a>
   </div>
-</div>
+</section>
+
 </body>
 </html>
