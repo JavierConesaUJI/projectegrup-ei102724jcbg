@@ -3,8 +3,11 @@ package es.uji.ei1027.project.controller;
 
 
 import es.uji.ei1027.project.dao.CompeticionDao;
+import es.uji.ei1027.project.dao.SponsorDao;
+import es.uji.ei1027.project.model.Aportacion;
 import es.uji.ei1027.project.model.Competicion;
 import es.uji.ei1027.project.model.Promotor;
+import es.uji.ei1027.project.model.Sponsor;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -12,17 +15,22 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Controller
 @RequestMapping("/competicion")
 public class CompeticionController {
     private CompeticionDao competicionDao;
+    private SponsorDao sponsorDao;
 
     @Autowired
     public void setCompeticionDao(CompeticionDao competicionDao) {
         this.competicionDao = competicionDao;
     }
+
+    @Autowired
+    public void setSponsorDao(SponsorDao sponsorDao) {this.sponsorDao = sponsorDao;}
 
     @RequestMapping("/list")
     public String listCompeticiones(Model model) {
@@ -50,12 +58,17 @@ public class CompeticionController {
         return "competicion/add";
     }
 
-    @RequestMapping(value="/add", method= RequestMethod.POST)
+    @RequestMapping(value = "/add", method = RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("competicion") Competicion competicion,
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "competicion/add";
+
+        String generatedCode = generateCompeticionCode();
+        competicion.setCod(generatedCode);
+
         competicionDao.addCompeticion(competicion);
+
         return "redirect:list";
     }
 
@@ -88,4 +101,25 @@ public class CompeticionController {
     private String generateCompeticionCode() {
         return "C" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
+
+    @RequestMapping("/{cod}/addSponsor")
+    public String showAddSponsorForm(@PathVariable String cod, Model model) {
+        model.addAttribute("competicion", competicionDao.getCompeticion(cod));
+        model.addAttribute("sponsors", sponsorDao.getSponsors());
+        model.addAttribute("aportacion", new Aportacion());
+        return "aportacion/add";
+    }
+
+    @RequestMapping("/sponsor/porCompeticion/{cod}")
+    public String verSponsorsPorCompeticion(@PathVariable String cod, Model model) {
+        Competicion competicion = competicionDao.getCompeticion(cod);
+        List<Sponsor> sponsors = sponsorDao.getSponsorsByCompeticion(cod);
+
+        model.addAttribute("competicion", competicion);
+        model.addAttribute("sponsors", sponsors);
+
+        return "sponsor/porCompeticion";
+    }
+
+
 }

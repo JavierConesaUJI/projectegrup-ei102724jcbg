@@ -58,4 +58,13 @@ public class SponsorDao {
             return new ArrayList<>();
         }
     }
+
+    public List<Sponsor> getSponsorsByCompeticion(String cod) {
+        String sql = "SELECT s.* FROM sponsor s " +
+                "JOIN aportacion a ON s.cod = a.codSponsor " +
+                "WHERE a.codCompeticion = ?";
+
+        return jdbcTemplate.query(sql, new Object[]{cod}, new SponsorRowMapper());
+    }
+
 }

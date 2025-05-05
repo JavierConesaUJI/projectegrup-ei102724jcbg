@@ -24,9 +24,10 @@ public class AportacionDao {
     }
 
     public void addAportacion(Aportacion aportacion) {
-        jdbcTemplate.update("INSERT INTO Carrera VALUES(?, ?)",
+        jdbcTemplate.update("INSERT INTO Aportacion (codCompeticion, codSponsor) VALUES (?, ?)",
                 aportacion.getCodCompeticion(), aportacion.getCodSponsor());
     }
+
     public void deleteAportacion(Aportacion aportacion) {
         jdbcTemplate.update("DELETE FROM Aportacion WHERE codCompeticion=? AND codSponsor=?",aportacion.getCodCompeticion(), aportacion.getCodSponsor());
     }
