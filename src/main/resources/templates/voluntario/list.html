@@ -7,13 +7,6 @@
 
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
-    <script>
-        function confirmarEliminar(event) {
-            if (!confirm('¿Está seguro de que quiere eliminar este participante?')) {
-                event.preventDefault();
-            }
-        }
-    </script>
 </head>
 <body>
 <section class="hero">
@@ -40,7 +33,7 @@
             <td th:text="${voluntario.disponibilidad}"></td>
             <td><a class="btn btn-warning" th:href="@{/voluntario/update/{dni}(dni=${voluntario.dni})}">Editar</a>
             </td>
-            <td><a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}" onclick="confirmarEliminar(event)">Borrar</a>
+            <td><a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}">Borrar</a>
             </td>
         </tr>
         </tbody>
