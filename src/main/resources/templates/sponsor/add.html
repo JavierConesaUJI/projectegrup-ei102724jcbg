@@ -10,6 +10,28 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
+<div class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
+        <!--<div class="atleta" th:if="*{user != null}">
+            <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
+        </div>!-->
+        <div class="promotor" th:if="*{user != null}">
+            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
+        </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login" th:href="@{/login}"></a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
+        </div>
+    </div>
+</div>
 <section class="hero">
     <div class="competiciones">
         <h2>Nuevo sponsor</h2>

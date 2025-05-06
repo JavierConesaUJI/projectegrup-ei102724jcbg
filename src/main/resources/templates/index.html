@@ -25,6 +25,15 @@
             <div>
                 <a href="competicion/viewersList">Lista de competiciones</a>
             </div>
+            <div class="loggeduser" th:object="${session}">
+                <p th:if="*{user == null}">
+                    No autenticado <a href="/login" th:href="@{/login}"></a>
+                </p>
+                <p th:unless="*{user == null}">
+                    Autenticado como <span th:text="*{user.username}"></span>
+                    <a href="/logout" th:href="@{/logout}">Salir</a>
+                </p>
+            </div>
         </div>
     </div>
 </header>
