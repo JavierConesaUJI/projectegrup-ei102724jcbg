@@ -7,6 +7,13 @@
 
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <script>
+    function confirmarEliminar(event) {
+      if (!confirm('¿Está seguro de que quiere eliminar este participante?')) {
+        event.preventDefault();
+      }
+    }
+  </script>
 </head>
 <body>
 <section class="hero">
@@ -35,8 +42,7 @@
         <td th:text="${competicion.tasaDeRegistro}"></td>
         <td><a class="btn btn-warning" th:href="@{/competicion/update/{cod}(cod=${competicion.cod})}">Editar</a>
         </td>
-        <td><a class="btn btn-danger" th:href="@{/competicion/delete/{cod}(cod=${competicion.cod})}">Borrar</a>
-        </td>
+        <td><a class="btn btn-danger" th:href="@{/competicion/delete/{cod}(cod=${competicion.cod})}" onclick="confirmarEliminar(event)">Borrar</a>
         <td><a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
         <td><a class="btn btn-info" th:href="@{/aportacion/add/{codCompeticion}(codCompeticion=${competicion.cod})}">Añadir Sponsor</a></td>
         <td><a class="btn btn-info" th:href="@{/competicion/sponsor/porCompeticion/{cod}(cod=${competicion.cod})}">Ver Sponsors</a></td>
