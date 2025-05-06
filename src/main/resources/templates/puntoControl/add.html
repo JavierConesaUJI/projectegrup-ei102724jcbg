@@ -18,10 +18,6 @@
     <form th:action="@{/puntoControl/add}" th:object="${puntoControl}" method="post">
       <table>
         <tr>
-          <td><label>Código:</label></td>
-          <td><input type="text" th:field="*{cod}" required/></td>
-        </tr>
-        <tr>
           <td><label>Localización:</label></td>
           <td><input type="text" th:field="*{localizacion}" required/></td>
         </tr>

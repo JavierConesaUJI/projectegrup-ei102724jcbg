@@ -7,6 +7,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Carrera;
 
+import java.util.UUID;
 
 
 @Controller
@@ -38,6 +39,10 @@ public class CarreraController {
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "carrera/add";
+        String generatedCode = generateRaceCode();
+        carrera.setCod(generatedCode);
+
+
         carreraDao.addCarrera(carrera);
         return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
@@ -108,5 +113,8 @@ public class CarreraController {
     }
 
 
+    private String generateRaceCode() {
+        return "R" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
 
 }

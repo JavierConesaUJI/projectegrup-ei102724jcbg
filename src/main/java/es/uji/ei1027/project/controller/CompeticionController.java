@@ -85,9 +85,6 @@ public class CompeticionController {
         if (bindingResult.hasErrors())
             return "competicion/update";
 
-        String generatedCode = generateCompeticionCode();
-        competicion.setCod(generatedCode);
-
         competicionDao.updateCompeticion(competicion);
         return "redirect:list";
     }

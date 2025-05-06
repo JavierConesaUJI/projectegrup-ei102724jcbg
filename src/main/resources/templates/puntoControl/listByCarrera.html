@@ -19,14 +19,12 @@
 <table class="table table-striped">
     <thead>
     <tr>
-        <th>Código</th>
         <th>Localización</th>
         <th></th>
     </tr>
     </thead>
     <tbody>
     <tr th:each="punto : ${puntosControl}">
-        <td th:text="${punto.cod}"></td>
         <td th:text="${punto.localizacion}"></td>
         <td><a class="btn btn-warning" th:href="@{/puntoControl/update/{cod}(cod=${punto.cod})}">Editar</a></td>
         <td><a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a></td>

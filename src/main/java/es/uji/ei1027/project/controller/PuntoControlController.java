@@ -11,6 +11,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/puntoControl")
@@ -54,6 +55,10 @@ public class PuntoControlController {
         if(bindingResult.hasErrors()){
             return "puntoControl/add";
         }
+
+        String codPunto = generatePointCode();
+        puntoControl.setCod(codPunto);
+
         puntoControlDao.addPuntoControl(puntoControl);
         return "redirect:porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
@@ -118,7 +123,9 @@ public class PuntoControlController {
     }
 
 
-
+    private String generatePointCode() {
+        return "R" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
 
 
 

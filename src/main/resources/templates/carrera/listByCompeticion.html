@@ -19,7 +19,6 @@
 <table class="table table-striped">
     <thead>
     <tr>
-        <th>Código</th>
         <th>Distancia</th>
         <th>Altitud</th>
         <th>Inicio</th>
@@ -31,7 +30,6 @@
     </thead>
     <tbody>
     <tr th:each="carrera : ${carreras}">
-        <td th:text="${carrera.cod}"></td>
         <td th:text="${carrera.distancia}"></td>
         <td th:text="${carrera.altitud}"></td>
         <td th:text="${carrera.inicio}"></td>
@@ -47,14 +45,7 @@
                 Ver Puntos de Control
             </a>
         </td>
-        <td>
-            <a class="btn btn-info"
-               th:href="@{/registroTiempo/porCarrera/{codCarrera}(
-                  codCarrera=${carrera.cod},
-                  codCompeticion=${codCompeticion})}">
-                Ver resultados
-            </a>
-        </td>
+
 
     </tr>
     </tbody>

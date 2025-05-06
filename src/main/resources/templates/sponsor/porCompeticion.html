@@ -14,13 +14,11 @@
     <table class="table table-striped">
       <thead>
       <tr>
-        <th>Código del Sponsor</th>
         <th>Nombre del Sponsor</th>
       </tr>
       </thead>
       <tbody>
       <tr th:each="sponsor : ${sponsors}">
-        <td th:text="${sponsor.cod}"></td>
         <td th:text="${sponsor.nombre}"></td>
       </tr>
       </tbody>

@@ -17,10 +17,7 @@
 <form action="#" th:action="@{/carrera/add}"
       th:object="${carrera}" method="post">
     <table>
-        <tr>
-            <td><label>Cod</label></td>
-            <td><input type="text" th:field="*{cod}" required/></td>
-        </tr>
+
         <tr>
             <td><label>Distancia</label></td>
             <td><input type="text" th:field="*{distancia}" required/></td>
@@ -35,7 +32,7 @@
         </tr>
         <tr>
             <td><label>Fin</label></td>
-            <td><input type="date" th:field="*{fin}" required/></td>
+            <td><input type="text" th:field="*{fin}" required/></td>
         </tr>
         <tr>
             <td><label>Categoria</label></td>
@@ -43,7 +40,7 @@
         </tr>
         <tr>
             <td><label>Código Competición</label></td>
-            <td><input type="text" th:field="*{codCompeticion}" /></td>
+            <td><input type="text" th:field="*{codCompeticion}" readonly/></td>
         </tr>
         <tr>
             <td colspan="2"><input class="btn btn-success" type="submit" value="Añadir carrera" /></td>
