@@ -5,19 +5,32 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/img/montanas.png">
 
+    <!-- Estilos -->
     <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet"
-          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#tablaCarreras').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+                }
+            });
+        });
+    </script>
 </head>
 <body>
 <div class="header">
     <div class="logo">
-        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+        <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
     </div>
     <div class="accesos">
-        <!--<div class="atleta" th:if="*{user != null}">
-            <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
-        </div>!-->
         <div class="promotor" th:if="*{user != null}">
             <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
         </div>
@@ -42,7 +55,7 @@
             Debes iniciar sesión como atleta para inscribirte.
         </div>
 
-        <table class="table table-striped">
+        <table id="tablaCarreras" class="table table-striped">
             <thead>
             <tr>
                 <th>Distancia</th>
@@ -50,7 +63,7 @@
                 <th>Inicio</th>
                 <th>Fin</th>
                 <th>Categoría</th>
-                <th></th>
+                <th>Acción</th>
             </tr>
             </thead>
             <tbody>
@@ -66,9 +79,7 @@
                        th:href="@{/inscripcion/inscribirCarrera/{codCarrera}(codCarrera=${carrera.cod})}">
                         Inscribirse
                     </a>
-
                 </td>
-
             </tr>
             </tbody>
         </table>

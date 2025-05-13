@@ -5,25 +5,39 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="/img/montanas.png">
 
+  <!-- Estilos -->
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
   <script>
     function confirmarEliminar(event) {
       if (!confirm('¿Está seguro de que quiere eliminar este participante?')) {
         event.preventDefault();
       }
     }
+
+    // Inicializar DataTable
+    $(document).ready(function () {
+      $('#tablaCompeticiones').DataTable({
+        language: {
+          url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+        }
+      });
+    });
   </script>
 </head>
 <body>
 <div class="header">
   <div class="logo">
-    <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+    <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
   </div>
   <div class="accesos">
-    <!--<div class="atleta" th:if="*{user != null}">
-        <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
-    </div>!-->
     <div class="promotor" th:if="*{user != null}">
       <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
     </div>
@@ -38,10 +52,11 @@
     </div>
   </div>
 </div>
+
 <section class="hero">
   <div class="competiciones">
     <h1>Listado de Competiciones</h1>
-    <table class="table table-striped">
+    <table id="tablaCompeticiones" class="table table-striped">
       <thead>
       <tr>
         <th>Nombre</th>
@@ -49,10 +64,11 @@
         <th>Fecha de inicio</th>
         <th>Fecha de fin</th>
         <th>Tasa de registro</th>
-        <th>Carreras</th>
-
-        <th></th>
-        <th></th>
+        <th>Editar</th>
+        <th>Borrar</th>
+        <th>Ver Carreras</th>
+        <th>Añadir Sponsor</th>
+        <th>Ver Sponsors</th>
       </tr>
       </thead>
       <tbody>
@@ -62,13 +78,11 @@
         <td th:text="${competicion.fechaInicio}"></td>
         <td th:text="${competicion.fechaFin}"></td>
         <td th:text="${competicion.tasaDeRegistro}"></td>
-        <td><a class="btn btn-warning" th:href="@{/competicion/update/{cod}(cod=${competicion.cod})}">Editar</a>
-        </td>
-        <td><a class="btn btn-danger" th:href="@{/competicion/delete/{cod}(cod=${competicion.cod})}" onclick="confirmarEliminar(event)">Borrar</a>
+        <td><a class="btn btn-warning" th:href="@{/competicion/update/{cod}(cod=${competicion.cod})}">Editar</a></td>
+        <td><a class="btn btn-danger" th:href="@{/competicion/delete/{cod}(cod=${competicion.cod})}" onclick="confirmarEliminar(event)">Borrar</a></td>
         <td><a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
         <td><a class="btn btn-info" th:href="@{/aportacion/add/{codCompeticion}(codCompeticion=${competicion.cod})}">Añadir Sponsor</a></td>
         <td><a class="btn btn-info" th:href="@{/competicion/sponsor/porCompeticion/{cod}(cod=${competicion.cod})}">Ver Sponsors</a></td>
-
       </tr>
       </tbody>
     </table>
