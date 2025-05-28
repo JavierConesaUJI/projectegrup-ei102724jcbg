@@ -14,11 +14,11 @@
         <form action="#" th:action="@{/aportacion/addSponsor/{codCompeticion}(codCompeticion=${competicion.cod})}" th:object="${aportacion}" method="post">
             <div class="form-group">
                 <label for="codSponsor">Seleccione un Sponsor:</label>
-                <select class="form-control" id="codSponsor" th:field="*{codSponsor}">
+                <select class="form-control" id="codSponsor" th:field="*{codSponsor}" required>
                     <option th:each="sponsor : ${sponsors}" th:value="${sponsor.cod}" th:text="${sponsor.nombre}"></option>
                 </select>
             </div>
-            <input type="hidden" th:field="*{codCompeticion}" value="${competicion.cod}" />
+            <input type="hidden" th:field="*{codCompeticion}" value="${competicion.cod}" required/>
             <button type="submit" class="btn btn-success">Añadir Sponsor</button>
         </form>
         <br>

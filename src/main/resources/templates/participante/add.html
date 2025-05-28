@@ -23,11 +23,11 @@
         </tr>
         <tr>
             <td><label>Nombre</label></td>
-            <td><input type="text" th:field="*{nombre}" /></td>
+            <td><input type="text" th:field="*{nombre}" required/></td>
         </tr>
         <tr>
             <td><label>Apellido</label></td>
-            <td><input type="text" th:field="*{apellido}" /></td>
+            <td><input type="text" th:field="*{apellido}" required/></td>
         </tr>
         <tr>
             <td><label>Categoria</label></td>
@@ -40,11 +40,11 @@
         </tr>
         <tr>
             <td><label>Fecha de nacimiento</label></td>
-            <td><input type="date" th:field="*{fechaNacimiento}" /></td>
+            <td><input type="date" th:field="*{fechaNacimiento}" required/></td>
         </tr>
         <tr>
             <td><label>Email</label></td>
-            <td><input type="text" th:field="*{email}" /></td>
+            <td><input type="text" th:field="*{email}" required/></td>
         </tr>
         <tr>
             <td><label>Método de pago</label></td>
@@ -70,7 +70,7 @@
         </tr>
     </table>
 </form>
-<a class="btn btn-secondary" th:href="@{/login/participante}">Volver</a>
+<a class="btn btn-info" th:href="@{/login/participante}">Volver</a>
     </div>
 </section>
 </body>

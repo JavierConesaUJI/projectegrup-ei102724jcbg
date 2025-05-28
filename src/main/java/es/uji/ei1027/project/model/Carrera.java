@@ -7,6 +7,7 @@ public class Carrera {
     private String inicio;
     private String fin;
     private String categoria;
+    private float precio;
     private String codCompeticion;
 
     public Carrera() {
@@ -42,6 +43,13 @@ public class Carrera {
 
     public void setInicio(String inicio) {
         this.inicio = inicio;
+    }
+
+    public float getPrecio() {
+        return precio;
+    }
+    public void setPrecio(float precio) {
+        this.precio = precio;
     }
 
     public String getFin() {

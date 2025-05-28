@@ -45,27 +45,27 @@
         </tr>
         <tr>
             <td><label>Distancia (km):</label></td>
-            <td><input type="number" step="0.1" th:field="*{distancia}" /></td>
+            <td><input type="number" step="0.1" th:field="*{distancia}" required/></td>
         </tr>
         <tr>
             <td><label>Altitud (m):</label></td>
-            <td><input type="number" step="0.1" th:field="*{altitud}" /></td>
+            <td><input type="number" step="0.1" th:field="*{altitud}" required /></td>
         </tr>
         <tr>
             <td><label>Punto de inicio:</label></td>
-            <td><input type="text" th:field="*{inicio}" /></td>
+            <td><input type="text" th:field="*{inicio}" required/></td>
         </tr>
         <tr>
             <td><label>Punto de fin:</label></td>
-            <td><input type="text" th:field="*{fin}" /></td>
+            <td><input type="text" th:field="*{fin}" required /></td>
         </tr>
         <tr>
             <td><label>Categoría:</label></td>
-            <td><input type="text" th:field="*{categoria}" /></td>
+            <td><input type="text" th:field="*{categoria}" required/></td>
         </tr>
         <tr>
-            <td><label>Código de competición:</label></td>
-            <td><input type="text" th:field="*{codCompeticion}" readonly /></td>
+            <td><label>Precio (€):</label></td>
+            <td><input type="number" th:field="*{precio}" required/></td>
         </tr>
         <tr>
             <td colspan="2">

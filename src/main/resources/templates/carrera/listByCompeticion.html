@@ -55,6 +55,7 @@
                 <th>Inicio</th>
                 <th>Fin</th>
                 <th>Categoría</th>
+                <th>Precio (€)</th>
                 <th>Editar</th>
                 <th>Borrar</th>
                 <th>Puntos de Control</th>
@@ -67,6 +68,7 @@
                 <td th:text="${carrera.inicio}"></td>
                 <td th:text="${carrera.fin}"></td>
                 <td th:text="${carrera.categoria}"></td>
+                <td th:text="${carrera.precio}"></td>
                 <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
                 <td><a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a></td>
                 <td>

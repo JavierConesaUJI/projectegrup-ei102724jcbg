@@ -61,6 +61,10 @@
             <td><input type="text" th:field="*{categoria}" required/></td>
         </tr>
         <tr>
+            <td><label>Precio</label></td>
+            <td><input type="number" th:field="*{precio}" required/></td>
+        </tr>
+        <tr>
             <td><label>Código Competición</label></td>
             <td><input type="text" th:field="*{codCompeticion}" readonly/></td>
         </tr>
@@ -69,7 +73,7 @@
         </tr>
     </table>
 </form>
-<a class="btn btn-secondary" th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">Volver</a>
+<a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">Volver</a>
     </div>
 </section>
 </body>

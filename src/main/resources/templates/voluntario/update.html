@@ -41,29 +41,29 @@
             <table class="table">
                 <tr>
                     <td><label>Dni</label></td>
-                    <td><input type="text" th:field="*{dni}" /></td>
+                    <td><input type="text" th:field="*{dni}" required/></td>
                 </tr>
                 <tr>
                     <td><label>Nombre</label></td>
-                    <td><input type="text" th:field="*{nombre}" /></td>
+                    <td><input type="text" th:field="*{nombre}" required/></td>
                 </tr>
                 <tr>
                     <td><label>Apellido</label></td>
-                    <td><input type="text" th:field="*{apellido}" /></td>
+                    <td><input type="text" th:field="*{apellido}" required/></td>
                 </tr>
                 <tr>
                     <td><label>Email</label></td>
-                    <td><input type="text" th:field="*{email}" /></td>
+                    <td><input type="text" th:field="*{email}" required/></td>
                 </tr>
                 <tr>
                     <td><label>Disponibilidad</label></td>
-                    <td><input type="text" th:field="*{disponibilidad}" /></td>
+                    <td><input type="text" th:field="*{disponibilidad}" required/></td>
                 </tr>
                 <tr>
                     <td colspan="2"><input type="submit" value="Modificar voluntario" class="btn btn-success"/></td>
                 </tr>
                 <tr>
-                    <td><a class="btn btn-secondary" href="/voluntario/list">Volver a la lista</a></td>
+                    <td><a class="btn btn-info" href="/voluntario/list">Volver a la lista</a></td>
                 </tr>
             </table>
         </form>

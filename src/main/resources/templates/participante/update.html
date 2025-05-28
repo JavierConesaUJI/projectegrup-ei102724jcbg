@@ -19,15 +19,15 @@
       <table class="table">
         <tr>
           <td><label>Dni</label></td>
-          <td><input type="text" th:field="*{dni}" /></td>
+          <td><input type="text" th:field="*{dni}" required /></td>
         </tr>
         <tr>
           <td><label>Nombre</label></td>
-          <td><input type="text" th:field="*{nombre}" /></td>
+          <td><input type="text" th:field="*{nombre}" required/></td>
         </tr>
         <tr>
           <td><label>Apellido</label></td>
-          <td><input type="text" th:field="*{apellido}" /></td>
+          <td><input type="text" th:field="*{apellido}" required/></td>
         </tr>
         <tr>
           <td><label>Categoria</label></td>
@@ -38,11 +38,11 @@
         </tr>
         <tr>
           <td><label>Fecha de nacimiento</label></td>
-          <td><input type="date" th:field="*{fechaNacimiento}" /></td>
+          <td><input type="date" th:field="*{fechaNacimiento}" required/></td>
         </tr>
         <tr>
           <td><label>Email</label></td>
-          <td><input type="text" th:field="*{email}" /></td>
+          <td><input type="text" th:field="*{email}" required/></td>
         </tr>
         <tr>
           <td><label>Método de pago</label></td>
@@ -56,7 +56,7 @@
           <td ><input type="submit" value="Modificar participante" class="btn btn-success" /></td>
         </tr>
         <tr>
-          <td><a class="btn btn-secondary" th:href="@{/participante/list}">Volver a la lista</a></td>
+          <td><a class="btn btn-info" th:href="@{/participante/list}">Volver a la lista</a></td>
         </tr>
       </table>
     </form>

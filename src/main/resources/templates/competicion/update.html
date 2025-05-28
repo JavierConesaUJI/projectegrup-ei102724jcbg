@@ -45,27 +45,27 @@
         </tr>
         <tr>
             <td><label>Nombre</label></td>
-            <td><input type="text" th:field="*{nombre}" /></td>
+            <td><input type="text" th:field="*{nombre}" required/></td>
         </tr>
         <tr>
             <td><label>Localización</label></td>
-            <td><input type="text" th:field="*{localizacion}" /></td>
+            <td><input type="text" th:field="*{localizacion}" required/></td>
         </tr>
         <tr>
             <td><label>Fecha de inicio</label></td>
-            <td><input type="date" th:field="*{fechaInicio}" /></td>
+            <td><input type="date" th:field="*{fechaInicio}" required/></td>
         </tr>
         <tr>
             <td><label>Fecha de fin</label></td>
-            <td><input type="date" th:field="*{fechaFin}" /></td>
+            <td><input type="date" th:field="*{fechaFin}" required/></td>
         </tr>
         <tr>
             <td><label>Tasa de registro (€)</label></td>
-            <td><input type="number" step="0.01" th:field="*{tasaDeRegistro}" /></td>
+            <td><input type="number" step="0.01" th:field="*{tasaDeRegistro}" required/></td>
         </tr>
         <tr>
             <td><label>DNI del promotor</label></td>
-            <td><input type="text" th:field="*{dniPromotor}" /></td>
+            <td><input type="text" th:field="*{dniPromotor}" required/></td>
         </tr>
         <tr>
             <td colspan="2"><input class="btn btn-success" type="submit" value="Modificar competición" /></td>

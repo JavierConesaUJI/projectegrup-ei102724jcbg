@@ -42,23 +42,23 @@
     <table class="table table-borderless">
         <tr>
             <td><label>Código registro</label></td>
-            <td><input type="text" th:field="*{cod}" readonly class="form-control"/></td>
+            <td><input type="text" th:field="*{cod}" readonly class="form-control" required/></td>
         </tr>
         <tr>
             <td><label>Código inscripción</label></td>
-            <td><input type="text" th:field="*{codInscripcion}" class="form-control"/></td>
+            <td><input type="text" th:field="*{codInscripcion}" class="form-control" required/></td>
         </tr>
         <tr>
             <td><label>Punto de control</label></td>
-            <td><input type="text" th:field="*{codPuntoControl}" class="form-control"/></td>
+            <td><input type="text" th:field="*{codPuntoControl}" class="form-control" required/></td>
         </tr>
         <tr>
             <td><label>Tiempo</label></td>
-            <td><input type="time" th:field="*{tiempo}" step="1" class="form-control"/></td>
+            <td><input type="time" th:field="*{tiempo}" step="1" class="form-control" required/></td>
         </tr>
         <tr>
             <td><label>Comentarios</label></td>
-            <td><input type="text" th:field="*{comentarios}" class="form-control"/></td>
+            <td><input type="text" th:field="*{comentarios}" class="form-control" /></td>
         </tr>
         <tr>
             <td colspan="2">
@@ -68,7 +68,7 @@
     </table>
 </form>
 
-<a class="btn btn-secondary"
+<a class="btn btn-info"
    th:href="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${codCarrera},codCompeticion=${codCompeticion})}">
     Volver
 </a>

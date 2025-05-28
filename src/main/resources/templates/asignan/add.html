@@ -19,7 +19,7 @@
     <tr>
       <td><label>DNI Voluntario:</label></td>
       <td>
-        <select th:field="*{dniVoluntario}" class="form-control">
+        <select th:field="*{dniVoluntario}" class="form-control" required>
           <option value="" disabled selected>Selecciona un DNI</option>
           <option th:each="vol : ${voluntarios}"
                   th:value="${vol.dni}"
