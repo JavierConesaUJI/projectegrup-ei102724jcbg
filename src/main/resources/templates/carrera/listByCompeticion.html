@@ -3,47 +3,91 @@
 <head>
     <title>Carreras por competición</title>
     <meta charset="UTF-8" />
-    <link rel="stylesheet"
-          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link rel="icon" href="/img/montanas.png">
+
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#tablaCarreras').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+                }
+            });
+        });
+    </script>
 </head>
 <body>
-<h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
+<div class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
+        <div class="promotor" th:if="*{user != null}">
+            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
+        </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login" th:href="@{/login}"></a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
+        </div>
+    </div>
+</div>
+<section class="hero">
+    <div class="competiciones">
 
-<a class="btn btn-success"
-   th:href="@{/carrera/add(codCompeticion=${codCompeticion})}">
-    Añadir nueva carrera
-</a>
+        <h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
 
+        <table id="tablaCarreras" class="table table-striped">
+            <thead>
+            <tr>
+                <th>Distancia</th>
+                <th>Altitud</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Categoría</th>
+                <th>Precio (€)</th>
+                <th>Editar</th>
+                <th>Borrar</th>
+                <th>Puntos de Control</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="carrera : ${carreras}">
+                <td th:text="${carrera.distancia}"></td>
+                <td th:text="${carrera.altitud}"></td>
+                <td th:text="${carrera.inicio}"></td>
+                <td th:text="${carrera.fin}"></td>
+                <td th:text="${carrera.categoria}"></td>
+                <td th:text="${carrera.precio}"></td>
+                <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
+                <td><a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a></td>
+                <td>
+                    <a class="btn btn-primary"
+                       th:href="@{/puntoControl/porCarrera/{cod}(
+                            cod=${carrera.cod},
+                            codCompeticion=${codCompeticion})}">
+                        Ver Puntos de Control
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
 
-<table class="table table-striped">
-    <thead>
-    <tr>
-        <th>Código</th>
-        <th>Distancia</th>
-        <th>Altitud</th>
-        <th>Inicio</th>
-        <th>Fin</th>
-        <th>Categoría</th>
-        <th></th>
-        <th></th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="carrera : ${carreras}">
-        <td th:text="${carrera.cod}"></td>
-        <td th:text="${carrera.distancia}"></td>
-        <td th:text="${carrera.altitud}"></td>
-        <td th:text="${carrera.inicio}"></td>
-        <td th:text="${carrera.fin}"></td>
-        <td th:text="${carrera.categoria}"></td>
-        <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
-        <td><a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a></td>
-        <td><a class="btn btn-primary" th:href="@{/puntoControl/porCarrera/{cod}(cod=${carrera.cod},codCompeticion=${codCompeticion})}">Ver Puntos de Control</a></td>
-        <td><a class="btn btn-info" th:href="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${carrera.cod},codCompeticion=${codCompeticion})}">Ver resultados</a></td>
-    </tr>
-    </tbody>
-</table>
-
-<a class="btn btn-info" href="/competicion/list">Volver a Competiciones</a>
+        <a class="btn btn-success" th:href="@{/carrera/add(codCompeticion=${codCompeticion})}">
+            Añadir nueva carrera
+        </a>
+        <a class="btn btn-info" href="/competicion/list">Volver a Competiciones</a>
+    </div>
+</section>
 </body>
 </html>

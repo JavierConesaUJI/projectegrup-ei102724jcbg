@@ -56,7 +56,7 @@ public class PromotorDao {
         }
     }
 
-    //Obtiene todos los Promotore. Devuelve una lista vacía si no hay ninguno
+    //Obtiene todos los Promotores. Devuelve una lista vacía si no hay ninguno
     public List<Promotor> getPromotores(){
         try{
             return jdbcTemplate.query("SELECT * FROM Promotor",
@@ -64,7 +64,7 @@ public class PromotorDao {
 
         }
         catch(EmptyResultDataAccessException e){
-            return new ArrayList<Promotor>();
+            return new ArrayList<>();
         }
     }
 

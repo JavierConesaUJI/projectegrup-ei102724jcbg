@@ -1,6 +1,8 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Inscripcion;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -12,6 +14,7 @@ import java.util.List;
 
 @Repository
 public class InscripcionDao {
+    private static final Logger LOG = LoggerFactory.getLogger(InscripcionDao.class);
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
@@ -21,28 +24,28 @@ public class InscripcionDao {
 
 
     public void addInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("INSERT INTO Inscripcion (cod, hora, codCarrera, dniParticipante) VALUES(?, ?, ?, ?)",
-                inscripcion.getCod(), inscripcion.getHora(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante());
+        jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante) VALUES (?, ?, ?, ?)",
+                inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante());
     }
 
     public void deleteInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("DELETE FROM Inscripcion WHERE cod=?", inscripcion.getCod());
+        jdbcTemplate.update("DELETE FROM inscripcion WHERE cod=?", inscripcion.getCod());
     }
 
     public void deleteInscripcion(String cod) {
-        jdbcTemplate.update("DELETE FROM Inscripcion WHERE cod=?", cod);
+        jdbcTemplate.update("DELETE FROM inscripcion WHERE cod=?", cod);
     }
 
 
     public void updateInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("UPDATE Inscripcion SET hora=?, codCarrera=?, dniParticipante=? WHERE cod=?",
-                inscripcion.getHora(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCod());
+        jdbcTemplate.update("UPDATE inscripcion SET hora=?, codCarrera=?, dniParticipante=? WHERE cod=?",
+                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCod());
     }
 
 
     public Inscripcion getInscripcion(String cod) {
         try {
-            return jdbcTemplate.queryForObject("SELECT * FROM Inscripcion WHERE cod=?",
+            return jdbcTemplate.queryForObject("SELECT * FROM inscripcion WHERE cod=?",
                     new InscripcionRowMapper(), cod);
         } catch (EmptyResultDataAccessException e) {
             return null;
@@ -51,10 +54,17 @@ public class InscripcionDao {
 
     public List<Inscripcion> getInscripcion() {
         try {
-            return jdbcTemplate.query("SELECT * FROM Inscripcion",
-                    new InscripcionRowMapper());
-        } catch (EmptyResultDataAccessException e) {
+            return jdbcTemplate.query("SELECT * FROM inscripcion", new InscripcionRowMapper());
+        } catch (Exception e) {
+            LOG.error("Error al obtener inscripciones: {}", e.getMessage());
             return new ArrayList<>();
         }
     }
+
+    public void deleteByCarreraAndParticipante(String codCarrera, String dniParticipante) {
+        jdbcTemplate.update("DELETE FROM inscripcion WHERE codCarrera = ? AND dniParticipante = ?",
+                codCarrera, dniParticipante);
+    }
+
+
 }

@@ -3,37 +3,64 @@
 <head>
   <title>Listado de Competiciones</title>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/img/montanas.png">
+
+  <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#tablaCompeticiones').DataTable({
+        language: {
+          url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+        }
+      });
+    });
+  </script>
 </head>
 <body>
-<h1>Listado de Competiciones</h1>
-<table class="table table-striped">
-  <thead>
-  <tr>
-    <th>Nombre</th>
-    <th>Localización</th>
-    <th>Fecha de inicio</th>
-    <th>Fecha de fin</th>
-    <th>Tasa de registro</th>
-    <th>Carreras</th>
+<header class="header">
+  <div class="logo">
+    <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+  </div>
+</header>
+<section class="hero">
+  <div class="competiciones">
 
-    <th></th>
-    <th></th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr th:each="competicion : ${competicion}">
-    <td th:text="${competicion.nombre}"></td>
-    <td th:text="${competicion.localizacion}"></td>
-    <td th:text="${competicion.fechaInicio}"></td>
-    <td th:text="${competicion.fechaFin}"></td>
-    <td th:text="${competicion.tasaDeRegistro}"></td>
-    <td><a class="btn btn-info" th:href="@{/carrera/porCompeticion/{cod}(cod=${competicion.cod})}">Ver carreras</a></td>
+    <h1>Listado de Competiciones</h1>
+    <table id="tablaCompeticiones" class="table table-striped">
+      <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Localización</th>
+        <th>Fecha de inicio</th>
+        <th>Fecha de fin</th>
+        <th>Tasa de registro</th>
+        <th>Carreras</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="competicion : ${competicion}">
+        <td th:text="${competicion.nombre}"></td>
+        <td th:text="${competicion.localizacion}"></td>
+        <td th:text="${competicion.fechaInicio}"></td>
+        <td th:text="${competicion.fechaFin}"></td>
+        <td th:text="${competicion.tasaDeRegistro}"></td>
+        <td>
+          <a class="btn btn-info" th:href="@{/carrera/viewersList/{cod}(cod=${competicion.cod})}">Ver carreras</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
 
-  </tr>
-  </tbody>
-</table>
-<br><br>
-<a class="btn btn-info" href="/">Volver</a>
+    <br><br>
+    <a class="btn btn-info" href="/">Volver</a>
+  </div>
+</section>
 </body>
 </html>

@@ -3,48 +3,75 @@
 <head>
     <title>Crear nuevo participante</title>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/img/montanas.png">
+
+    <link rel="stylesheet"
+          href="/css/style.css"/>
     <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<h2>Nuevo participante</h2>
+<section class="hero">
+    <div class="competiciones">
+    <h2>Nuevo participante</h2>
 <form action="#" th:action="@{/participante/add}"
       th:object="${participante}" method="post">
     <table>
         <tr>
             <td><label>Dni</label></td>
-            <td><input type="text" th:field="*{dni}" /></td>
+            <td><input type="text" th:field="*{dni}" required/></td>
         </tr>
         <tr>
             <td><label>Nombre</label></td>
-            <td><input type="text" th:field="*{nombre}" /></td>
+            <td><input type="text" th:field="*{nombre}" required/></td>
         </tr>
         <tr>
             <td><label>Apellido</label></td>
-            <td><input type="text" th:field="*{apellido}" /></td>
+            <td><input type="text" th:field="*{apellido}" required/></td>
         </tr>
         <tr>
             <td><label>Categoria</label></td>
-            <td><input type="text" th:field="*{categoria}" /></td>
+            <td>
+                <select th:field="*{categoria}" class="form-control" required>
+                    <option value="Junior">Junior</option>
+                    <option value="Senior">Senior</option>
+                </select>
+            </td>
         </tr>
         <tr>
             <td><label>Fecha de nacimiento</label></td>
-            <td><input type="date" th:field="*{fechaNacimiento}" /></td>
+            <td><input type="date" th:field="*{fechaNacimiento}" required/></td>
         </tr>
         <tr>
             <td><label>Email</label></td>
-            <td><input type="text" th:field="*{email}" /></td>
+            <td><input type="text" th:field="*{email}" required/></td>
         </tr>
         <tr>
             <td><label>Método de pago</label></td>
-            <td><input type="text" th:field="*{metodoDePago}" /></td>
+            <td>
+                <select th:field="*{metodoDePago}" class="form-control" required>
+                    <option value="Bizum">Bizum</option>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                </select>
+            </td>
+        </tr>
+        <!--<tr>
+            <td><label>Nombre de usuario</label></td>
+            <td><input type="text" name="username" required/></td>
+        </tr>
+        -->
+        <tr>
+            <td><label>Contraseña</label></td>
+            <td><input type="password" name="password" required/></td>
         </tr>
         <tr>
-            <td colspan="2"><input type="submit" class="btn btn-success" value="Añadir participante" /></td>
+            <td colspan="2"><input type="submit" class="btn btn-success" value="Registrarse" /></td>
         </tr>
     </table>
 </form>
-<a class="btn btn-secondary" th:href="@{/participante/list}">Volver a la lista</a>
-
+<a class="btn btn-info" th:href="@{/login/participante}">Volver</a>
+    </div>
+</section>
 </body>
 </html>

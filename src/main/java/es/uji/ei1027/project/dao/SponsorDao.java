@@ -20,13 +20,12 @@ public class SponsorDao {
         jdbcTemplate = new JdbcTemplate(dataSource);
     }
 
-    // Añade un sponsor a la base de datos
     public void addSponsor(Sponsor sponsor) {
         jdbcTemplate.update("INSERT INTO Sponsor (cod, nombre) VALUES(?, ?)",
                 sponsor.getCod(), sponsor.getNombre());
     }
 
-    // Borra un sponsor de la base de datos
+
     public void deleteSponsor(Sponsor sponsor) {
         jdbcTemplate.update("DELETE FROM Sponsor WHERE cod=?", sponsor.getCod());
     }
@@ -35,13 +34,11 @@ public class SponsorDao {
         jdbcTemplate.update("DELETE FROM Sponsor WHERE cod=?", cod);
     }
 
-    // Actualiza los atributos de un sponsor
     public void updateSponsor(Sponsor sponsor) {
         jdbcTemplate.update("UPDATE Sponsor SET nombre=? WHERE cod=?",
                 sponsor.getNombre(), sponsor.getCod());
     }
 
-    // Obtiene un Sponsor con el código dado. Devuelve null si no existe
     public Sponsor getSponsor(String codSponsor) {
         try {
             return jdbcTemplate.queryForObject("SELECT * FROM Sponsor WHERE cod=?",
@@ -52,7 +49,6 @@ public class SponsorDao {
         }
     }
 
-    // Obtiene todos los sponsors. Devuelve una lista vacía si no hay ninguno
     public List<Sponsor> getSponsors() {
         try {
             return jdbcTemplate.query("SELECT * FROM Sponsor",
@@ -61,4 +57,13 @@ public class SponsorDao {
             return new ArrayList<>();
         }
     }
+
+    public List<Sponsor> getSponsorsByCompeticion(String cod) {
+        String sql = "SELECT s.* FROM sponsor s " +
+                "JOIN aportacion a ON s.cod = a.codSponsor " +
+                "WHERE a.codCompeticion = ?";
+
+        return jdbcTemplate.query(sql, new Object[]{cod}, new SponsorRowMapper());
+    }
+
 }

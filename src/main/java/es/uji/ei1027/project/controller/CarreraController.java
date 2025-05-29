@@ -1,16 +1,13 @@
 package es.uji.ei1027.project.controller;
 import es.uji.ei1027.project.dao.CarreraDao;
-import es.uji.ei1027.project.model.Participante;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Carrera;
 
+import java.util.UUID;
 
 
 @Controller
@@ -30,16 +27,22 @@ public class CarreraController {
         return "carrera/list";
     }
 
-    @RequestMapping("/viewersList")
-    public String viewersListCarreras(Model model) {
-        model.addAttribute("carrera", carreraDao.getCarrera());
+    @RequestMapping("/viewersList/{codCompeticion}")
+    public String viewersListCarreras(@PathVariable String codCompeticion, Model model) {
+        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        model.addAttribute("codCompeticion", codCompeticion);
         return "carrera/viewersList";
     }
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
-    public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera, BindingResult bindingResult) {
+    public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
+                                   BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "carrera/add";
+        String generatedCode = generateRaceCode();
+        carrera.setCod(generatedCode);
+
+
         carreraDao.addCarrera(carrera);
         return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
@@ -51,7 +54,9 @@ public class CarreraController {
     }
 
     @RequestMapping(value="/update", method = RequestMethod.POST)
-    public String processUpdateSubmit(@ModelAttribute("carrera") Carrera carrera, BindingResult bindingResult) {
+    public String processUpdateSubmit(
+            @ModelAttribute("carrera") Carrera carrera,
+            BindingResult bindingResult) {
         if (bindingResult.hasErrors())
             return "carrera/update";
         carreraDao.updateCarrera(carrera);
@@ -78,8 +83,20 @@ public class CarreraController {
         return "carrera/listByCompeticion";
     }
 
+    @RequestMapping("/porCompeticionViewer/{codCompeticion}")
+    public String listCarrerasPorCompeticionViewer(@PathVariable String codCompeticion,
+                                                   @RequestParam String dniParticipante,
+                                                   Model model) {
+        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("dniParticipante", dniParticipante);  // ✨ nuevo
+        return "carrera/listByCompeticionViewer";
+    }
+
+
     @RequestMapping(value="/add")
-    public String addCarrera(@org.springframework.web.bind.annotation.RequestParam(required = false) String codCompeticion, Model model) {
+    public String addCarrera(@RequestParam(required = false) String codCompeticion,
+                             Model model) {
         Carrera carrera = new Carrera();
         if (codCompeticion != null) {
             carrera.setCodCompeticion(codCompeticion);
@@ -96,5 +113,8 @@ public class CarreraController {
     }
 
 
+    private String generateRaceCode() {
+        return "R" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
 
 }

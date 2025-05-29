@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Sponsors de la Competición</title>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/img/montanas.png">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<section class="hero">
+  <div class="competicion-sponsors">
+    <h1>Sponsors de la Competición: <span th:text="${competicion.nombre}"></span></h1>
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th>Nombre del Sponsor</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="sponsor : ${sponsors}">
+        <td th:text="${sponsor.nombre}"></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <a class="btn btn-info" th:href="@{/competicion/list}">Volver a Competiciones</a>
+  </div>
+</section>
+</body>
+</html>

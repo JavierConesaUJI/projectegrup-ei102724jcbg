@@ -12,7 +12,7 @@
     <link rel="stylesheet"	href="https://stackpath.bootstrapcdn.com/bootstrap/latest/css/bootstrap.min.css"/>
 
     <!-- app css  -->
-    <link type="text/css" th:href="@{/css/natacio.css}" href="/css/natacio.css"
+    <link type="text/css" th:href="@{/css/style.css}" href="/css/style.css"
           rel="stylesheet"/>
 
 
@@ -23,8 +23,8 @@
 <header class="page-header">
     <h1>MoRMaS</h1>
 </header>
-<div th:replace="fragments/nav"></div>
-<div th:replace="fragments/logininfo"></div>
+<div th:replace="~{fragments/nav}"></div>
+<div th:replace="~{fragments/logininfo}"></div>
 <div layout:fragment="content"></div>
 <footer>
     <hr>

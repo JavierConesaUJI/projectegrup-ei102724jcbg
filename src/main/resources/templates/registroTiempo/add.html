@@ -3,6 +3,8 @@
 <head>
     <title>Nuevo registro de tiempo</title>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/img/montanas.png">
+
     <link rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
@@ -21,6 +23,6 @@
         <tr><td colspan="2"><input type="submit" class="btn btn-success" value="Añadir registro"/></td></tr>
     </table>
 </form>
-<a class="btn btn-secondary" th:href="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver</a>
+<a class="btn btn-info" th:href="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver</a>
 </body>
 </html>

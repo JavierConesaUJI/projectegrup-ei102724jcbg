@@ -14,7 +14,7 @@ import java.util.List;
 
 @Repository
 public class CarreraDao {
-    private static final Logger log = LoggerFactory.getLogger( CarreraDao.class);
+    private static final Logger LOG = LoggerFactory.getLogger( CarreraDao.class);
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
@@ -24,7 +24,7 @@ public class CarreraDao {
 
     public void addCarrera(Carrera carrera) {
         jdbcTemplate.update("INSERT INTO Carrera VALUES(?, ?, ?, ?, ?, ?, ?)",
-                carrera.getCod(), carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion());
+                carrera.getCod(), carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getPrecio(), carrera.getCodCompeticion());
     }
     public void deleteCarrera(Carrera carrera) {
         jdbcTemplate.update("DELETE FROM Carrera WHERE cod=?", carrera.getCod());
@@ -38,8 +38,8 @@ public class CarreraDao {
 
 
     public void updateCarrera(Carrera carrera) {
-        jdbcTemplate.update("UPDATE Carrera SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, codCompeticion=? WHERE cod=?",
-                carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion(), carrera.getCod());
+        jdbcTemplate.update("UPDATE Carrera SET distancia=?, altitud=?, inicio=?, fin=?, categoria=?, precio=?, codCompeticion=? WHERE cod=?",
+                carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getPrecio(), carrera.getCodCompeticion(), carrera.getCod());
     }
 
     public Carrera getCarrera(String codCarrera) {
@@ -59,7 +59,7 @@ public class CarreraDao {
                     new CarreraRowMapper());
         }
         catch(EmptyResultDataAccessException e) {
-            return new ArrayList<Carrera>();
+            return new ArrayList<>();
         }
 
     }
@@ -78,7 +78,7 @@ public class CarreraDao {
             return jdbcTemplate.query("SELECT * FROM Carrera WHERE codCompeticion = ?",
                     new CarreraRowMapper(), codCompeticion);
         } catch (EmptyResultDataAccessException e) {
-            return null;
+            return new ArrayList<>();
         }
     }
     public List<Carrera> getCarrerasPorParticipante(String dniParticipante) {
@@ -88,6 +88,14 @@ public class CarreraDao {
                     new CarreraRowMapper(), dniParticipante);
         } catch (EmptyResultDataAccessException e) {
             return new ArrayList<>();
+        }
+    }
+
+    public Carrera getCarreraCod(String cod) {
+        try {
+            return jdbcTemplate.queryForObject("SELECT * FROM Carrera WHERE cod=?", new CarreraRowMapper(), cod);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
         }
     }
 

@@ -1,14 +1,37 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{fragments/base}">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="UTF-8"/>
+    <link rel="icon" href="/img/montanas.png">
+
     <title>Login</title>
     <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/latest/css/bootstrap.min.css" rel="stylesheet"/>
 </head>
 <body>
+<div class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
+        <!--<div class="atleta" th:if="*{user != null}">
+            <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
+        </div>!-->
+        <div class="promotor" th:if="*{user != null}">
+            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
+        </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login" th:href="@{/login}"></a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
+        </div>
+    </div>
+</div>
 <div layout:fragment="content" class="container mt-5">
     <h2>Acceso a la Plataforma</h2>
     <p class="text-muted">Introduce tus credenciales para acceder.</p>
@@ -20,14 +43,14 @@
         </div>
 
         <div class="mb-3">
-            <label for="username" class="form-label">Nombre de usuario:</label>
-            <input type="text" th:field="*{username}" class="form-control" id="username"/>
+            <label for="username" class="form-label">DNI:</label>
+            <input type="text" th:field="*{username}" class="form-control" id="username" maxlength="50"/>
             <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger"></div>
         </div>
 
         <div class="mb-3">
             <label for="password" class="form-label">Contraseña:</label>
-            <input type="password" th:field="*{password}" class="form-control" id="password"/>
+            <input type="password" th:field="*{password}" class="form-control" id="password" maxlength="50"/>
             <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
         </div>
 
@@ -35,4 +58,18 @@
     </form>
 </div>
 </body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("form");
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+
+        form.addEventListener("submit", function (e) {
+            if (username.value.trim() === "" || password.value.trim() === "") {
+                e.preventDefault();
+                alert("Por favor, rellena todos los campos antes de acceder.");
+            }
+        });
+    });
+</script>
 </html>

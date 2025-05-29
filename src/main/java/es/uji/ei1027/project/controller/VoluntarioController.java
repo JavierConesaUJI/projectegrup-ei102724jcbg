@@ -25,9 +25,10 @@ public class VoluntarioController {
         return "voluntario/list";
     }
 
-    @RequestMapping(value="/add")
+    @GetMapping("/add")
     public String addVoluntario(Model model) {
-        model.addAttribute("voluntario", new Voluntario());
+        Voluntario voluntario = new Voluntario();
+        model.addAttribute("voluntario", voluntario);
         return "voluntario/add";
     }
 
@@ -58,4 +59,8 @@ public class VoluntarioController {
         voluntarioDao.deleteVoluntario(dni);
         return "redirect:../list";
     }
+
+
+
+
 }

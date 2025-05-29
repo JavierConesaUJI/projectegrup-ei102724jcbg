@@ -72,11 +72,25 @@ public class PromotorController {
         return "redirect:../list";
     }
 
-    @RequestMapping(value = "/index", method = RequestMethod.GET)
-    public String promotorHome(HttpSession session, Model model) {
+    @RequestMapping(value = "/areaPersonal", method = RequestMethod.GET)
+    public String viewPromotorArea(Model model, HttpSession session) {
+        Promotor promotor = (Promotor) session.getAttribute("promotor");
+        if (promotor != null) {
+            model.addAttribute("promotor", promotor);
+            return "promotor/areaPersonal";
+        } else {
+            return "redirect:/login";
+        }
+    }
+
+    @RequestMapping(value="/ajustes", method = RequestMethod.GET)
+    public String mostrarAjustes(HttpSession session, Model model) {
         if (session.getAttribute("user") == null)
             return "redirect:/login/promotor";
-
-        return "promotor/index";
+        Promotor promotor = (Promotor) session.getAttribute("user");
+        model.addAttribute("promotor", promotor);
+        return "promotor/ajustes";
     }
+
+
 }

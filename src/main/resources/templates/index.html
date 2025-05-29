@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>EI1027</title>
+    <link rel="icon" href="/img/montanas.png">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
@@ -11,17 +12,27 @@
 <header>
     <div class="header">
         <div class="logo">
-            <img src="/img/logo.png" alt="">
+            <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
         </div>
         <div class="accesos">
             <div class="atleta">
-                <a href="/carrera/porParticipante/120234536G">Acceso Atleta (Prueba)</a>
+
+                <a th:href="@{/login/participante}">Acceso Atleta</a>
             </div>
             <div class="promotor">
-                <a href="/login">Acceso Promotor</a>
+                <a th:href="@{/login/promotor}">Acceso Promotor</a>
             </div>
             <div>
                 <a href="competicion/viewersList">Lista de competiciones</a>
+            </div>
+            <div class="loggeduser" th:object="${session}">
+                <p th:if="*{user == null}">
+                    No autenticado <a href="/login" th:href="@{/login}"></a>
+                </p>
+                <p th:unless="*{user == null}">
+                    Autenticado como <span th:text="*{user.username}"></span>
+                    <a href="/logout" th:href="@{/logout}">Salir</a>
+                </p>
             </div>
         </div>
     </div>

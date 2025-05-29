@@ -1,9 +1,12 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.ParticipanteDao;
+import es.uji.ei1027.project.dao.PromotorDao;
+import es.uji.ei1027.project.dao.UsuarioDao;
+import es.uji.ei1027.project.model.Participante;
+import es.uji.ei1027.project.model.Promotor;
 import jakarta.servlet.http.HttpSession;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,9 +14,9 @@ import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import es.uji.ei1027.project.dao.UserDao;
 import es.uji.ei1027.project.model.UserDetails;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 class UserValidator implements Validator {
     @Override
@@ -23,13 +26,13 @@ class UserValidator implements Validator {
     @Override
     public void validate(Object obj, Errors errors) {
         UserDetails user = (UserDetails) obj;
-        if (user.getUsername().trim().equals(""))
-            errors.rejectValue("username", "obligatori",
-                    "Cal introduir un valor");
+        if (user.getUsername().trim().isEmpty())
+            errors.rejectValue("username", "obligatorio",
+                    "Hace falta introducir un valor");
 
-        if (user.getPassword().trim().equals(""))
+        if (user.getPassword().trim().isEmpty())
             errors.rejectValue("password", "obligatoria",
-                    "Cal introduir un valor");
+                    "Hace falta introducir un valor");
 
     }
 }
@@ -37,51 +40,103 @@ class UserValidator implements Validator {
 @Controller
 public class LoginController {
 
-    private UserDao userDao;
+    private UsuarioDao usuarioDao;
+    private PromotorDao promotorDao;
+    private ParticipanteDao participanteDao;
 
     @Autowired
-    @Qualifier("jdbcUsuarioDao")
-    public void setUserDao(UserDao userDao) {this.userDao = userDao;}
-
-
-    @GetMapping("/login") // Mapeo a la raíz para mostrar el formulario de login
-    public String loginForm(Model model) {
-        model.addAttribute("user", new UserDetails());
-        System.out.println("Cargando formulario de login...");
-        return "login"; // Usa un formulario de login genérico (login.html)
+    public void setUserDao(UsuarioDao usuarioDao) {
+        this.usuarioDao = usuarioDao;
     }
 
-    @PostMapping("/login") // Mapeo a la raíz para procesar el login
+    @Autowired
+    public void setPromotorDao(PromotorDao promotorDao) {
+        this.promotorDao = promotorDao;
+    }
+
+    @Autowired
+    public void setParticipanteDao(ParticipanteDao participanteDao) {
+        this.participanteDao = participanteDao;
+    }
+
+    @GetMapping("/login/promotor")
+    public String loginPromotorForm(Model model, HttpSession session) {
+        if (session.getAttribute("user") != null && ((UserDetails) session.getAttribute("user")).getTipoUsuario().equals("promotor")) {
+            return "redirect:/promotor/index";  // El promotor ya ha iniciado sesión
+        }
+        model.addAttribute("user", new UserDetails());
+        return "login"; // Página de login Promotor
+    }
+
+    @GetMapping("/login/participante")
+    public String loginParticipanteForm(Model model, HttpSession session) {
+        if (session.getAttribute("user") != null && ((UserDetails) session.getAttribute("user")).getTipoUsuario().equals("participante")) {
+            return "redirect:/participante/index";  // El atleta ya ha iniciado sesión
+        }
+        model.addAttribute("user", new UserDetails());
+        return "loginParticipante";  // Página de login Atleta
+    }
+
+    @PostMapping("/login")
     public String checkLogin(@ModelAttribute("user") UserDetails user,
-                             BindingResult bindingResult, HttpSession session) {
-        // Validación de campos vacíos
+                             BindingResult bindingResult, HttpSession session,
+                             RedirectAttributes redirectAttributes) {
         UserValidator userValidator = new UserValidator();
         userValidator.validate(user, bindingResult);
         if (bindingResult.hasErrors()) {
-            return "login";
+            return "/index";
         }
 
-        // Verificación en la base de datos
-        UserDetails loggedUser = userDao.loadUserByUsername(user.getUsername(), user.getPassword());
+        UserDetails loggedUser = usuarioDao.loadUserByUsername(user.getUsername(), user.getPassword());
         if (loggedUser == null) {
             bindingResult.rejectValue("password", "badpw", "Credenciales incorrectas");
             return "login";
         }
 
-        // Guardar usuario en sesión
         session.setAttribute("user", loggedUser);
 
-        // Redirigir según el tipo de usuario
         if (loggedUser.getTipoUsuario().equals("promotor")) {
-            return "redirect:/promotor/index";
+            String promotorDni = usuarioDao.getPromotorDniByUsername(loggedUser.getUsername());
+            if (promotorDni != null) {
+                Promotor promotor = promotorDao.getPromotor(promotorDni);
+                if (promotor != null) {
+                    session.setAttribute("promotor", promotor);
+                    return "redirect:/promotor/index";  // Redirigir al menú de promotor
+                } else {
+                    session.invalidate();
+                    redirectAttributes.addFlashAttribute("errorMessage", "No se encontró información del promotor.");
+                    return "redirect:/login/promotor";
+                }
+            } else {
+                redirectAttributes.addFlashAttribute("errorMessage", "No se encontró el DNI del promotor.");
+                return "redirect:/login/promotor";
+            }
         } else if (loggedUser.getTipoUsuario().equals("participante")) {
-            return "redirect:/participante/index";
+            String participanteDni = usuarioDao.getParticipanteDniByUsername(loggedUser.getUsername());
+            if (participanteDni != null) {
+                Participante participante = participanteDao.getParticipante(participanteDni);
+                if (participante != null) {
+                    session.setAttribute("participante", participante);
+                    return "redirect:/participante/index";  // Redirigir al menú de atleta
+                } else {
+                    session.invalidate();
+                    redirectAttributes.addFlashAttribute("errorMessage", "No se encontró información del participante.");
+                    return "redirect:/login/participante";
+                }
+            } else {
+                redirectAttributes.addFlashAttribute("errorMessage", "No se encontró el DNI del participante.");
+                return "redirect:/login/participante";
+            }
         } else {
-            // Manejar otros tipos de usuarios o un caso por defecto
-            return "redirect:/"; // Redirigir a la página principal por defecto
+            return "redirect:/";
         }
     }
 
+    @GetMapping("/logout")
+    public String logout(HttpSession session, RedirectAttributes redirectAttributes) {
+        session.invalidate();  //Cierra sesión
+        redirectAttributes.addFlashAttribute("message", "Sesión cerrada correctamente.");
+        return "redirect:/";
+    }
+
 }
-
-

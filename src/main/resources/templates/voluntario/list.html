@@ -3,10 +3,41 @@
 <head>
     <title>Gestionar voluntarios</title>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/img/montanas.png">
+
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <script>
+        function confirmarEliminar(event) {
+            if (!confirm('¿Está seguro de que quiere eliminar este participante?')) {
+                event.preventDefault();
+            }
+        }
+    </script>
 </head>
 <body>
+<div class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
+        <!--<div class="atleta" th:if="*{user != null}">
+            <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
+        </div>!-->
+        <div class="promotor" th:if="*{user != null}">
+            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
+        </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login" th:href="@{/login}"></a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
+        </div>
+    </div>
+</div>
 <section class="hero">
     <div class="competiciones">
     <h1>Lista de voluntarios</h1>
@@ -16,7 +47,6 @@
             <th>Dni</th>
             <th>Nombre</th>
             <th>Apellido</th>
-            <th>Categoria</th>
             <th>Email</th>
             <th>Disponibilidad</th>
             <th></th>
@@ -32,8 +62,7 @@
             <td th:text="${voluntario.disponibilidad}"></td>
             <td><a class="btn btn-warning" th:href="@{/voluntario/update/{dni}(dni=${voluntario.dni})}">Editar</a>
             </td>
-            <td><a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}">Borrar</a>
-            </td>
+            <td><a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}" onclick="confirmarEliminar(event)">Borrar</a>
         </tr>
         </tbody>
     </table>

@@ -63,7 +63,7 @@ public class OfreceDao {
 
         }
         catch(EmptyResultDataAccessException e){
-            return new ArrayList<Ofrece>();
+            return new ArrayList<>();
         }
     }
 

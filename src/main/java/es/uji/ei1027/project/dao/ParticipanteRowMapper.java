@@ -8,15 +8,16 @@ import java.sql.SQLException;
 import java.sql.Date;
 
 public class ParticipanteRowMapper implements RowMapper<Participante> {
+    @Override
     public Participante mapRow(ResultSet rs, int rowNum) throws SQLException {
-        Participante Participante = new Participante();
-        Participante.setDni(rs.getString("dni"));
-        Participante.setNombre(rs.getString("nombre"));
-        Participante.setApellido(rs.getString("apellido"));
-        Participante.setCategoria(rs.getString("categoria"));
-        Participante.setFechaNacimiento(rs.getObject("fechaNacimiento", Date.class));
-        Participante.setEmail(rs.getString("email"));
-        Participante.setMetodoDePago(rs.getString("metodoDePago"));
-        return Participante;
+        Participante participante = new Participante();
+        participante.setDni(rs.getString("dni"));
+        participante.setNombre(rs.getString("nombre"));
+        participante.setApellido(rs.getString("apellido"));
+        participante.setCategoria(rs.getString("categoria"));
+        participante.setFechaNacimiento(rs.getObject("fechaNacimiento", Date.class));
+        participante.setEmail(rs.getString("email"));
+        participante.setMetodoDePago(rs.getString("metodoDePago"));
+        return participante;
     }
 }

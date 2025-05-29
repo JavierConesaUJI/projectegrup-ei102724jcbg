@@ -7,10 +7,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class OfreceRowMapper implements RowMapper<Ofrece> {
+    @Override
     public Ofrece mapRow(ResultSet rs, int rowNum) throws SQLException {
-        Ofrece Ofrece = new Ofrece();
-        Ofrece.setCodCompeticion(rs.getString("codCompeticion"));
-        Ofrece.setDniVoluntario(rs.getString("dniVoluntario"));
-        return Ofrece;
+        Ofrece ofrece = new Ofrece();
+        ofrece.setCodCompeticion(rs.getString("codCompeticion"));
+        ofrece.setDniVoluntario(rs.getString("dniVoluntario"));
+        return ofrece;
     }
 }

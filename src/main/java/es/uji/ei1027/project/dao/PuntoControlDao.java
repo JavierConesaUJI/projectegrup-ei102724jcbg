@@ -52,7 +52,7 @@ public class PuntoControlDao {
 
         }
         catch(EmptyResultDataAccessException e){
-            return new ArrayList<PuntoControl>();
+            return new ArrayList<>();
         }
     }
 

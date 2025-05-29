@@ -5,14 +5,13 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Date;
 
 public class InscripcionRowMapper implements RowMapper<Inscripcion> {
     @Override
     public Inscripcion mapRow(ResultSet rs, int rowNum) throws SQLException {
         Inscripcion inscripcion = new Inscripcion();
         inscripcion.setCod(rs.getString("cod"));
-        inscripcion.setHora(rs.getObject("hora", Date.class));
+        inscripcion.setTiempometa(rs.getTime("tiempometa"));
         inscripcion.setCodCarrera(rs.getString("codCarrera"));
         inscripcion.setDniParticipante(rs.getString("dniParticipante"));
         return inscripcion;

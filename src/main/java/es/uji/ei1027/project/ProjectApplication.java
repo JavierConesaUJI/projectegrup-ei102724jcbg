@@ -6,7 +6,7 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 
 @SpringBootApplication
 public class ProjectApplication {
-    private static final Logger log =
+    private static final Logger LOG =
             Logger.getLogger(ProjectApplication.class.getName());
 
     public static void main(String[] args) {
