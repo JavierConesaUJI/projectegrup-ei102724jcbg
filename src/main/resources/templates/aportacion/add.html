@@ -10,7 +10,7 @@
 <body>
 <section class="hero">
     <div class="competiciones">
-        <h1>Añadir Sponsor a la Competición</h1>
+        <h1>Añadir Sponsor a la Competición <span th:text="${competicion.getNombre()}"></span></h1>
         <form action="#" th:action="@{/aportacion/addSponsor/{codCompeticion}(codCompeticion=${competicion.cod})}" th:object="${aportacion}" method="post">
             <div class="form-group">
                 <label for="codSponsor">Seleccione un Sponsor:</label>

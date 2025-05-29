@@ -1,7 +1,9 @@
 package es.uji.ei1027.project.dao;
 
+import es.uji.ei1027.project.controller.ProjectException;
 import es.uji.ei1027.project.model.Asignan;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -21,8 +23,14 @@ public class AsignanDao {
     }
 
     public void addAsignan(Asignan asignan) {
-        jdbcTemplate.update("INSERT INTO Asignan (dniVoluntario, codPuntoControl) VALUES(?, ?)",
-                asignan.getDniVoluntario(), asignan.getCodPuntoControl());
+        try {
+            jdbcTemplate.update("INSERT INTO Asignan (dniVoluntario, codPuntoControl) VALUES(?, ?)",
+                    asignan.getDniVoluntario(), asignan.getCodPuntoControl());
+        }catch (DuplicateKeyException e){
+            throw new ProjectException("El voluntario con DNI " + asignan.getDniVoluntario() + " ya está asignado a este punto de control.",
+                    "Asignación duplicada"
+            );
+        }
     }
 
     public void deleteAsignan(String dniVoluntario, String codPuntoControl) {

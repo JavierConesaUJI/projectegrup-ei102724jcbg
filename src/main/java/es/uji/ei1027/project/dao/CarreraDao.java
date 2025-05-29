@@ -24,8 +24,8 @@ public class CarreraDao {
     }
 
     public void addCarrera(Carrera carrera) {
-        jdbcTemplate.update("INSERT INTO Carrera VALUES(?, ?, ?, ?, ?, ?, ?)",
-                carrera.getCod(), carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getPrecio(), carrera.getCodCompeticion());
+        jdbcTemplate.update("INSERT INTO Carrera VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+                carrera.getCod(), carrera.getDistancia(), carrera.getAltitud(), carrera.getInicio(), carrera.getFin(), carrera.getCategoria(), carrera.getCodCompeticion(), carrera.getPrecio());
     }
     public void deleteCarrera(Carrera carrera) {
         jdbcTemplate.update("DELETE FROM Carrera WHERE cod=?", carrera.getCod());

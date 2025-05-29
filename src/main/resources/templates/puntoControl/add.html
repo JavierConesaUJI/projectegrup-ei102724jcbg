@@ -16,9 +16,7 @@
     <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
   </div>
   <div class="accesos">
-    <!--<div class="atleta" th:if="*{user != null}">
-        <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
-    </div>!-->
+
     <div class="promotor" th:if="*{user != null}">
       <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
     </div>
@@ -35,13 +33,18 @@
 </div>
 <section class="hero">
   <div class="competiciones">
-    <h2>Añadir Punto de Control</h2>
+    <h2>Añadir Punto de Control para la carrera de <span th:text="${inicio}"></span></h2>
 
     <form th:action="@{/puntoControl/add}" th:object="${puntoControl}" method="post">
       <table>
         <tr>
           <td><label>Localización:</label></td>
           <td><input type="text" th:field="*{localizacion}" required/></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="hidden" th:field="*{codCarrera}" />
+          </td>
         </tr>
         <tr>
           <td colspan="2">

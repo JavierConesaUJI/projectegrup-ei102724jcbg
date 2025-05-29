@@ -35,7 +35,7 @@
 </div>
 <section class="hero">
     <div class="competiciones">
-<h2>Nueva carrera</h2>
+<h2>Nueva carrera para la competición <span th:text="${nombre}"></span></h2>
 <form action="#" th:action="@{/carrera/add}"
       th:object="${carrera}" method="post">
     <table>
@@ -65,8 +65,9 @@
             <td><input type="number" th:field="*{precio}" required/></td>
         </tr>
         <tr>
-            <td><label>Código Competición</label></td>
-            <td><input type="text" th:field="*{codCompeticion}" readonly/></td>
+            <td colspan="2">
+                <input type="hidden" th:field="*{codCompeticion}" />
+            </td>
         </tr>
         <tr>
             <td colspan="2"><input class="btn btn-success" type="submit" value="Añadir carrera" /></td>

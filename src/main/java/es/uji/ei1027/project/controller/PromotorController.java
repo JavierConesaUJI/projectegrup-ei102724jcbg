@@ -63,7 +63,7 @@ public class PromotorController {
         if (bindingResult.hasErrors())
             return "promotor/update";
         promotorDao.updatePromotor(promotor);
-        return "redirect:list";
+        return "redirect:areaPersonal";
     }
 
     @RequestMapping(value="/delete/{dni}")

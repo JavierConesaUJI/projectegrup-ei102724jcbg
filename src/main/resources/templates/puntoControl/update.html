@@ -12,21 +12,19 @@
 <body>
 <section class="hero">
   <div class="competiciones">
-<h2>Editar Punto de Control</h2>
+<h2>Editar Punto de Control: <span th:text="${puntoControl.getLocalizacion()}"></span></h2>
 
 <form th:action="@{/puntoControl/update}" th:object="${puntoControl}" method="post">
   <table>
-    <tr>
-      <td><label>Código:</label></td>
-      <td><input type="text" th:field="*{cod}" readonly="readonly"/></td>
-    </tr>
+
     <tr>
       <td><label>Localización:</label></td>
       <td><input type="text" th:field="*{localizacion}" required/></td>
     </tr>
     <tr>
-      <td><label>Código de carrera:</label></td>
-      <td><input type="text" th:field="*{codCarrera}" readonly="readonly"/></td>
+      <td colspan="2">
+        <input type="hidden" th:field="*{codCarrera}" />
+      </td>
     </tr>
     <tr>
       <td colspan="2">

@@ -81,7 +81,8 @@ public class CarreraController {
     @RequestMapping("/porCompeticion/{codCompeticion}")
     public String listCarrerasPorCompeticion(@PathVariable String codCompeticion, Model model) {
         model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
-        model.addAttribute("codCompeticion", codCompeticion);  // para mostrarlo en la vista
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
         return "carrera/listByCompeticion";
     }
 
@@ -91,7 +92,7 @@ public class CarreraController {
                                                    Model model) {
         model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
         model.addAttribute("codCompeticion", codCompeticion);
-        model.addAttribute("dniParticipante", dniParticipante);  // ✨ nuevo
+        model.addAttribute("dniParticipante", dniParticipante);
         return "carrera/listByCompeticionViewer";
     }
 
@@ -102,6 +103,7 @@ public class CarreraController {
         Carrera carrera = new Carrera();
         if (codCompeticion != null) {
             carrera.setCodCompeticion(codCompeticion);
+            model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
         }
         model.addAttribute("carrera", carrera);
         return "carrera/add";

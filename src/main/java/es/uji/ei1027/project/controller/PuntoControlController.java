@@ -41,6 +41,7 @@ public class PuntoControlController {
         String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
         PuntoControl puntoControl = new PuntoControl();
         puntoControl.setCodCarrera(codCarrera);
+        model.addAttribute("inicio", carreraDao.getCarrera(codCarrera).getInicio());
         model.addAttribute("codCarrera", codCarrera);
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("puntoControl", puntoControl);
@@ -107,8 +108,8 @@ public class PuntoControlController {
             Model model) {
         model.addAttribute("codCarrera", codCarrera);
         model.addAttribute("codCompeticion", codCompeticion);
-        model.addAttribute("puntosControl",
-                puntoControlDao.getPuntosPorCarrera(codCarrera));
+        model.addAttribute("nombre", carreraDao.getCarrera(codCarrera).getInicio());
+        model.addAttribute("puntosControl", puntoControlDao.getPuntosPorCarrera(codCarrera));
         return "puntoControl/listByCarrera";
     }
 
