@@ -105,6 +105,7 @@ body{
     margin: auto;
     padding: 30px;
     margin-top: 5%;
+    min-width: 600px;
 
     border-radius: 10px;
     box-shadow:  0 0 0 2px rgb(40, 81, 134),

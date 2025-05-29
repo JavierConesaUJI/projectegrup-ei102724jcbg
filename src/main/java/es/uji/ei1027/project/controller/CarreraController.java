@@ -1,5 +1,6 @@
 package es.uji.ei1027.project.controller;
 import es.uji.ei1027.project.dao.CarreraDao;
+import es.uji.ei1027.project.model.Competicion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -31,6 +32,7 @@ public class CarreraController {
     public String viewersListCarreras(@PathVariable String codCompeticion, Model model) {
         model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
         model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
         return "carrera/viewersList";
     }
 

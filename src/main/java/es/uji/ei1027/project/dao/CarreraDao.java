@@ -1,6 +1,7 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Carrera;
+import es.uji.ei1027.project.model.Competicion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -95,6 +96,14 @@ public class CarreraDao {
         try {
             return jdbcTemplate.queryForObject("SELECT * FROM Carrera WHERE cod=?", new CarreraRowMapper(), cod);
         } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+    public Competicion getCompeticion(String codCompeticion) {
+        try {
+            return jdbcTemplate.queryForObject("SELECT * FROM Competicion WHERE cod=?", new CompeticionRowMapper(), codCompeticion);
+        } catch (EmptyResultDataAccessException e) {
+            LOG.error("Error al obtener competicion: {}", e.getMessage());
             return null;
         }
     }

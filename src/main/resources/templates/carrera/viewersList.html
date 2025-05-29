@@ -48,7 +48,7 @@
 
 <section class="hero">
     <div class="competiciones">
-        <h1>Carreras de la competición <span th:text="${codCompeticion}"></span></h1>
+        <h1>Carreras de la competición <span th:text="${nombre}"></span></h1>
 
         <!-- Mostrar error si no hay participante en sesión -->
         <div class="alert alert-danger" th:if="${session.participante == null}">
