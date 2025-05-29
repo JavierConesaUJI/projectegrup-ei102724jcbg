@@ -30,6 +30,10 @@
 
 <section class="container text-center mt-5">
   <h2 class="mb-4" th:text="${mensaje}">¡Inscripción correcta!</h2>
+
+  <p th:if="${dorsal != null}" class="lead">Tu número de dorsal para esta carrera es: <strong><span th:text="${dorsal}"></span></strong></p>
+
+
   <a class="btn btn-primary"
      th:href="@{/participante/index}">
     Volver

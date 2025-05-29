@@ -18,6 +18,7 @@ import java.util.UUID;
 public class InscripcionController {
     private InscripcionDao inscripcionDao;
 
+
     @Autowired
     public void setInscripcionDao(InscripcionDao inscripcionDao) {
         this.inscripcionDao = inscripcionDao;
@@ -76,41 +77,62 @@ public class InscripcionController {
 
 
     @GetMapping("/inscribirCarrera/{codCarrera}")
-    public String inscribirCarrera(@PathVariable String codCarrera,
-                                   HttpSession session,
-                                   Model model) {
+    public String inscribirCarreraPaso1(@PathVariable String codCarrera,
+                                        HttpSession session,
+                                        Model model) {
         Participante p = (Participante) session.getAttribute("participante");
         if (p == null) {
             model.addAttribute("error", "Debes iniciar sesión como atleta para inscribirte.");
             return "inscripciones/error";
         }
         String dni = p.getDni();
+
         boolean yaInscrito = inscripcionDao.getInscripcion().stream()
                 .anyMatch(i -> i.getCodCarrera().equals(codCarrera) && i.getDniParticipante().equals(dni));
         if (yaInscrito) {
             model.addAttribute("error", "Ya estás inscrito en esta carrera.");
             return "inscripciones/error";
         }
+
+        model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("dniParticipante", dni);
+        return "inscripciones/pago_simulado";
+    }
+
+
+    @PostMapping("/procesarPagoSimulado")
+    public String procesarPagoSimulado(@RequestParam("codCarrera") String codCarrera,
+                                       @RequestParam("dniParticipante") String dniParticipante,
+                                       @RequestParam("numeroTarjeta") String numeroTarjeta,
+                                       @RequestParam("fechaCaducidad") String fechaCaducidad,
+                                       @RequestParam("cvv") String cvv,
+                                       Model model) {
+
+
+        boolean yaInscrito = inscripcionDao.getInscripcion().stream()
+                .anyMatch(i -> i.getCodCarrera().equals(codCarrera) && i.getDniParticipante().equals(dniParticipante));
+        if (yaInscrito) {
+            model.addAttribute("error", "Ya estabas inscrito en esta carrera. La inscripción ya existía.");
+            return "inscripciones/error"; // Puedes ajustar esta vista/mensaje si lo prefieres
+        }
+
         Inscripcion ins = new Inscripcion();
         ins.setCod(UUID.randomUUID().toString().substring(0,20));
         ins.setCodCarrera(codCarrera);
-        ins.setDniParticipante(dni);
+        ins.setDniParticipante(dniParticipante);
 
-        String nuevoDorsal = generateDorsal(); // Llama a tu método existente
+        String nuevoDorsal = generateDorsal();
         ins.setDorsal(nuevoDorsal);
+
         inscripcionDao.addInscripcion(ins);
 
-        model.addAttribute("mensaje", "Inscripción correcta en la carrera.");
-        model.addAttribute("dni", dni);
+        model.addAttribute("mensaje", "¡Inscripción completada con éxito!");
+        model.addAttribute("dorsal", nuevoDorsal);
+        model.addAttribute("dni", dniParticipante);
         return "inscripciones/success";
     }
 
     private String generateDorsal() {
         return "N" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
     }
-
-
-
-
-
 }
