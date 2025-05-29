@@ -10,15 +10,15 @@ import java.sql.SQLException;
 public class CarreraRowMapper implements RowMapper<Carrera> {
     @Override
     public Carrera mapRow(ResultSet rs, int rowNum) throws SQLException {
-        Carrera Carrera = new Carrera();
-        Carrera.setCod(rs.getString("cod"));
-        Carrera.setDistancia(rs.getFloat("distancia"));
-        Carrera.setAltitud(rs.getFloat("altitud"));
-        Carrera.setInicio(rs.getString("inicio"));
-        Carrera.setFin(rs.getString("fin"));
-        Carrera.setCategoria(rs.getString("categoria"));
-        Carrera.setPrecio(rs.getFloat("precio"));
-        Carrera.setCodCompeticion(rs.getString("codCompeticion"));
-        return Carrera;
+        Carrera carrera = new Carrera();
+        carrera.setCod(rs.getString("cod"));
+        carrera.setDistancia(rs.getFloat("distancia"));
+        carrera.setAltitud(rs.getFloat("altitud"));
+        carrera.setInicio(rs.getString("inicio"));
+        carrera.setFin(rs.getString("fin"));
+        carrera.setCategoria(rs.getString("categoria"));
+        carrera.setPrecio(rs.getFloat("precio"));
+        carrera.setCodCompeticion(rs.getString("codCompeticion"));
+        return carrera;
     }
 }

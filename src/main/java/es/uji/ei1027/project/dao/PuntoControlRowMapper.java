@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PuntoControlRowMapper implements RowMapper<PuntoControl> {
+    @Override
     public PuntoControl mapRow(ResultSet rs, int rowNum) throws SQLException {
         PuntoControl puntoControl = new PuntoControl();
         puntoControl.setCod(rs.getString("cod"));

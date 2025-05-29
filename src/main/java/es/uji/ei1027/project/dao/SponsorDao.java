@@ -21,7 +21,6 @@ public class SponsorDao {
     }
 
     public void addSponsor(Sponsor sponsor) {
-        System.out.println("Insertando sponsor: Código=" + sponsor.getCod() + ", Nombre=" + sponsor.getNombre());
         jdbcTemplate.update("INSERT INTO Sponsor (cod, nombre) VALUES(?, ?)",
                 sponsor.getCod(), sponsor.getNombre());
     }

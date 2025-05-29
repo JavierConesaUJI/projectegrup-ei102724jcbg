@@ -26,11 +26,11 @@ class UserValidator implements Validator {
     @Override
     public void validate(Object obj, Errors errors) {
         UserDetails user = (UserDetails) obj;
-        if (user.getUsername().trim().equals(""))
+        if (user.getUsername().trim().isEmpty())
             errors.rejectValue("username", "obligatorio",
                     "Hace falta introducir un valor");
 
-        if (user.getPassword().trim().equals(""))
+        if (user.getPassword().trim().isEmpty())
             errors.rejectValue("password", "obligatoria",
                     "Hace falta introducir un valor");
 

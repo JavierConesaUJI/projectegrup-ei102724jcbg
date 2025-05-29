@@ -1,6 +1,8 @@
 package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.model.Inscripcion;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -12,6 +14,7 @@ import java.util.List;
 
 @Repository
 public class InscripcionDao {
+    private static final Logger LOG = LoggerFactory.getLogger(InscripcionDao.class);
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
@@ -53,7 +56,7 @@ public class InscripcionDao {
         try {
             return jdbcTemplate.query("SELECT * FROM inscripcion", new InscripcionRowMapper());
         } catch (Exception e) {
-            System.err.println("Error al obtener inscripciones: " + e.getMessage());
+            LOG.error("Error al obtener inscripciones: {}", e.getMessage());
             return new ArrayList<>();
         }
     }

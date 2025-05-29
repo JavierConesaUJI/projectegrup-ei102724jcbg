@@ -64,7 +64,7 @@ public class PromotorDao {
 
         }
         catch(EmptyResultDataAccessException e){
-            return new ArrayList<Promotor>();
+            return new ArrayList<>();
         }
     }
 

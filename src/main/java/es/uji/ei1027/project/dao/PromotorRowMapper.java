@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PromotorRowMapper implements RowMapper<Promotor> {
+    @Override
     public Promotor mapRow(ResultSet rs, int rowNum) throws SQLException {
         Promotor promotor = new Promotor();
         promotor.setDni(rs.getString("dni"));

@@ -1,10 +1,7 @@
 package es.uji.ei1027.project.controller;
 
 
-import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.dao.InscripcionDao;
-import es.uji.ei1027.project.dao.ParticipanteDao;
-import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.Inscripcion;
 import es.uji.ei1027.project.model.Participante;
 import jakarta.servlet.http.HttpSession;
@@ -14,10 +11,6 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import java.util.UUID;
 
 @Controller

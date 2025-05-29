@@ -15,7 +15,7 @@ import java.util.List;
 
 @Repository
 public class AportacionDao {
-    private static final Logger log = LoggerFactory.getLogger( AportacionDao.class);
+    private static final Logger LOG = LoggerFactory.getLogger( AportacionDao.class);
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
@@ -53,7 +53,7 @@ public class AportacionDao {
                     new AportacionRowMapper());
         }
         catch(EmptyResultDataAccessException e) {
-            return new ArrayList<Aportacion>();
+            return new ArrayList<>();
         }
 
     }

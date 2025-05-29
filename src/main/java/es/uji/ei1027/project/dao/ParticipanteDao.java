@@ -14,7 +14,7 @@ import java.util.List;
 
 @Repository
 public class ParticipanteDao {
-    private static final Logger log = LoggerFactory.getLogger(ParticipanteDao.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ParticipanteDao.class);
     private JdbcTemplate jdbcTemplate;
 
     // Obtiene el jdbcTemplate a partir del Data Source
@@ -63,7 +63,7 @@ public class ParticipanteDao {
                     new ParticipanteRowMapper());
         }
         catch(EmptyResultDataAccessException e) {
-            return new ArrayList<Participante>();
+            return new ArrayList<>();
         }
 
     }

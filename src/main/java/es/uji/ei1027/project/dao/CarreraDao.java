@@ -14,7 +14,7 @@ import java.util.List;
 
 @Repository
 public class CarreraDao {
-    private static final Logger log = LoggerFactory.getLogger( CarreraDao.class);
+    private static final Logger LOG = LoggerFactory.getLogger( CarreraDao.class);
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
@@ -59,7 +59,7 @@ public class CarreraDao {
                     new CarreraRowMapper());
         }
         catch(EmptyResultDataAccessException e) {
-            return new ArrayList<Carrera>();
+            return new ArrayList<>();
         }
 
     }
@@ -78,7 +78,7 @@ public class CarreraDao {
             return jdbcTemplate.query("SELECT * FROM Carrera WHERE codCompeticion = ?",
                     new CarreraRowMapper(), codCompeticion);
         } catch (EmptyResultDataAccessException e) {
-            return null;
+            return new ArrayList<>();
         }
     }
     public List<Carrera> getCarrerasPorParticipante(String dniParticipante) {

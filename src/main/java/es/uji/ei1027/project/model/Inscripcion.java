@@ -1,7 +1,6 @@
 package es.uji.ei1027.project.model;
 
 import java.sql.Time;
-import java.util.Date;
 
 public class Inscripcion {
     private String cod;

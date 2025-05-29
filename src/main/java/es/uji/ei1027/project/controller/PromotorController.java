@@ -3,7 +3,6 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.PromotorDao;
 import es.uji.ei1027.project.model.Promotor;
-import es.uji.ei1027.project.model.UserDetails;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
