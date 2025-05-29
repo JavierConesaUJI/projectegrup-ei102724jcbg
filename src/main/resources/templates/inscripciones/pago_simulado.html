@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Pasarela de Pago</title>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/img/montanas.png">
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<div class="header">
+  <div class="logo">
+    <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+  </div>
+  <div class="accesos">
+    <div class="promotor" th:if="*{session.user != null}">
+      <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
+    </div>
+    <div class="loggeduser" th:object="${session}">
+      <p th:if="*{user == null}">
+        No autenticado <a href="/login">Entrar</a>
+      </p>
+      <p th:unless="*{user == null}">
+        Autenticado como <span th:text="*{user.username}"></span>
+        <a href="/logout">Salir</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <h1>Pasarela de Pago</h1>
+    <p>Por favor, ingrese los datos de la tarjeta para completar su inscripción.</p>
+    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+
+    <form th:action="@{/inscripcion/procesarPagoSimulado}" method="post">
+      <input type="hidden" name="codCarrera" th:value="${codCarrera}" />
+      <input type="hidden" name="dniParticipante" th:value="${dniParticipante}" />
+
+      <div class="form-group">
+        <label for="numeroTarjeta">Número de Tarjeta:</label>
+        <input type="text" class="form-control" id="numeroTarjeta" name="numeroTarjeta" required placeholder="Ej: 1234 5678 9012 3456" />
+      </div>
+      <div class="form-group">
+        <label for="fechaCaducidad">Fecha de Caducidad (MM/AA):</label>
+        <input type="text" class="form-control" id="fechaCaducidad" name="fechaCaducidad" required placeholder="Ej: 12/25" />
+      </div>
+      <div class="form-group">
+        <label for="cvv">CVV:</label>
+        <input type="text" class="form-control" id="cvv" name="cvv" required placeholder="Ej: 123" />
+      </div>
+
+      <button type="submit" class="btn btn-success">Confirmar Pago e Inscribirme</button>
+      <a th:href="@{/competicion/viewersList}" class="btn btn-secondary">Cancelar y Volver a Carreras</a>
+    </form>
+  </div>
+</section>
+
+</body>
+</html>
