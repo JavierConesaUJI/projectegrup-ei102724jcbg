@@ -59,6 +59,11 @@
           <th>Método de pago</th>
           <td><span th:text="${session.participante.metodoDePago}"></span></td>
         </tr>
+        <tr>
+          <th></th>
+          <td><a class="btn btn-warning" th:href="@{/participante/update/{dni}(dni=${participante.dni})}">Editar</a></td>
+        </tr>
+
         </tbody>
       </table>
     </div>
@@ -66,7 +71,6 @@
     <div th:unless="${session.participante != null}">
       <p>No se pudo cargar la información del atleta. Por favor, vuelva a iniciar sesión.</p>
     </div>
-
     <a class="btn btn-info mt-4" th:href="@{/participante/index}">Volver</a>
   </div>
 </section>

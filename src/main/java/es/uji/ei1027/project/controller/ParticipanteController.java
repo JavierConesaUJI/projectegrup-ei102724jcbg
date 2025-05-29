@@ -79,7 +79,7 @@ public class ParticipanteController {
         if (bindingResult.hasErrors())
             return "participante/update";
         participanteDao.updateParticipante(participante);
-        return "redirect:list";
+        return "participante/areaPersonalAtleta";
     }
 
     @RequestMapping(value="/delete/{dni}")

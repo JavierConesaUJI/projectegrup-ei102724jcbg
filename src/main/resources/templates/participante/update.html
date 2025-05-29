@@ -5,17 +5,20 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="/img/montanas.png">
 
-  <link rel="stylesheet"
-        href="/css/style.css"/>
-  <link rel="stylesheet"
-        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
 <section class="hero">
   <div class="competiciones">
     <h2>Modifica participante</h2>
-    <form action="#" th:action="@{/participante/update}"
-          th:object="${participante}" method="post">
+
+    <!-- Mensaje informativo -->
+    <div class="alert alert-warning" role="alert">
+      ⚠️ Los cambios no serán visibles hasta volver a iniciar sesión.
+    </div>
+
+    <form action="#" th:action="@{/participante/update}" th:object="${participante}" method="post">
       <table class="table">
         <tr>
           <td><label>Dni</label></td>
@@ -31,10 +34,12 @@
         </tr>
         <tr>
           <td><label>Categoria</label></td>
-          <td><select th:field="*{categoria}" class="form-control" required>
-            <option value="Junior">Junior</option>
-            <option value="Senior">Senior</option>
-          </select></td>
+          <td>
+            <select th:field="*{categoria}" class="form-control" required>
+              <option value="Junior">Junior</option>
+              <option value="Senior">Senior</option>
+            </select>
+          </td>
         </tr>
         <tr>
           <td><label>Fecha de nacimiento</label></td>
@@ -46,22 +51,23 @@
         </tr>
         <tr>
           <td><label>Método de pago</label></td>
-          <td><select th:field="*{metodoDePago}" class="form-control" required>
-            <option value="Bizum">Bizum</option>
-            <option value="Efectivo">Efectivo</option>
-            <option value="Tarjeta">Tarjeta</option>
-          </select></td>
+          <td>
+            <select th:field="*{metodoDePago}" class="form-control" required>
+              <option value="Bizum">Bizum</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Tarjeta">Tarjeta</option>
+            </select>
+          </td>
         </tr>
         <tr>
-          <td ><input type="submit" value="Modificar participante" class="btn btn-success" /></td>
+          <td><input type="submit" value="Modificar datos" class="btn btn-success" /></td>
         </tr>
         <tr>
-          <td><a class="btn btn-info" th:href="@{/participante/list}">Volver a la lista</a></td>
+          <td><a class="btn btn-info" href="/participante/areaPersonalAtleta">Volver</a></td>
         </tr>
       </table>
     </form>
   </div>
 </section>
-
 </body>
 </html>
