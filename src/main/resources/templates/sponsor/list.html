@@ -7,12 +7,31 @@
 
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
   <script>
     function confirmarEliminar(event) {
-      if (!confirm('¿Está seguro de que quiere eliminar este participante?')) {
+      if (!confirm('¿Está seguro de que quiere eliminar este sponsor?')) { // Changed message to "sponsor"
         event.preventDefault();
       }
     }
+
+    // Initialize DataTable for the sponsors table
+    $(document).ready(function () {
+      $('#tablaSponsors').DataTable({
+        language: {
+          url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+        },
+        // Optional: Disable sorting for action columns if needed
+        "aoColumnDefs": [
+          { "bSortable": false, "aTargets": [ 1, 2 ] } // Assuming column 1 and 2 are "Editar" and "Borrar"
+        ]
+      });
+    });
   </script>
 </head>
 <body>
@@ -21,10 +40,7 @@
     <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
   </div>
   <div class="accesos">
-    <!--<div class="atleta" th:if="*{user != null}">
-        <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
-    </div>!-->
-    <div class="promotor" th:if="*{user != null}">
+    <div class="promotor" th:if="${session.user != null}">
       <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
     </div>
     <div class="loggeduser" th:object="${session}">
@@ -40,28 +56,28 @@
 </div>
 <section class="hero">
   <div class="competiciones">
-  <h1>Lista de sponsors</h1>
-  <table class="table table-striped">
-    <thead>
-    <tr>
-      <th>Nombre</th>
-      <th></th>
-      <th></th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="sponsor : ${sponsors}">
-      <td th:text="${sponsor.nombre}"></td>
-      <td><a class="btn btn-warning" th:href="@{/sponsor/update/{cod}(cod=${sponsor.cod})}">Editar</a>
-      </td>
-      <td><a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${sponsor.cod})}" onclick="confirmarEliminar(event)">Borrar</a>
-      </td>
-    </tr>
-    </tbody>
-  </table>
-  <a class="btn btn-success" href="add">Añadir sponsor</a>
-  <br><br>
-  <a class="btn btn-info" href="../promotor/index">Volver</a>
+    <h1>Lista de sponsors</h1>
+    <table id="tablaSponsors" class="table table-striped">
+      <thead>
+      <tr>
+        <th>Nombre</th>
+        <th></th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="sponsor : ${sponsors}">
+        <td th:text="${sponsor.nombre}"></td>
+        <td><a class="btn btn-warning" th:href="@{/sponsor/update/{cod}(cod=${sponsor.cod})}">Editar</a>
+        </td>
+        <td><a class="btn btn-danger" th:href="@{/sponsor/delete/{cod}(cod=${sponsor.cod})}" onclick="confirmarEliminar(event)">Borrar</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    <a class="btn btn-success" href="add">Añadir sponsor</a>
+    <br><br>
+    <a class="btn btn-info" href="../promotor/index">Volver</a>
   </div>
 </section>
 </body>

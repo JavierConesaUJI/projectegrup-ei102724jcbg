@@ -24,8 +24,8 @@ public class InscripcionDao {
 
 
     public void addInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante) VALUES (?, ?, ?, ?)",
-                inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante());
+        jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante, dorsal) VALUES (?, ?, ?, ?, ?)",
+                inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getDorsal());
     }
 
     public void deleteInscripcion(Inscripcion inscripcion) {
@@ -38,8 +38,8 @@ public class InscripcionDao {
 
 
     public void updateInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("UPDATE inscripcion SET hora=?, codCarrera=?, dniParticipante=? WHERE cod=?",
-                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCod());
+        jdbcTemplate.update("UPDATE inscripcion SET tiempometa=?, codCarrera=?, dniParticipante=?, dorsal=? WHERE cod=?",
+                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getDorsal(), inscripcion.getCod());
     }
 
 

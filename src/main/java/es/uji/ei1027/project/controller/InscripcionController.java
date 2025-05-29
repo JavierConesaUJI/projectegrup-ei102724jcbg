@@ -95,6 +95,9 @@ public class InscripcionController {
         ins.setCod(UUID.randomUUID().toString().substring(0,20));
         ins.setCodCarrera(codCarrera);
         ins.setDniParticipante(dni);
+
+        String nuevoDorsal = generateDorsal(); // Llama a tu método existente
+        ins.setDorsal(nuevoDorsal);
         inscripcionDao.addInscripcion(ins);
 
         model.addAttribute("mensaje", "Inscripción correcta en la carrera.");
@@ -102,6 +105,9 @@ public class InscripcionController {
         return "inscripciones/success";
     }
 
+    private String generateDorsal() {
+        return "N" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+    }
 
 
 

@@ -1,4 +1,0 @@
-Username	Password (Encrypted)
-28189057X	P323EAbl2YxU8nx11ja+4n5VK7kQtr6i
-null	null
-alice	0WZZ6Veejg9+uHHZVGD4Ny9Iv4LNcUDO

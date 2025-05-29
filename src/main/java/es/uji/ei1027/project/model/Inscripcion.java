@@ -7,6 +7,7 @@ public class Inscripcion {
     private Time tiempometa;
     private String codCarrera;
     private String dniParticipante;
+    private String dorsal;
 
     public Inscripcion() {
     }
@@ -43,13 +44,19 @@ public class Inscripcion {
         this.dniParticipante = dniParticipante;
     }
 
+    public void setDorsal(String dorsal) {this.dorsal = dorsal;}
+
+
+    public String getDorsal(){return this.dorsal;}
+
     @Override
     public String toString() {
         return "Inscripcion{" +
                 "cod='" + cod + '\'' +
-                ", hora=" + tiempometa +
+                ", tiempoMeta=" + tiempometa +
                 ", codCarrera='" + codCarrera + '\'' +
                 ", dniParticipante='" + dniParticipante + '\'' +
+                ", dorsal='" + dorsal + '\'' +
                 '}';
     }
 }
