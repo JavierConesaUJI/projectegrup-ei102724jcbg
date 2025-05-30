@@ -16,9 +16,6 @@
         <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
     </div>
     <div class="accesos">
-        <!--<div class="atleta" th:if="*{user != null}">
-            <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
-        </div>!-->
         <div class="promotor" th:if="*{user != null}">
             <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
         </div>
@@ -40,10 +37,6 @@
 <form th:action="@{/competicion/update}" th:object="${competicion}" method="post">
     <table class="table">
         <tr>
-            <td><label>Código</label></td>
-            <td><input type="text" th:field="*{cod}" readonly /></td>
-        </tr>
-        <tr>
             <td><label>Nombre</label></td>
             <td><input type="text" th:field="*{nombre}" required/></td>
         </tr>
@@ -64,8 +57,12 @@
             <td><input type="number" step="0.01" th:field="*{tasaDeRegistro}" required/></td>
         </tr>
         <tr>
-            <td><label>DNI del promotor</label></td>
-            <td><input type="text" th:field="*{dniPromotor}" required/></td>
+            <td><input type="text" th:field="*{dniPromotor}" readonly="readonly" hidden/></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="hidden" th:field="*{cod}" />
+            </td>
         </tr>
         <tr>
             <td colspan="2"><input class="btn btn-success" type="submit" value="Modificar competición" /></td>

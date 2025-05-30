@@ -4,16 +4,39 @@
   <title>Voluntarios asignados</title>
   <meta charset="UTF-8" />
   <link rel="icon" href="/img/montanas.png">
-  <link rel="stylesheet"
-        href="/css/style.css"/>
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+  <script>
+    function confirmarEliminar(event) {
+      if (!confirm('¿Está seguro de que quiere eliminar esta asignación?')) {
+        event.preventDefault();
+      }
+    }
+
+    // Inicializar DataTable
+    $(document).ready(function () {
+      $('#tablaAsignan').DataTable({
+        language: {
+          url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+        }
+      });
+    });
+  </script>
 </head>
 <body>
 <section class="hero">
   <div class="competiciones">
 <h2>Voluntarios asignados al punto de control <span th:text="${localizacion}"></span></h2>
 
-<table class="table table-striped">
+<table id="tablaAsignan" class="table table-striped">
   <thead>
   <tr>
     <th>DNI Voluntario</th>
@@ -23,7 +46,8 @@
   <tbody>
   <tr th:each="asignan : ${voluntarios}">
     <td th:text="${asignan.dniVoluntario}"></td>
-    <td><a class="btn btn-danger" th:href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${asignan.dniVoluntario}, codPuntoControl=${codPuntoControl})}">Eliminar</a></td>
+    <td><a class="btn btn-danger" th:href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${asignan.dniVoluntario}, codPuntoControl=${codPuntoControl})}"
+           onclick="confirmarEliminar(event)">Eliminar</a></td>
   </tr>
   </tbody>
 </table>

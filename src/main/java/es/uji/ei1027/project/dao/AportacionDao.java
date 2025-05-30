@@ -1,10 +1,12 @@
 package es.uji.ei1027.project.dao;
 
 
+import es.uji.ei1027.project.controller.ProjectException;
 import es.uji.ei1027.project.model.Aportacion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -24,8 +26,14 @@ public class AportacionDao {
     }
 
     public void addAportacion(Aportacion aportacion) {
-        jdbcTemplate.update("INSERT INTO Aportacion (codCompeticion, codSponsor) VALUES (?, ?)",
-                aportacion.getCodCompeticion(), aportacion.getCodSponsor());
+        try {
+            jdbcTemplate.update("INSERT INTO Aportacion (codCompeticion, codSponsor) VALUES (?, ?)",
+                    aportacion.getCodCompeticion(), aportacion.getCodSponsor());
+        } catch (DuplicateKeyException e){
+            throw new ProjectException("Ya has asignado el sponsor a esta competición",
+                    "Aportación duplicada"
+            );
+        }
     }
 
     public void deleteAportacion(Aportacion aportacion) {

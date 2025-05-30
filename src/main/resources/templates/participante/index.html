@@ -28,7 +28,7 @@
 </header>
 
 <section class="container mt-5">
-  <h2 class="text-center mb-5">Bienvenido, atleta</h2>
+  <h2 class="text-center mb-5">Bienvenido, <span th:text="${session.participante.getNombre()}"></span></h2>
 
   <div class="row text-center">
     <div class="col-md-4 mb-4">
@@ -56,7 +56,7 @@
     </div>
 
     <div class="col-md-4 mb-4">
-      <a href="/competicion/viewersList" class="text-decoration-none text-dark">
+      <a th:href="@{/competicion/viewersList}" class="text-decoration-none text-dark">
         <div class="card h-100 shadow">
           <div class="card-body">
             <i class="fas fa-flag-checkered fa-3x mb-3 text-danger"></i>

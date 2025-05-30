@@ -40,7 +40,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="username" class="form-label">Nombre de usuario:</label>
+            <label for="username" class="form-label">DNI:</label>
             <input type="text" th:field="*{username}" class="form-control" id="username" maxlength="50"/>
             <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger"></div>
         </div>

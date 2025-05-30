@@ -15,6 +15,12 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 
   <script>
+    function confirmarEliminar(event) {
+      if (!confirm('¿Está seguro de que quiere desinscribirse de esta carrera?')) {
+        event.preventDefault();
+      }
+    }
+
     $(document).ready(function () {
       $('#tablaCarrerasParticipante').DataTable({
         language: {
@@ -73,9 +79,7 @@
         <td th:text="${carrera.precio}"></td>
         <td>
           <a class="btn btn-danger btn-sm"
-             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}">
-            Desinscribirse
-          </a>
+             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}} " onclick="confirmarEliminar(event)">Desinscribirse</a>
         </td>
       </tr>
       </tbody>

@@ -23,7 +23,7 @@
                 <a th:href="@{/login/promotor}">Acceso Promotor</a>
             </div>
             <div>
-                <a href="competicion/viewersList">Lista de competiciones</a>
+                <a th:href="@{/competicion/viewersList(returnUrl='/')}">Lista de competiciones</a>
             </div>
             <div class="loggeduser" th:object="${session}">
                 <p th:if="*{user == null}">

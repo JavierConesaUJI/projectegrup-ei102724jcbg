@@ -39,8 +39,9 @@ public class CompeticionController {
     }
 
     @RequestMapping("/viewersList")
-    public String listarCompeticiones(Model model) {
+    public String listarCompeticiones(Model model, @RequestParam(value = "returnUrl", required = false) String returnUrl) {
         model.addAttribute("competicion", competicionDao.getCompeticion());
+        model.addAttribute("returnUrl", returnUrl != null ? returnUrl : "/participante/index");
         return "competicion/viewersList";
     }
 

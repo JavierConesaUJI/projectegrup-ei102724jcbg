@@ -4,7 +4,7 @@ CREATE TABLE Competicion (
     localizacion        VARCHAR(100),
     fechaInicio         DATE,
     fechaFin            DATE,
-    tasaDeRegistro      DECIMAL(10),
+    tasaDeRegistro      NUMERIC(10,2),
     dniPromotor         VARCHAR(20),
 
     CONSTRAINT cp_competicion PRIMARY KEY (cod),

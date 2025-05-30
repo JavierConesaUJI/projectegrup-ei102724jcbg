@@ -40,28 +40,33 @@
 <form th:action="@{/carrera/update}" th:object="${carrera}" method="post">
     <table>
         <tr>
-            <td><label>Distancia (km):</label></td>
-            <td><input type="number" step="0.1" th:field="*{distancia}" required/></td>
+            <td><label>Distancia (km)</label></td>
+            <td><input type="number" step="0.01" th:field="*{distancia}" required/></td>
         </tr>
         <tr>
-            <td><label>Altitud (m):</label></td>
-            <td><input type="number" step="0.1" th:field="*{altitud}" required /></td>
+            <td><label>Altitud (m)</label></td>
+            <td><input type="number" step="0.01" th:field="*{altitud}" required /></td>
         </tr>
         <tr>
-            <td><label>Punto de inicio:</label></td>
+            <td><label>Punto de inicio</label></td>
             <td><input type="text" th:field="*{inicio}" required/></td>
         </tr>
         <tr>
-            <td><label>Punto de fin:</label></td>
+            <td><label>Punto de fin</label></td>
             <td><input type="text" th:field="*{fin}" required /></td>
         </tr>
         <tr>
-            <td><label>Categoría:</label></td>
-            <td><input type="text" th:field="*{categoria}" required/></td>
+            <td><label>Categoría</label></td>
+            <td><select th:field="*{categoria}" class="form-control" required placeholder="Seleccione una categoria">
+                <option value="Junior">Junior</option>
+                <option value="Senior">Senior</option>
+                <option value="Open">Open</option>
+            </select>
+            </td>
         </tr>
         <tr>
-            <td><label>Precio (€):</label></td>
-            <td><input type="number" th:field="*{precio}" required/></td>
+            <td><label>Precio (€)</label></td>
+            <td><input type="number" step="0.01" th:field="*{precio}" required/></td>
         </tr>
         <tr>
             <td colspan="2">
@@ -82,9 +87,7 @@
 </form>
 
 <a class="btn btn-secondary"
-   th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">
-    Cancelar
-</a>
+   th:href="@{/carrera/porCompeticion/{cod}(cod=${carrera.getCodCompeticion()})}">Cancelar</a>
     </div>
 </section>
 </body>

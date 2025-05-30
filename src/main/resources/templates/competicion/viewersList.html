@@ -28,6 +28,20 @@
   <div class="logo">
     <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
   </div>
+  <div class="accesos">
+    <div class="promotor" th:if="*{user != null}">
+      <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
+    </div>
+    <div class="loggeduser" th:object="${session}">
+      <p th:if="*{user == null}">
+        No autenticado <a href="/login" th:href="@{/login}"></a>
+      </p>
+      <p th:unless="*{user == null}">
+        Autenticado como <span th:text="*{user.username}"></span>
+        <a href="/logout" th:href="@{/logout}">Salir</a>
+      </p>
+    </div>
+  </div>
 </header>
 <section class="hero">
   <div class="competiciones">
@@ -59,7 +73,7 @@
     </table>
 
     <br><br>
-    <a class="btn btn-info" href="/">Volver</a>
+    <a class="btn btn-info" th:href="${returnUrl}">Volver</a>
   </div>
 </section>
 </body>

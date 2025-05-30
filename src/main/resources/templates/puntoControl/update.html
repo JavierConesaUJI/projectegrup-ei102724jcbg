@@ -25,6 +25,10 @@
       <td colspan="2">
         <input type="hidden" th:field="*{codCarrera}" />
       </td>
+    </tr><tr>
+      <td colspan="2">
+        <input type="hidden" th:field="*{cod}" />
+      </td>
     </tr>
     <tr>
       <td colspan="2">
@@ -34,7 +38,7 @@
   </table>
 </form>
 
-<a class="btn btn-info" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Volver</a>
+<a class="btn btn-secondary" th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}">Cancelar</a>
   </div>
 </section>
 </body>
