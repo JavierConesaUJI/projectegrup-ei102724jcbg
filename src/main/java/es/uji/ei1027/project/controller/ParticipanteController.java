@@ -1,6 +1,8 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.ClubDao;
 import es.uji.ei1027.project.dao.UsuarioDao;
+import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.UserDetails;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,7 @@ import es.uji.ei1027.project.dao.ParticipanteDao;
 public class ParticipanteController {
     private ParticipanteDao participanteDao;
     private UsuarioDao usuarioDao;
+    private ClubDao clubDao;
 
     @Autowired
     public void setParticipanteDao(ParticipanteDao participanteDao) {
@@ -27,15 +30,19 @@ public class ParticipanteController {
     @Autowired
     public void setUserDao(UsuarioDao usuarioDao) {this.usuarioDao=usuarioDao;}
 
+    @Autowired
+    public void setClubDao(ClubDao clubDao) {this.clubDao=clubDao;}
+
     @RequestMapping("/list")
     public String listParticipantes(Model model) {
         model.addAttribute("participantes", participanteDao.getParticipantes());
         return "participante/list";
     }
 
-    @RequestMapping(value="/add")
+    @GetMapping("/add")
     public String addParticipante(Model model) {
         model.addAttribute("participante", new Participante());
+        model.addAttribute("clubs", clubDao.getClubs());
         return "participante/add";
     }
 
@@ -90,20 +97,44 @@ public class ParticipanteController {
     }
 
     @GetMapping("/index")
-    public String mostrarMenuParticipante(HttpSession session, Model model) {
-        Participante participante = (Participante) session.getAttribute("participante");
-        if (participante == null) {
-            return "redirect:/login/participante";
+    public String indexParticipante(HttpSession session, Model model) {
+        String dni = (String) session.getAttribute("dni");
+        Participante participante = participanteDao.getParticipante(dni);
+
+        if (participante != null) {
+            model.addAttribute("participante", participante);
+
+            if (participante.getClubCif() != null) {
+                Club club = clubDao.getClub(participante.getClubCif());
+                model.addAttribute("clubNombre", club.getNombre());
+            }
+        } else {
+            model.addAttribute("participante", new Participante());
         }
-        model.addAttribute("participante", participante);
+
         return "participante/index";
     }
+
+    @PostMapping("/guardar")
+    public String guardarParticipante(@ModelAttribute Participante participante) {
+        if (participante.getClubCif() == null || participante.getClubCif().isEmpty()) {
+            participante.setClubCif("");
+        }
+        participanteDao.updateParticipante(participante); // o insert
+        return "redirect:/participante/index";
+    }
+
 
     @RequestMapping(value = "/areaPersonalAtleta", method = RequestMethod.GET)
     public String viewParticipanteArea(Model model, HttpSession session) {
         Participante participante = (Participante) session.getAttribute("participante");
-        if (participante != null) {
+
+        if (participante != null && participante.getClubCif() != null) {
             model.addAttribute("participante", participante);
+
+            Club club = clubDao.getClub(participante.getClubCif());
+            model.addAttribute("club", club);
+
             return "participante/areaPersonalAtleta";
         } else {
             return "redirect:/login";

@@ -52,6 +52,18 @@ public class ClubDao {
         }
     }
 
+    public String getNombrePromotor(String dniPromotor) {
+        try {
+            return jdbcTemplate.queryForObject(
+                    "SELECT nombre FROM Promotor WHERE dni=?",
+                    String.class,
+                    dniPromotor
+            );
+        } catch (EmptyResultDataAccessException e) {
+            return "Promotor no encontrado";
+        }
+    }
+
     // Obtener todos los clubes
     public List<Club> getClubs() {
         try {

@@ -25,8 +25,8 @@ public class ParticipanteDao {
 
     /* Añade el participante a la base de datos */
     public void addParticipante(Participante participante) {
-        jdbcTemplate.update("INSERT INTO participante VALUES(?, ?, ?, ?, ?, ?, ?)",
-                participante.getDni(), participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago());
+        jdbcTemplate.update("INSERT INTO participante VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+                participante.getDni(), participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getClubCif());
     }
 
     /* Borra el Participante de la base de datos */
@@ -40,8 +40,8 @@ public class ParticipanteDao {
 
     /* Actualiza los atributos del Participante */
     public void updateParticipante(Participante participante) {
-        jdbcTemplate.update("UPDATE participante SET nombre=?, apellido=?, categoria=?, fechaNacimiento=?, email=?, metodoDePago=? WHERE dni=?",
-                participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getDni());
+        jdbcTemplate.update("UPDATE participante SET nombre=?, apellido=?, categoria=?, fechaNacimiento=?, email=?, metodoDePago=? ,clubCif=?, WHERE dni=?",
+                participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getClubCif(), participante.getDni());
     }
 
     /* Obtiene el Participante con el dni dado. Devuelve null si no existe. */
@@ -66,5 +66,13 @@ public class ParticipanteDao {
             return new ArrayList<>();
         }
 
+    }
+    public List<Participante> getParticipantesByClub(String clubCif) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM participante WHERE clubcif = ?", new ParticipanteRowMapper(), clubCif);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
     }
 }

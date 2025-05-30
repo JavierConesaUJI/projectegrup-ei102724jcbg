@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Mi Club - Área Personal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<header>
+    <div class="header">
+        <div class="logo">
+            <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="competiciones">
+        <h1>Mi Club - <span th:text="${club.nombre}"></span></h1>
+
+        <div th:if="${club}">
+            <h2>Información del Club</h2>
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th>Nombre</th>
+                    <td th:text="${club.nombre}"></td>
+                </tr>
+                <tr>
+                    <th>CIF</th>
+                    <td th:text="${club.cif}"></td>
+                </tr>
+                <tr>
+                    <th>Promotor</th>
+                    <td th:text="${nombrePromotor}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h2 class="mt-4">Miembros del Club</h2>
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Categoría</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="miembro : ${miembros}">
+                        <td th:text="${miembro.nombre}"></td>
+                        <td th:text="${miembro.apellido}"></td>
+                        <td th:text="${miembro.categoria}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger">
+            <p th:text="${error}"></p>
+        </div>
+
+        <a class="btn btn-info" href="/participante/index">Volver al Área Personal</a>
+    </div>
+</section>
+</body>
+</html>

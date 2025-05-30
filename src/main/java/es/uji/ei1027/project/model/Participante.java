@@ -10,6 +10,7 @@ public class Participante {
     private Date fechaNacimiento;
     private String email;
     private String metodoDePago;
+    private String clubCif;
 
     public Participante() {}
 
@@ -67,6 +68,14 @@ public class Participante {
 
     public void setMetodoDePago(String metodoDePago) {
         this.metodoDePago = metodoDePago;
+    }
+
+    public String getClubCif() {
+        return clubCif;
+    }
+
+    public void setClubCif(String clubCif) {
+        this.clubCif = clubCif;
     }
 
     @Override

@@ -60,6 +60,10 @@
           <td><span th:text="${session.participante.metodoDePago}"></span></td>
         </tr>
         <tr>
+          <th>Club</th>
+          <td><span th:text="${club != null ? club.nombre : 'Sin club asignado'}"></span></td>
+        </tr>
+        <tr>
           <th></th>
           <td><a class="btn btn-warning" th:href="@{/participante/update/{dni}(dni=${participante.dni})}">Editar</a></td>
         </tr>

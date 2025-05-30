@@ -18,6 +18,7 @@ public class ParticipanteRowMapper implements RowMapper<Participante> {
         participante.setFechaNacimiento(rs.getObject("fechaNacimiento", Date.class));
         participante.setEmail(rs.getString("email"));
         participante.setMetodoDePago(rs.getString("metodoDePago"));
+        participante.setClubCif(rs.getString("clubcif"));
         return participante;
     }
 }
