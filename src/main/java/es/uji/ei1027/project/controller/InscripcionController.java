@@ -1,9 +1,12 @@
 package es.uji.ei1027.project.controller;
 
 
+import com.itextpdf.text.*;
+import com.itextpdf.text.pdf.PdfWriter;
 import es.uji.ei1027.project.dao.InscripcionDao;
 import es.uji.ei1027.project.model.Inscripcion;
 import es.uji.ei1027.project.model.Participante;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -11,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.OutputStream;
 import java.util.UUID;
 
 @Controller
@@ -98,6 +102,55 @@ public class InscripcionController {
         model.addAttribute("dniParticipante", dni);
         return "inscripciones/pago_simulado";
     }
+
+    @GetMapping("/justificante/{dni}/{dorsal}")
+    public void descargarJustificante(HttpServletResponse response, @PathVariable String dni, @PathVariable String dorsal) throws Exception {
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=justificante.pdf");
+
+        try (OutputStream out = response.getOutputStream()) {
+            Document document = new Document();
+            PdfWriter.getInstance(document, out);
+            document.open();
+
+
+            Image logo = Image.getInstance("src/main/resources/static/img/logo.png");
+            logo.scaleToFit(250, 150);
+            logo.setAlignment(Image.ALIGN_LEFT);
+            document.add(logo);
+
+
+            document.add(Chunk.NEWLINE);
+            document.add(Chunk.NEWLINE);
+
+
+            Font titleFont = new Font(Font.FontFamily.HELVETICA, 20, Font.BOLD);
+            Paragraph titulo = new Paragraph("Justificante de Inscripción", titleFont);
+            titulo.setAlignment(Element.ALIGN_LEFT);
+            document.add(titulo);
+
+            document.add(Chunk.NEWLINE);
+
+
+            Font contentFont = new Font(Font.FontFamily.HELVETICA, 12, Font.NORMAL);
+            document.add(new Paragraph("DNI del participante: " + dni, contentFont));
+            document.add(new Paragraph("Dorsal asignado: " + dorsal, contentFont));
+            document.add(new Paragraph("Fecha de emisión: " + java.time.LocalDate.now(), contentFont));
+
+            document.add(Chunk.NEWLINE);
+            document.add(Chunk.NEWLINE);
+
+
+            Image qr = Image.getInstance("src/main/resources/static/img/qr.png");
+            qr.scaleToFit(120, 120);
+            qr.setAlignment(Image.ALIGN_LEFT);
+            document.add(qr);
+
+            document.close();
+        }
+    }
+
+
 
 
     @PostMapping("/procesarPagoSimulado")
