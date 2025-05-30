@@ -8,10 +8,7 @@ import es.uji.ei1027.project.model.Aportacion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/aportacion")
@@ -46,13 +43,13 @@ public class AportacionController {
 
 
 
-    @RequestMapping(value="/delete/{codCompetion}{codSponsor}")
-    public String processDelete(@PathVariable String codCompetion, @PathVariable String codSponsor) {
-        aportacionDao.deleteAportacion(codCompetion, codSponsor);
-        return "redirect:../list";
+    @RequestMapping(value="/delete/{codCompeticion}/{codSponsor}")
+    public String processDelete(@PathVariable String codCompeticion, @PathVariable String codSponsor) {
+        aportacionDao.deleteAportacion(codCompeticion, codSponsor);
+        return "redirect:/competicion/sponsor/porCompeticion/" + codCompeticion;
     }
 
-    @RequestMapping(value="/addSponsor/{codCompeticion}", method=RequestMethod.POST)
+    @PostMapping(value="/addSponsor/{codCompeticion}")
     public String addSponsorToCompeticion(@PathVariable String codCompeticion, @ModelAttribute("aportacion") Aportacion aportacion) {
         aportacion.setCodCompeticion(codCompeticion);
         aportacionDao.addAportacion(aportacion);

@@ -18,18 +18,28 @@ import java.util.List;
 @RequestMapping("/asignan")
 public class AsignanController {
     private AsignanDao asignanDao;
-    @Autowired
     private PuntoControlDao puntoControlDao;
-
-    @Autowired
     private CarreraDao carreraDao;
-
-    @Autowired
     private VoluntarioDao voluntarioDao;
 
     @Autowired
     public void setAsignanDao(AsignanDao asignanDao) {
         this.asignanDao = asignanDao;
+    }
+
+    @Autowired
+    public void setPuntoControlDao(PuntoControlDao puntoControlDao) {
+        this.puntoControlDao = puntoControlDao;
+    }
+
+    @Autowired
+    public void setCarreraDao(CarreraDao carreraDao) {
+        this.carreraDao = carreraDao;
+    }
+
+    @Autowired
+    public void setVoluntarioDao(VoluntarioDao voluntarioDao) {
+        this.voluntarioDao = voluntarioDao;
     }
 
     @RequestMapping("/list")
@@ -38,7 +48,7 @@ public class AsignanController {
         return "asignan/list";
     }
 
-    @RequestMapping(value="/add", method=RequestMethod.POST)
+    @PostMapping(value="/add")
     public String processAddSubmit(@ModelAttribute Asignan asignan) {
         asignanDao.addAsignan(asignan);
 
@@ -54,7 +64,7 @@ public class AsignanController {
         return "redirect:/error";
     }
 
-    @RequestMapping(value = "/add", method = RequestMethod.GET)
+    @GetMapping(value = "/add")
     public String addAsignan(@RequestParam(required = false) String codPuntoControl, Model model) {
         Asignan asignan = new Asignan();
         if (codPuntoControl != null) {
@@ -68,6 +78,8 @@ public class AsignanController {
 
             String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
             model.addAttribute("codCompeticion",codCompeticion);
+
+            model.addAttribute("localizacion",puntoControl.getLocalizacion());
         }
 
         List<Voluntario> voluntarios = voluntarioDao.getVoluntarios();
@@ -79,7 +91,7 @@ public class AsignanController {
     }
 
 
-    @RequestMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}", method = RequestMethod.GET)
+    @GetMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}")
     public String deleteAsignan(@PathVariable String dniVoluntario, @PathVariable String codPuntoControl) {
         asignanDao.deleteAsignan(dniVoluntario, codPuntoControl);
         return "redirect:/asignan/voluntarios/" + codPuntoControl;
@@ -98,6 +110,7 @@ public class AsignanController {
         PuntoControl puntoControl = puntoControlDao.getPuntoControl(codPuntoControl);
         String codCarrera = puntoControl.getCodCarrera();
         String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+        model.addAttribute("localizacion", puntoControl.getLocalizacion());
         model.addAttribute("codCarrera", puntoControl.getCodCarrera());
         model.addAttribute("codCompeticion", codCompeticion);
 

@@ -3,7 +3,7 @@
 <head>
   <title>Asignar voluntario</title>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/vnd.icon" href="/img/montana.png">
+  <link rel="icon" type="image/vnd.icon" href="/img/montanas.png">
   <link rel="stylesheet"
         href="/css/style.css"/>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
@@ -11,7 +11,7 @@
 <body>
 <section class="hero">
   <div class="competiciones">
-<h2>Asignar voluntario a punto de control</h2>
+<h2>Asignar voluntario a punto de control <span th:text="${localizacion}"></span></h2>
 
     <form th:action="@{/asignan/add}" th:object="${asignan}" method="post">
 
@@ -27,12 +27,9 @@
         </select>
       </td>
     </tr>
-
-
-
     <tr>
-      <td><label>Código punto de control:</label></td>
-      <td><input type="text" th:field="*{codPuntoControl}" th:value="${codPuntoControl}" readonly="readonly" /></td>
+      <td></td>
+      <td><input type="hidden" th:field="*{codPuntoControl}" /></td>
     </tr>
     <tr>
       <td colspan="2">

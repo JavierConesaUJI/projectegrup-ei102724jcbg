@@ -34,9 +34,8 @@
 </div>
 <section class="hero">
     <div class="competiciones">
-<h1>Puntos de control de la carrera </h1>
+<h1>Puntos de control de la carrera  <span th:text="${nombre}"></span></h1>
 
-<a class="btn btn-success" th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">Añadir nuevo punto de control</a>
 
 <table class="table table-striped">
     <thead>
@@ -55,7 +54,7 @@
     </tr>
     </tbody>
 </table>
-
+<a class="btn btn-success" th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">Añadir nuevo punto de control</a>
 <a class="btn btn-info"
    th:href="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}">
     Volver

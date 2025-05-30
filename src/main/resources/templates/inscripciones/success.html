@@ -31,11 +31,19 @@
 <section class="container text-center mt-5">
   <h2 class="mb-4" th:text="${mensaje}">¡Inscripción correcta!</h2>
 
-  <p th:if="${dorsal != null}" class="lead">Tu número de dorsal para esta carrera es: <strong><span th:text="${dorsal}"></span></strong></p>
+  <p th:if="${dorsal != null}" class="lead">
+    Tu número de dorsal para esta carrera es: <strong><span th:text="${dorsal}"></span></strong>
+  </p>
 
 
-  <a class="btn btn-primary"
-     th:href="@{/participante/index}">
+  <div th:if="${dorsal != null}">
+    <a class="btn btn-success my-3"
+       th:href="@{'/inscripcion/justificante/' + ${dni} + '/' + ${dorsal}}">
+      Descargar justificante de inscripción (PDF)
+    </a>
+  </div>
+
+  <a class="btn btn-primary" th:href="@{/participante/index}">
     Volver
   </a>
 </section>

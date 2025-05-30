@@ -1,7 +1,9 @@
 package es.uji.ei1027.project.dao;
 
+import es.uji.ei1027.project.controller.ProjectException;
 import es.uji.ei1027.project.model.Sponsor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -21,8 +23,13 @@ public class SponsorDao {
     }
 
     public void addSponsor(Sponsor sponsor) {
-        jdbcTemplate.update("INSERT INTO Sponsor (cod, nombre) VALUES(?, ?)",
-                sponsor.getCod(), sponsor.getNombre());
+        try {
+            jdbcTemplate.update("INSERT INTO Sponsor (cod, nombre) VALUES(?, ?)",
+                    sponsor.getCod(), sponsor.getNombre());
+        }catch (DuplicateKeyException e){
+            throw new ProjectException("Ya existe el sponsor " + sponsor.getNombre(),
+                    "Sponsor duplicado");
+        }
     }
 
 
