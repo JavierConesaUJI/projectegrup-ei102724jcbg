@@ -16,7 +16,7 @@ public class CarreraRowMapper implements RowMapper<Carrera> {
         carrera.setAltitud(rs.getFloat("altitud"));
         carrera.setInicio(rs.getString("inicio"));
         carrera.setFin(rs.getString("fin"));
-        carrera.setCategoria(rs.getString("categoria"));
+        carrera.setCategoriaSexo(rs.getString("categoriaSexo"));
         carrera.setPrecio(rs.getFloat("precio"));
         carrera.setCodCompeticion(rs.getString("codCompeticion"));
         return carrera;

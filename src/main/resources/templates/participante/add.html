@@ -30,11 +30,11 @@
             <td><input type="text" th:field="*{apellido}" required/></td>
         </tr>
         <tr>
-            <td><label>Categoria</label></td>
+            <td><label>Sexo</label></td>
             <td>
-                <select th:field="*{categoria}" class="form-control" required>
-                    <option value="Junior">Junior</option>
-                    <option value="Senior">Senior</option>
+                <select th:field="*{sexo}" class="form-control" required>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
                 </select>
             </td>
         </tr>
@@ -49,10 +49,11 @@
         <tr>
             <td><label>Método de pago</label></td>
             <td>
-                <select th:field="*{metodoDePago}" class="form-control" required placeholder="Seleccione método de pago preferido">
+                <select th:field="*{metodoDePago}" class="form-control" required>
                     <option value="Bizum">Bizum</option>
                     <option value="Efectivo">Efectivo</option>
                     <option value="Tarjeta">Tarjeta</option>
+                    <option value="Paypal">Paypal</option>
                 </select>
             </td>
         </tr>

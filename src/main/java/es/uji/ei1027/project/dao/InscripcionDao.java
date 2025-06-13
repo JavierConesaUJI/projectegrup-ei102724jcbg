@@ -1,5 +1,6 @@
 package es.uji.ei1027.project.dao;
 
+import es.uji.ei1027.project.controller.ProjectException;
 import es.uji.ei1027.project.model.Inscripcion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,8 +25,13 @@ public class InscripcionDao {
 
 
     public void addInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante, dorsal) VALUES (?, ?, ?, ?, ?)",
-                inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getDorsal());
+        try {
+            jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante, codCategoriaEdad, sexoParticipante ,dorsal) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCodCategoriaEdad(), inscripcion.getSexoParticipante() , inscripcion.getDorsal());
+
+        } catch (Exception e) {
+            throw new ProjectException("Error al crear inscripción", "Error");
+        }
     }
 
     public void deleteInscripcion(Inscripcion inscripcion) {
@@ -38,8 +44,8 @@ public class InscripcionDao {
 
 
     public void updateInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("UPDATE inscripcion SET tiempometa=?, codCarrera=?, dniParticipante=?, dorsal=? WHERE cod=?",
-                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getDorsal(), inscripcion.getCod());
+        jdbcTemplate.update("UPDATE inscripcion SET tiempometa=?, codCarrera=?, dniParticipante=?, codCategoriaEdad=?, sexoParticipante=?,dorsal=? WHERE cod=?",
+                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCodCategoriaEdad(), inscripcion.getSexoParticipante(),inscripcion.getDorsal(), inscripcion.getCod());
     }
 
 

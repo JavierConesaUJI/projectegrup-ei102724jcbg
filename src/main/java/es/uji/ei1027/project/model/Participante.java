@@ -1,13 +1,13 @@
 package es.uji.ei1027.project.model;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 public class Participante {
     private String dni;
     private String nombre;
     private String apellido;
-    private String categoria;
-    private Date fechaNacimiento;
+    private String sexo;
+    private LocalDate fechaNacimiento;
     private String email;
     private String metodoDePago;
     private String clubCif;
@@ -38,19 +38,19 @@ public class Participante {
         this.apellido = apellido;
     }
 
-    public String getCategoria() {
-        return categoria;
+    public String getSexo() {
+        return sexo;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
     }
 
-    public Date getFechaNacimiento() {
+    public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(Date fechaNacimiento) {
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -84,7 +84,7 @@ public class Participante {
                 "dni='" + dni + '\'' +
                 ", nombre='" + nombre + '\'' +
                 ", apellido='" + apellido + '\'' +
-                ", categoria='" + categoria + '\'' +
+                ", sexo='" + sexo + '\'' +
                 ", fechaNacimiento=" + fechaNacimiento +
                 ", email='" + email + '\'' +
                 ", metodoDePago='" + metodoDePago + '\'' +

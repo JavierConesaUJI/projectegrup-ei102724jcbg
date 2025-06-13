@@ -7,9 +7,10 @@ CREATE TABLE RegistroTiempo (
 
     CONSTRAINT cp_registrotiempo PRIMARY KEY (cod),
     CONSTRAINT calt_registrotiempo_puntocontrol FOREIGN KEY (codPuntoControl)
-        REFERENCES PuntoControl(cod)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+            REFERENCES PuntoControl(cod)
+            ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT calt_registrotiempo_inscripcion FOREIGN KEY (codInscripcion)
-        REFERENCES Inscripcion(cod)
-        ON DELETE RESTRICT ON UPDATE CASCADE
+            REFERENCES Inscripcion(cod)
+            ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT chk_tiempo_registro_positivo CHECK (tiempo >= '00:00:00')
 );

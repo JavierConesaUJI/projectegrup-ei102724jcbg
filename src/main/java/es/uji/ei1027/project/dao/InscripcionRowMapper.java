@@ -14,6 +14,8 @@ public class InscripcionRowMapper implements RowMapper<Inscripcion> {
         inscripcion.setTiempometa(rs.getTime("tiempometa"));
         inscripcion.setCodCarrera(rs.getString("codCarrera"));
         inscripcion.setDniParticipante(rs.getString("dniParticipante"));
+        inscripcion.setCodCategoriaEdad(rs.getString("codCategoriaEdad"));
+        inscripcion.setSexoParticipante(rs.getString("sexoParticipante"));
         inscripcion.setDorsal(rs.getString("dorsal"));
         return inscripcion;
     }

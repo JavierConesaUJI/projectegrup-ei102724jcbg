@@ -6,6 +6,6 @@ CREATE TABLE Club (
     CONSTRAINT cp_club PRIMARY KEY (cif),
 
     CONSTRAINT calt_club_promotor FOREIGN KEY (dniPromotor)
-        REFERENCES Promotor(dni)
-        ON DELETE RESTRICT ON UPDATE CASCADE
+            REFERENCES Promotor(dni)
+            ON DELETE RESTRICT ON UPDATE CASCADE
 );

@@ -58,7 +58,6 @@ public class ParticipanteController {
             participanteDao.addParticipante(participante);
             UserDetails user = new UserDetails();
             user.setUsername(participante.getDni());
-            //user.setUsername(username);
             user.setPassword(password);
             user.setTipoUsuario("participante");
             usuarioDao.addUser(user);
@@ -125,19 +124,17 @@ public class ParticipanteController {
     }
 
 
-    @RequestMapping(value = "/areaPersonalAtleta", method = RequestMethod.GET)
+    @GetMapping(value = "/areaPersonalAtleta")
     public String viewParticipanteArea(Model model, HttpSession session) {
         Participante participante = (Participante) session.getAttribute("participante");
 
-        if (participante != null && participante.getClubCif() != null) {
+        if (participante != null) {
             model.addAttribute("participante", participante);
 
-            Club club = clubDao.getClub(participante.getClubCif());
-            model.addAttribute("club", club);
 
             return "participante/areaPersonalAtleta";
         } else {
-            return "redirect:/login";
+            return "redirect:/participante/index";
         }
     }
 }

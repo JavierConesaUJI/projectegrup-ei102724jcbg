@@ -1,6 +1,8 @@
 package es.uji.ei1027.project.controller;
+import es.uji.ei1027.project.dao.CarreraCategoriaEdadDao;
 import es.uji.ei1027.project.dao.CarreraDao;
-import es.uji.ei1027.project.model.Competicion;
+import es.uji.ei1027.project.dao.CategoriaEdadDao;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -8,6 +10,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Carrera;
 
+import java.util.List;
 import java.util.UUID;
 
 
@@ -16,11 +19,22 @@ import java.util.UUID;
 public class CarreraController {
 
     private CarreraDao carreraDao;
+    private CategoriaEdadDao categoriaEdadDao;
+    private CarreraCategoriaEdadDao carreraCategoriaEdadDao;
     @Autowired
     public void setCarreraDao(CarreraDao carreraDao) {
         this.carreraDao=carreraDao;
     }
 
+    @Autowired
+    public void setCategoriaEdadDao(CategoriaEdadDao categoriaEdadDao) {
+        this.categoriaEdadDao = categoriaEdadDao;
+    }
+
+    @Autowired
+    public void setCarreraCategoriaEdadDao(CarreraCategoriaEdadDao carreraCategoriaEdadDao) {
+        this.carreraCategoriaEdadDao = carreraCategoriaEdadDao;
+    }
 
     @RequestMapping("/list")
     public String listCarreras(Model model) {
@@ -29,14 +43,30 @@ public class CarreraController {
     }
 
     @RequestMapping("/viewersList/{codCompeticion}")
-    public String viewersListCarreras(@PathVariable String codCompeticion, Model model) {
+    public String viewersListCarreras(@PathVariable String codCompeticion, Model model, HttpSession session){
         model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
+
+        session.getAttribute("returnUrl");
+
         return "carrera/viewersList";
     }
 
-    @RequestMapping(value="/add", method= RequestMethod.POST)
+    @GetMapping(value="/add")
+    public String addCarrera(@RequestParam(required = false) String codCompeticion,
+                             Model model) {
+        Carrera carrera = new Carrera();
+        if (codCompeticion != null) {
+            carrera.setCodCompeticion(codCompeticion);
+            model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
+        }
+        model.addAttribute("categoriasEdadDisponibles", categoriaEdadDao.getCategoriaEdad());
+        model.addAttribute("carrera", carrera);
+        return "carrera/add";
+    }
+
+    @PostMapping(value="/add")
     public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
                                    BindingResult bindingResult) {
         if (bindingResult.hasErrors())
@@ -44,14 +74,24 @@ public class CarreraController {
         String generatedCode = generateRaceCode();
         carrera.setCod(generatedCode);
 
-
         carreraDao.addCarrera(carrera);
+
+        List<String> codCategoriasSeleccionadas = carrera.getCategoriasEdadSeleccionadas();
+        if (codCategoriasSeleccionadas != null && !codCategoriasSeleccionadas.isEmpty()) {
+            for (String codCategoria : codCategoriasSeleccionadas) {
+                carreraCategoriaEdadDao.addCarreraCategoriaEdad(carrera.getCod(), codCategoria);
+            }
+        }
+
         return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
 
     @RequestMapping(value="/update/{cod}", method = RequestMethod.GET)
     public String editCarrera(Model model, @PathVariable String cod) {
-        model.addAttribute("carrera", carreraDao.getCarrera(cod));
+        Carrera carrera = carreraDao.getCarrera(cod);
+        model.addAttribute("carrera", carrera);
+
+        model.addAttribute("categoriasEdadDisponibles", categoriaEdadDao.getCategoriaEdad());
         return "carrera/update";
     }
 
@@ -62,6 +102,15 @@ public class CarreraController {
         if (bindingResult.hasErrors())
             return "carrera/update";
         carreraDao.updateCarrera(carrera);
+
+        carreraCategoriaEdadDao.deleteCategoriasByCarrera(carrera.getCod());
+        List<String> codCategoriasSeleccionadas = carrera.getCategoriasEdadSeleccionadas();
+        if (codCategoriasSeleccionadas != null && !codCategoriasSeleccionadas.isEmpty()) {
+            for (String codCategoria : codCategoriasSeleccionadas) {
+                carreraCategoriaEdadDao.addCarreraCategoriaEdad(carrera.getCod(), codCategoria);
+            }
+        }
+
         return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
 
@@ -69,6 +118,7 @@ public class CarreraController {
     public String processDelete(@PathVariable String cod) {
         Carrera carrera = carreraDao.getCarrera(cod);
         if (carrera != null) {
+            carreraCategoriaEdadDao.deleteCategoriasByCarrera(cod);
             carreraDao.deleteCarrera(cod);
             return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
         } else {
@@ -80,9 +130,11 @@ public class CarreraController {
 
     @RequestMapping("/porCompeticion/{codCompeticion}")
     public String listCarrerasPorCompeticion(@PathVariable String codCompeticion, Model model) {
-        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
+        model.addAttribute("carreras", carreras);
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
+
         return "carrera/listByCompeticion";
     }
 
@@ -90,29 +142,20 @@ public class CarreraController {
     public String listCarrerasPorCompeticionViewer(@PathVariable String codCompeticion,
                                                    @RequestParam String dniParticipante,
                                                    Model model) {
-        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
+        model.addAttribute("carreras", carreras);
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("dniParticipante", dniParticipante);
+
         return "carrera/listByCompeticionViewer";
-    }
-
-
-    @RequestMapping(value="/add")
-    public String addCarrera(@RequestParam(required = false) String codCompeticion,
-                             Model model) {
-        Carrera carrera = new Carrera();
-        if (codCompeticion != null) {
-            carrera.setCodCompeticion(codCompeticion);
-            model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
-        }
-        model.addAttribute("carrera", carrera);
-        return "carrera/add";
     }
 
     @RequestMapping("/porParticipante/{dni}")
     public String listCarrerasPorParticipante(@PathVariable String dni, Model model) {
-        model.addAttribute("carreras", carreraDao.getCarrerasPorParticipante(dni));
         model.addAttribute("codParticipante", dni);
+        model.addAttribute("carreras", carreraDao.getCarrerasPorParticipante(dni));
+
+
         return "carrera/listByParticipante";
     }
 
@@ -120,5 +163,6 @@ public class CarreraController {
     private String generateRaceCode() {
         return "R" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
+
 
 }

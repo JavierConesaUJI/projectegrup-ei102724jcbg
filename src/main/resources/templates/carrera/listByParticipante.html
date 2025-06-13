@@ -63,9 +63,10 @@
         <th>Altitud</th>
         <th>Inicio</th>
         <th>Fin</th>
-        <th>Categoría</th>
+        <th>Sexo</th>
+        <th>Categorías por Edad</th>
         <th>Precio</th>
-        <th>Acciones</th>
+        <th>Acción</th>
 
       </tr>
       </thead>
@@ -75,7 +76,8 @@
         <td th:text="${carrera.altitud}"></td>
         <td th:text="${carrera.inicio}"></td>
         <td th:text="${carrera.fin}"></td>
-        <td th:text="${carrera.categoria}"></td>
+        <td th:text="${carrera.categoriaSexo}"></td>
+        <td th:text="${carrera.getCategoriasEdadString}"></td>
         <td th:text="${carrera.precio}"></td>
         <td>
           <a class="btn btn-danger btn-sm"

@@ -7,6 +7,8 @@ public class Inscripcion {
     private Time tiempometa;
     private String codCarrera;
     private String dniParticipante;
+    private String codCategoriaEdad;
+    private String sexoParticipante;
     private String dorsal;
 
     public Inscripcion() {
@@ -44,8 +46,23 @@ public class Inscripcion {
         this.dniParticipante = dniParticipante;
     }
 
-    public void setDorsal(String dorsal) {this.dorsal = dorsal;}
+    public String getCodCategoriaEdad() {
+        return codCategoriaEdad;
+    }
 
+    public void setCodCategoriaEdad(String codCategoriaEdad) {
+        this.codCategoriaEdad = codCategoriaEdad;
+    }
+
+    public String getSexoParticipante() {
+        return sexoParticipante;
+    }
+
+    public void setSexoParticipante(String sexoParticipante) {
+        this.sexoParticipante = sexoParticipante;
+    }
+
+    public void setDorsal(String dorsal) {this.dorsal = dorsal;}
 
     public String getDorsal(){return this.dorsal;}
 
@@ -53,9 +70,11 @@ public class Inscripcion {
     public String toString() {
         return "Inscripcion{" +
                 "cod='" + cod + '\'' +
-                ", tiempoMeta=" + tiempometa +
+                ", tiempometa=" + tiempometa +
                 ", codCarrera='" + codCarrera + '\'' +
                 ", dniParticipante='" + dniParticipante + '\'' +
+                ", codCategoriaEdad='" + codCategoriaEdad + '\'' +
+                ", sexoParticipante='" + sexoParticipante + '\'' +
                 ", dorsal='" + dorsal + '\'' +
                 '}';
     }

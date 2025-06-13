@@ -28,8 +28,10 @@
 </header>
 
 <section class="container mt-5">
-  <h2 class="text-center mb-5">Bienvenido, <span th:text="${session.participante.getNombre()}"></span></h2>
-
+  <div th:if="${session.participante != null}">
+    <h2 class="text-center mb-5" th:if="${session.participante.getSexo() == 'Masculino'}">¡Bienvenido, <span th:text="${session.participante.getNombre()}"></span>!</h2>
+    <h2 class="text-center mb-5" th:if="${session.participante.getSexo() == 'Femenino'}">¡Bienvenida, <span th:text="${session.participante.getNombre()}"></span>!</h2>
+  </div>
   <div class="row text-center">
     <div class="col-md-4 mb-4">
       <a th:href="@{/participante/areaPersonalAtleta}" class="text-decoration-none text-dark">

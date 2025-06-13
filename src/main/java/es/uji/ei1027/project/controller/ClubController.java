@@ -2,18 +2,15 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.ClubDao;
 import es.uji.ei1027.project.dao.ParticipanteDao;
-import es.uji.ei1027.project.dao.PromotorDao;
 import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.Participante;
-import es.uji.ei1027.project.model.Promotor;
+import es.uji.ei1027.project.model.UserDetails;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Controller
 @RequestMapping("/club")
@@ -40,22 +37,36 @@ public class ClubController {
 
     @RequestMapping("/areaPersonalClub")
     public String areaPersonalClub(Model model, HttpSession session) {
-        Participante participante = (Participante) session.getAttribute("participante");
+        UserDetails user = (UserDetails) session.getAttribute("user");
 
-        Club club = clubDao.getClub(participante.getClubCif());
-
-        if (club == null) {
-            model.addAttribute("error", "No se encontró información del club");
-            return "error";
+        if (user == null || !user.getTipoUsuario().equals("participante")) {
+            return "redirect:/login/participante";
         }
 
-        String nombrePromotor = clubDao.getNombrePromotor(club.getDniPromotor());
+        String dniParticipante = user.getUsername();
+        Participante participante = participanteDao.getParticipante(dniParticipante);
 
-        List<Participante> miembros = participanteDao.getParticipantesByClub(club.getCif());
+        if (participante == null) {
+            session.invalidate();
+            model.addAttribute("message", "Error: No se pudieron cargar sus datos de participante. Por favor, inicie sesión de nuevo.");
+            return "redirect:/login";
+        }
+        model.addAttribute("participante", participante);
 
-        model.addAttribute("club", club);
-        model.addAttribute("nombrePromotor", nombrePromotor);
-        model.addAttribute("miembros", miembros); // AÑADIR ESTA LÍNEA
+        // --- Lógica para mostrar la información del club ---
+        if (participante.getClubCif() != null && !participante.getClubCif().isEmpty()) {
+            // Si el participante tiene un CIF de club, intentar obtener el club
+            Club club = clubDao.getClub(participante.getClubCif());
+            if (club != null) {
+                model.addAttribute("club", club); // Añade el objeto Club si se encuentra
+            } else {
+                // El participante tiene un CIF de club, pero el club no existe en la BD
+                model.addAttribute("message", "Hubo un error al cargar la información de tu club. El club podría no existir.");
+            }
+        } else {
+            // El participante no tiene un club asignado (clubCif es null o vacío)
+            model.addAttribute("message", "Actualmente no estás asociado a ningún club. ¡Anímate a unirte a uno!");
+        }
 
         return "club/areaPersonalClub";
     }

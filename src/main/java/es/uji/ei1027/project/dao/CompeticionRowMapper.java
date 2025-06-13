@@ -6,7 +6,7 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Date;
+import java.time.LocalDate;
 
 public class CompeticionRowMapper implements RowMapper<Competicion> {
     @Override
@@ -15,8 +15,8 @@ public class CompeticionRowMapper implements RowMapper<Competicion> {
         competicion.setCod(rs.getString("cod"));
         competicion.setNombre(rs.getString("nombre"));
         competicion.setLocalizacion(rs.getString("localizacion"));
-        competicion.setFechaInicio(rs.getObject("fechaInicio", Date.class));
-        competicion.setFechaFin(rs.getObject("fechaFin", Date.class));
+        competicion.setFechaInicio(rs.getObject("fechaInicio", LocalDate.class));
+        competicion.setFechaFin(rs.getObject("fechaFin", LocalDate.class));
         competicion.setTasaDeRegistro(rs.getDouble("tasaDeRegistro"));
         competicion.setDniPromotor(rs.getString("dniPromotor"));
         return competicion;

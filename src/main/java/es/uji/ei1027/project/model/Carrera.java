@@ -1,14 +1,18 @@
 package es.uji.ei1027.project.model;
 
+import java.util.List;
+
 public class Carrera {
     private String cod;
     private float distancia;
     private float altitud;
     private String inicio;
     private String fin;
-    private String categoria;
+    private String categoriaSexo;
     private float precio;
     private String codCompeticion;
+    private List<String> categoriasEdadSeleccionadas;
+
 
     public Carrera() {
     }
@@ -60,13 +64,9 @@ public class Carrera {
         this.fin = fin;
     }
 
-    public String getCategoria() {
-        return categoria;
-    }
+    public String getCategoriaSexo() {return categoriaSexo;}
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
+    public void setCategoriaSexo(String categoriaSexo) {this.categoriaSexo = categoriaSexo;}
 
     public String getCodCompeticion() {
         return codCompeticion;
@@ -74,6 +74,14 @@ public class Carrera {
 
     public void setCodCompeticion(String codCompeticion) {
         this.codCompeticion = codCompeticion;
+    }
+
+    public List<String> getCategoriasEdadSeleccionadas() {
+        return categoriasEdadSeleccionadas;
+    }
+
+    public void setCategoriasEdadSeleccionadas(List<String> categoriasEdadSeleccionadas) {
+        this.categoriasEdadSeleccionadas = categoriasEdadSeleccionadas;
     }
 
     @Override
@@ -84,8 +92,15 @@ public class Carrera {
                 ", altitud=" + altitud +
                 ", inicio='" + inicio + '\'' +
                 ", fin='" + fin + '\'' +
-                ", categoria='" + categoria + '\'' +
-                ", codCompeticion='" + codCompeticion + '\'' +
+                ", sexo='" + categoriaSexo + '\'' +
+                ", precio=" + precio + '\'' +
                 '}';
+    }
+
+    public String getCategoriasEdadString() {
+        if (this.categoriasEdadSeleccionadas == null || this.categoriasEdadSeleccionadas.isEmpty()) {
+            return "N/A";
+        }
+        return String.join(", ", this.categoriasEdadSeleccionadas);
     }
 }

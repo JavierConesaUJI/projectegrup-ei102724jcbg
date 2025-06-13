@@ -2,82 +2,108 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8" />
-    <title>Mi Club - Área Personal</title>
+    <title>Mi Club</title>
+    <link rel="icon" href="/img/montanas.png">
+
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
+
 <body>
 <header>
     <div class="header">
         <div class="logo">
             <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
         </div>
-        <div class="accesos">
-            <div class="promotor" th:if="*{user != null}">
-                <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
-            </div>
-            <div class="loggeduser" th:object="${session}">
-                <p th:if="*{user == null}">
-                    No autenticado <a href="/login" th:href="@{/login}"></a>
-                </p>
-                <p th:unless="*{user == null}">
-                    Autenticado como <span th:text="*{user.username}"></span>
-                    <a href="/logout" th:href="@{/logout}">Salir</a>
-                </p>
-            </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
         </div>
     </div>
-
 </header>
 
-<section class="hero">
+<section class="hero" style="margin-top: -25px">
     <div class="competiciones">
-        <h1>Mi Club - <span th:text="${club.nombre}"></span></h1>
+        <h1>Mi Club</h1>
+        <br>
 
-        <div th:if="${club}">
+        <div th:if="${participante != null}">
+            <p>Hola, <span th:text="${participante.nombre}"></span>.</p>
+        </div>
+
+        <div th:if="${message}">
+            <p class="alert alert-info" th:text="${message}"></p>
+            <a th:if="${message.contains('no estás asociado')}" th:href="@{/club/list}" class="btn btn-primary mt-3">Ver lista de Clubs</a>
+        </div>
+
+        <div th:if="${club != null}">
             <h2>Información del Club</h2>
             <table class="table table-striped">
                 <tbody>
                 <tr>
-                    <th>Nombre</th>
-                    <td th:text="${club.nombre}"></td>
+                    <th>Nombre del Club</th>
+                    <td><span th:text="${club.nombre}"></span></td>
                 </tr>
                 <tr>
                     <th>CIF</th>
-                    <td th:text="${club.cif}"></td>
+                    <td><span th:text="${club.cif}"></span></td>
                 </tr>
                 <tr>
-                    <th>Promotor</th>
-                    <td th:text="${nombrePromotor}"></td>
+                    <th>Dirección</th>
+                    <td><span th:text="${club.direccion}"></span></td>
+                </tr>
+                <tr>
+                    <th>Teléfono</th>
+                    <td><span th:text="${club.telefono}"></span></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><span th:text="${club.email}"></span></td>
                 </tr>
                 </tbody>
             </table>
 
-            <h2 class="mt-4">Miembros del Club</h2>
-                <table class="table table-striped">
+            <div th:if="${nombrePromotor != null}">
+                <h3>Promotor del Club</h3>
+                <p>Nombre: <span th:text="${nombrePromotor}"></span></p>
+            </div>
+
+            <div th:if="${miembros != null and not #lists.isEmpty(miembros)}">
+                <h3>Miembros del Club (<span th:text="${#lists.size(miembros)}"></span>)</h3>
+                <table class="table table-bordered">
                     <thead>
                     <tr>
+                        <th>DNI</th>
                         <th>Nombre</th>
-                        <th>Apellido</th>
-                        <th>Categoría</th>
+                        <th>Apellidos</th>
+                        <th>Email</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="miembro : ${miembros}">
+                        <td th:text="${miembro.dni}"></td>
                         <td th:text="${miembro.nombre}"></td>
                         <td th:text="${miembro.apellido}"></td>
-                        <td th:text="${miembro.categoria}"></td>
+                        <td th:text="${miembro.email}"></td>
                     </tr>
                     </tbody>
                 </table>
+            </div>
+            <div th:unless="${miembros != null and not #lists.isEmpty(miembros)}">
+                <p>Este club no tiene miembros registrados en el sistema.</p>
+            </div>
+
         </div>
 
-        <div th:if="${error}" class="alert alert-danger">
-            <p th:text="${error}"></p>
-        </div>
-
-        <a class="btn btn-info" href="/participante/index">Volver al Área Personal</a>
+        <a class="btn btn-info mt-4" th:href="@{/participante/index}">Volver al Área Personal</a>
     </div>
 </section>
+
 </body>
 </html>

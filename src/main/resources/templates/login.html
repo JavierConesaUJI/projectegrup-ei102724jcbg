@@ -18,9 +18,6 @@
         <!--<div class="atleta" th:if="*{user != null}">
             <a href="/participante/list" th:href="@{/participante/list}">Gestión de participantes</a>
         </div>!-->
-        <div class="promotor" th:if="*{user != null}">
-            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
-        </div>
         <div class="loggeduser" th:object="${session}">
             <p th:if="*{user == null}">
                 No autenticado <a href="/login" th:href="@{/login}"></a>
@@ -55,6 +52,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Acceder</button>
+
     </form>
 </div>
 </body>

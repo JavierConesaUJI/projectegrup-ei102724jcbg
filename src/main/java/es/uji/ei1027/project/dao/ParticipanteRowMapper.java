@@ -5,7 +5,7 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Date;
+import java.time.LocalDate;
 
 public class ParticipanteRowMapper implements RowMapper<Participante> {
     @Override
@@ -14,8 +14,8 @@ public class ParticipanteRowMapper implements RowMapper<Participante> {
         participante.setDni(rs.getString("dni"));
         participante.setNombre(rs.getString("nombre"));
         participante.setApellido(rs.getString("apellido"));
-        participante.setCategoria(rs.getString("categoria"));
-        participante.setFechaNacimiento(rs.getObject("fechaNacimiento", Date.class));
+        participante.setSexo(rs.getString("sexo"));
+        participante.setFechaNacimiento(rs.getObject("fechaNacimiento", LocalDate.class));
         participante.setEmail(rs.getString("email"));
         participante.setMetodoDePago(rs.getString("metodoDePago"));
         participante.setClubCif(rs.getString("clubcif"));

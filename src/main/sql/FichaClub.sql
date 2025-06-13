@@ -5,9 +5,9 @@ CREATE TABLE FichaClub (
     cifClub         VARCHAR(20),
 
     CONSTRAINT calt_fichaclub_participante FOREIGN KEY (dniParticipante)
-        REFERENCES Participante(dni)
-        ON DELETE CASCADE ON UPDATE CASCADE,
+            REFERENCES Participante(dni)
+            ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT calt_fichaclub_club  FOREIGN KEY (cifClub)
-        REFERENCES Club(cif)
-        ON DELETE CASCADE ON UPDATE CASCADE
+            REFERENCES Club(cif)
+            ON DELETE RESTRICT ON UPDATE CASCADE
 );

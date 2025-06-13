@@ -26,7 +26,7 @@ public class ParticipanteDao {
     /* Añade el participante a la base de datos */
     public void addParticipante(Participante participante) {
         jdbcTemplate.update("INSERT INTO participante VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
-                participante.getDni(), participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getClubCif());
+                participante.getDni(), participante.getNombre(), participante.getApellido(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getClubCif(),participante.getSexo());
     }
 
     /* Borra el Participante de la base de datos */
@@ -40,8 +40,8 @@ public class ParticipanteDao {
 
     /* Actualiza los atributos del Participante */
     public void updateParticipante(Participante participante) {
-        jdbcTemplate.update("UPDATE participante SET nombre=?, apellido=?, categoria=?, fechaNacimiento=?, email=?, metodoDePago=? ,clubCif=?, WHERE dni=?",
-                participante.getNombre(), participante.getApellido(), participante.getCategoria(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getClubCif(), participante.getDni());
+        jdbcTemplate.update("UPDATE participante SET nombre=?, apellido=?, fechaNacimiento=?, email=?, metodoDePago=? ,clubCif=?, sexo=? WHERE dni=?",
+                participante.getNombre(), participante.getApellido(), participante.getFechaNacimiento(), participante.getEmail(), participante.getMetodoDePago(), participante.getClubCif(), participante.getSexo(), participante.getDni());
     }
 
     /* Obtiene el Participante con el dni dado. Devuelve null si no existe. */

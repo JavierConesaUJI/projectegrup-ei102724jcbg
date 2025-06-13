@@ -1,6 +1,7 @@
 package es.uji.ei1027.project.model;
 
-import java.util.Date;
+import java.time.LocalDate;
+
 import org.springframework.format.annotation.DateTimeFormat;
 
 
@@ -9,14 +10,12 @@ public class Competicion {
     private String nombre;
     private String localizacion;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date fechaInicio;
+    private LocalDate fechaInicio;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date fechaFin;
+    private LocalDate fechaFin;
     private double tasaDeRegistro;
     private String dniPromotor;
 
-    public Competicion() {
-    }
 
     public String getCod() {
         return cod;
@@ -42,19 +41,19 @@ public class Competicion {
         this.localizacion = localizacion;
     }
 
-    public Date getFechaInicio() {
+    public LocalDate getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(Date fechaInicio) {
+    public void setFechaInicio(LocalDate fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public Date getFechaFin() {
+    public LocalDate getFechaFin() {
         return fechaFin;
     }
 
-    public void setFechaFin(Date fechaFin) {
+    public void setFechaFin(LocalDate fechaFin) {
         this.fechaFin = fechaFin;
     }
 

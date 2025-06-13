@@ -117,7 +117,7 @@ public class PuntoControlController {
     @RequestMapping("/competicion/{codCompeticion}/list")
     public String listCompeticionCarreras(@PathVariable String codCompeticion, Model model) {
         // Obtener todas las carreras de la competición
-        List<Carrera> carreras = carreraDao.getCarrerasByCompeticion(codCompeticion);
+        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
         model.addAttribute("carreras", carreras);
         model.addAttribute("codCompeticion", codCompeticion);
         return "competicion/list";
