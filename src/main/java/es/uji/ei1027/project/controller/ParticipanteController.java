@@ -4,15 +4,23 @@ import es.uji.ei1027.project.dao.ClubDao;
 import es.uji.ei1027.project.dao.UsuarioDao;
 import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.UserDetails;
+import es.uji.ei1027.project.validator.ParticipanteValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.dao.ParticipanteDao;
+
+import java.time.LocalDate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 
 @Controller
@@ -46,44 +54,56 @@ public class ParticipanteController {
         return "participante/add";
     }
 
-    @RequestMapping(value="/add", method= RequestMethod.POST)
+    @Transactional
+    @PostMapping(value="/add")
     public String processAddSubmit(@ModelAttribute("participante") Participante participante,
                                    BindingResult bindingResult,
-                                   //@RequestParam("username") String username,
                                    @RequestParam("password") String password,
+                                   Model model,
                                    HttpSession session) {
-        if (bindingResult.hasErrors())
+        ParticipanteValidator validator = new ParticipanteValidator();
+        validator.validate(participante, bindingResult);
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("clubs", clubDao.getClubs());
             return "participante/add";
+        }
         try {
-            participanteDao.addParticipante(participante);
             UserDetails user = new UserDetails();
             user.setUsername(participante.getDni());
             user.setPassword(password);
             user.setTipoUsuario("participante");
             usuarioDao.addUser(user);
+
+            participanteDao.addParticipante(participante);
+
             session.setAttribute("user", user);
             session.setAttribute("participante", participante);
 
         }catch (DuplicateKeyException e){
-            throw new ProjectException(
-                    "Ya existe el participante " + participante.getNombre() + " con dni "
-                    + participante.getDni(), "Clave duplicada");
+            bindingResult.rejectValue("dni", "duplicate", "Este DNI ya está registrado.");
+        }catch (Exception e){
+            throw new ProjectException("Error al procesar el registro: " + e.getMessage(), "Error de Registro");
+
         }
         return "redirect:index";
     }
 
-    @RequestMapping(value="/update/{dni}", method = RequestMethod.GET)
+    @GetMapping(value="/update/{dni}")
     public String editParticipante(Model model, @PathVariable String dni) {
         model.addAttribute("participante", participanteDao.getParticipante(dni));
         return "participante/update";
     }
 
-    @RequestMapping(value="/update", method = RequestMethod.POST)
+    @PostMapping(value="/update")
     public String processUpdateSubmit(
             @ModelAttribute("participante") Participante participante,
-            BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+            BindingResult bindingResult, Model model) {
+        ParticipanteValidator validator = new ParticipanteValidator();
+        validator.validate(participante, bindingResult);
+        if (bindingResult.hasErrors()){
+            model.addAttribute("clubs", clubDao.getClubs());
             return "participante/update";
+        }
         participanteDao.updateParticipante(participante);
         return "participante/areaPersonalAtleta";
     }
@@ -137,4 +157,5 @@ public class ParticipanteController {
             return "redirect:/participante/index";
         }
     }
+
 }

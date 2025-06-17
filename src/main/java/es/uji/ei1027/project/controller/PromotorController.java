@@ -2,27 +2,33 @@ package es.uji.ei1027.project.controller;
 
 
 import es.uji.ei1027.project.dao.PromotorDao;
+import es.uji.ei1027.project.dao.UsuarioDao;
 import es.uji.ei1027.project.model.Promotor;
+import es.uji.ei1027.project.model.UserDetails;
+import es.uji.ei1027.project.validator.PromotorValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/promotor")
 public class PromotorController {
 
     private PromotorDao promotorDao;
+    private UsuarioDao usuarioDao;
+
 
     @Autowired
     public void setPromotorDao(PromotorDao promotorDao) {
         this.promotorDao = promotorDao;
     }
+
+    @Autowired
+    public void setUserDao(UsuarioDao usuarioDao) {this.usuarioDao=usuarioDao;}
 
     @RequestMapping("/index")
     public String acceso(){
@@ -43,11 +49,32 @@ public class PromotorController {
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("promotor") Promotor promotor,
-                                   BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+                                   @RequestParam("password") String password,
+                                   BindingResult bindingResult,
+                                   HttpSession session) {
+        PromotorValidator promotorValidator = new PromotorValidator();
+        promotorValidator.validate(promotor, bindingResult);
+        if (bindingResult.hasErrors()){
             return "promotor/add";
-        promotorDao.addPromotor(promotor);
-        return "redirect:list";
+        }
+        try {
+            UserDetails user = new UserDetails();
+            user.setUsername(promotor.getDni());
+            user.setPassword(password);
+            user.setTipoUsuario("promotor");
+            usuarioDao.addUser(user);
+            promotorDao.addPromotor(promotor);
+            session.setAttribute("user", user);
+            session.setAttribute("promotor", promotor);
+            return "redirect:list";
+        }catch (DuplicateKeyException e){
+            bindingResult.rejectValue("dni", "duplicado", "Este DNI ya está registrado como promotor.");
+            return "promotor/add";
+        } catch (Exception e){
+            throw new ProjectException("Error al añadir nuevo promotor" + e.getMessage(), "Error inesperado");
+
+        }
+
     }
 
     @RequestMapping(value="/update/{dni}", method = RequestMethod.GET)
@@ -60,10 +87,21 @@ public class PromotorController {
     public String processUpdateSubmit(
             @ModelAttribute("promotor") Promotor promotor,
             BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+        PromotorValidator promotorValidator = new PromotorValidator();
+        promotorValidator.validate(promotor, bindingResult);
+        if (bindingResult.hasErrors()){
             return "promotor/update";
-        promotorDao.updatePromotor(promotor);
-        return "redirect:areaPersonal";
+        }
+        try {
+            promotorDao.updatePromotor(promotor);
+            return "redirect:areaPersonal";
+        }catch (DuplicateKeyException e){
+            bindingResult.rejectValue("dni", "duplicado", "Este DNI ya está registrado como promotor.");
+            return "promotor/update";
+        }catch (Exception e){
+            throw new ProjectException("Error al modificar promotor" + e.getMessage(), "Error inesperado");
+
+        }
     }
 
     @RequestMapping(value="/delete/{dni}")

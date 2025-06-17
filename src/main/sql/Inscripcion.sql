@@ -1,9 +1,9 @@
 CREATE TABLE Inscripcion (
     cod              VARCHAR(20),
     tiempoMeta       TIME,
-    codCarrera       VARCHAR(20),
-    dniParticipante  VARCHAR(20),
-    dorsal 	         VARCHAR(20),
+    codCarrera       VARCHAR(20) NOT NULL,
+    dniParticipante  VARCHAR(20) NOT NULL,
+    dorsal 	         VARCHAR(20) NOT NULL,
 
 
     CONSTRAINT cp_inscripcion PRIMARY KEY (cod),

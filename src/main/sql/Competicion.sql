@@ -1,11 +1,11 @@
 CREATE TABLE Competicion (
     cod                 VARCHAR(20),
-    nombre              VARCHAR(50),
-    localizacion        VARCHAR(100),
-    fechaInicio         DATE,
-    fechaFin            DATE,
-    tasaDeRegistro      NUMERIC(10,2),
-    dniPromotor         VARCHAR(20),
+    nombre              VARCHAR(50) NOT NULL,
+    localizacion        VARCHAR(100) NOT NULL,
+    fechaInicio         DATE NOT NULL,
+    fechaFin            DATE NOT NULL,
+    tasaDeRegistro      NUMERIC(10,2) NOT NULL,
+    dniPromotor         VARCHAR(20) NOT NULL,
 
     CONSTRAINT cp_competicion PRIMARY KEY (cod),
     CONSTRAINT calt_competicion FOREIGN KEY (dniPromotor)

@@ -3,18 +3,23 @@ package es.uji.ei1027.project.controller;
 
 
 import es.uji.ei1027.project.dao.CompeticionDao;
+import es.uji.ei1027.project.dao.PromotorDao;
 import es.uji.ei1027.project.dao.SponsorDao;
 import es.uji.ei1027.project.model.Aportacion;
 import es.uji.ei1027.project.model.Competicion;
 import es.uji.ei1027.project.model.Promotor;
 import es.uji.ei1027.project.model.Sponsor;
+import es.uji.ei1027.project.validator.CompeticionValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -65,8 +70,12 @@ public class CompeticionController {
     @RequestMapping(value = "/add", method = RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("competicion") Competicion competicion,
                                    BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+
+        CompeticionValidator competicionValidator = new CompeticionValidator();
+        competicionValidator.validate(competicion, bindingResult);
+        if (bindingResult.hasErrors()) {
             return "competicion/add";
+        }
 
         String generatedCode = generateCompeticionCode();
         competicion.setCod(generatedCode);
@@ -86,9 +95,11 @@ public class CompeticionController {
     public String processUpdateSubmit(
             @ModelAttribute("competicion") Competicion competicion,
             BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+        CompeticionValidator competicionValidator = new CompeticionValidator();
+        competicionValidator.validate(competicion, bindingResult);
+        if (bindingResult.hasErrors()) {
             return "competicion/update";
-
+        }
         competicionDao.updateCompeticion(competicion);
         return "redirect:list";
     }
@@ -121,6 +132,5 @@ public class CompeticionController {
 
         return "sponsor/porCompeticion";
     }
-
 
 }

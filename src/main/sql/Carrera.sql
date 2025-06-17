@@ -1,12 +1,12 @@
 CREATE TABLE Carrera (
     cod              VARCHAR(20),
-    distancia        NUMERIC(6,2),
-    altitud          NUMERIC(6,2),
-    inicio           VARCHAR(100),
-    fin              VARCHAR(100),
-    categoriaSexo    VARCHAR(20),
-    codCompeticion   VARCHAR(20),
-    precio           NUMERIC(6,2),
+    distancia        NUMERIC(6,2) NOT NULL,
+    altitud          NUMERIC(8,2) NOT NULL,
+    inicio           VARCHAR(100) NOT NULL,
+    fin              VARCHAR(100) NOT NULL,
+    categoriaSexo    VARCHAR(20) NOT NULL,
+    codCompeticion   VARCHAR(20) NOT NULL,
+    precio           NUMERIC(6,2) NOT NULL,
 
     CONSTRAINT cp_carrera PRIMARY KEY (cod),
     CONSTRAINT calt_carrera FOREIGN KEY(codCompeticion)

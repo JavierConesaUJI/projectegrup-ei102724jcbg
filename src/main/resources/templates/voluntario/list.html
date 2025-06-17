@@ -31,25 +31,28 @@
     </script>
 </head>
 <body>
-<div class="header">
+<header class="header">
     <div class="logo">
-        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+        <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
     </div>
     <div class="accesos">
-        <div class="promotor" th:if="${session.user != null}">
-            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
-        </div>
         <div class="loggeduser" th:object="${session}">
             <p th:if="*{user == null}">
-                No autenticado <a href="/login" th:href="@{/login}"></a>
+                No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
             </p>
             <p th:unless="*{user == null}">
-                Autenticado como <span th:text="*{user.username}"></span>
-                <a href="/logout" th:href="@{/logout}">Salir</a>
+                <span th:if="*{user.tipoUsuario == 'promotor'}">
+                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+                </span>
+                <span th:if="*{user.tipoUsuario == 'participante'}">
+                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+                </span>
+                <span>Autenticado como <span th:text="*{user.username}"></span></span>
+                <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
             </p>
         </div>
     </div>
-</div>
+</header>
 <section class="hero">
     <div class="competiciones">
         <h1>Lista de voluntarios</h1>

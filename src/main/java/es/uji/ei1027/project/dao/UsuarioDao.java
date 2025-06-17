@@ -11,7 +11,6 @@ import es.uji.ei1027.project.model.UserDetails;
 import java.util.Collection;
 
 @Repository
-@Component("jdbcUsuarioDao")
 public class UsuarioDao{
 
     private JdbcTemplate jdbcTemplate;

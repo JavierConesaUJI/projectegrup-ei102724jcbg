@@ -9,31 +9,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-    <div class="header">
-        <div class="logo">
-            <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+<header class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
+        <div class="atleta">
+             <a th:href="@{/login/participante}">Acceso Atleta</a>
         </div>
-        <div class="accesos">
-            <div class="atleta">
-
-                <a th:href="@{/login/participante}">Acceso Atleta</a>
-            </div>
-            <div class="promotor">
-                <a th:href="@{/login/promotor}">Acceso Promotor</a>
-            </div>
-            <div>
-                <a th:href="@{/competicion/viewersList(returnUrl='/')}">Lista de competiciones</a>
-            </div>
-            <div class="loggeduser" th:object="${session}">
-                <p th:if="*{user == null}">
-                    No autenticado <a href="/login" th:href="@{/login}"></a>
-                </p>
-                <p th:unless="*{user == null}">
-                    Autenticado como <span th:text="*{user.username}"></span>
-                    <a href="/logout" th:href="@{/logout}">Salir</a>
-                </p>
-            </div>
+        <div class="promotor">
+            <a th:href="@{/login/promotor}">Acceso Promotor</a>
+        </div>
+        <div>
+            <a th:href="@{/competicion/viewersList(returnUrl='/')}">Lista de competiciones</a>
+        </div>
+        <div class="loggeduser" th:object="${session}">
+            <p th:if="*{user == null}">
+                No autenticado <a href="/login" th:href="@{/login}"></a>
+            </p>
+            <p th:unless="*{user == null}">
+                Autenticado como <span th:text="*{user.username}"></span>
+                <a href="/logout" th:href="@{/logout}">Salir</a>
+            </p>
         </div>
     </div>
 </header>

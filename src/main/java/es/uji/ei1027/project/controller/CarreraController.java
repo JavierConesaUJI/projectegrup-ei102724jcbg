@@ -2,6 +2,8 @@ package es.uji.ei1027.project.controller;
 import es.uji.ei1027.project.dao.CarreraCategoriaEdadDao;
 import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.dao.CategoriaEdadDao;
+import es.uji.ei1027.project.model.Competicion;
+import es.uji.ei1027.project.validator.CarreraValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -54,7 +56,7 @@ public class CarreraController {
     }
 
     @GetMapping(value="/add")
-    public String addCarrera(@RequestParam(required = false) String codCompeticion,
+    public String addCarrera(@RequestParam String codCompeticion,
                              Model model) {
         Carrera carrera = new Carrera();
         if (codCompeticion != null) {
@@ -68,9 +70,20 @@ public class CarreraController {
 
     @PostMapping(value="/add")
     public String processAddSubmit(@ModelAttribute("carrera") Carrera carrera,
-                                   BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+                                   BindingResult bindingResult,
+                                   Model model) {
+        CarreraValidator carreraValidator = new CarreraValidator();
+        carreraValidator.validate(carrera, bindingResult);
+        if (bindingResult.hasErrors()){
+            model.addAttribute("categoriasEdadDisponibles", categoriaEdadDao.getCategoriaEdad());
+            if (carrera.getCodCompeticion() != null && !carrera.getCodCompeticion().isEmpty()) {
+                Competicion competicion = carreraDao.getCompeticion(carrera.getCodCompeticion());
+                if (competicion != null) {
+                    model.addAttribute("nombre", competicion.getNombre());
+                }
+            }
             return "carrera/add";
+        }
         String generatedCode = generateRaceCode();
         carrera.setCod(generatedCode);
 
@@ -96,11 +109,21 @@ public class CarreraController {
     }
 
     @RequestMapping(value="/update", method = RequestMethod.POST)
-    public String processUpdateSubmit(
-            @ModelAttribute("carrera") Carrera carrera,
-            BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+    public String processUpdateSubmit(@ModelAttribute("carrera") Carrera carrera,
+                                      BindingResult bindingResult,
+                                      Model model) {
+        CarreraValidator carreraValidator = new CarreraValidator();
+        carreraValidator.validate(carrera, bindingResult);
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categoriasEdadDisponibles", categoriaEdadDao.getCategoriaEdad());
+            if (carrera.getCodCompeticion() != null && !carrera.getCodCompeticion().isEmpty()) {
+                Competicion competicion = carreraDao.getCompeticion(carrera.getCodCompeticion());
+                if (competicion != null) {
+                    model.addAttribute("nombre", competicion.getNombre());
+                }
+            }
             return "carrera/update";
+        }
         carreraDao.updateCarrera(carrera);
 
         carreraCategoriaEdadDao.deleteCategoriasByCarrera(carrera.getCod());

@@ -2,6 +2,7 @@ package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.VoluntarioDao;
 import es.uji.ei1027.project.model.Voluntario;
+import es.uji.ei1027.project.validator.VoluntarioValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -34,8 +35,11 @@ public class VoluntarioController {
 
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("voluntario") Voluntario voluntario, BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+        VoluntarioValidator voluntarioValidator = new VoluntarioValidator();
+        voluntarioValidator.validate(voluntario, bindingResult);
+        if (bindingResult.hasErrors()){
             return "voluntario/add";
+        }
         voluntarioDao.addVoluntario(voluntario);
         return "redirect:list";
     }
@@ -48,8 +52,11 @@ public class VoluntarioController {
 
     @RequestMapping(value="/update", method = RequestMethod.POST)
     public String processUpdateSubmit(@ModelAttribute("voluntario") Voluntario voluntario, BindingResult bindingResult) {
-        if (bindingResult.hasErrors())
+        VoluntarioValidator voluntarioValidator = new VoluntarioValidator();
+        voluntarioValidator.validate(voluntario, bindingResult);
+        if (bindingResult.hasErrors()){
             return "voluntario/update";
+        }
         voluntarioDao.updateVoluntario(voluntario);
         return "redirect:list";
     }

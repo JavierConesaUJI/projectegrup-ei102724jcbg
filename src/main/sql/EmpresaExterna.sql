@@ -1,7 +1,7 @@
 CREATE TABLE EmpresaExterna(
     cif         VARCHAR(20),
-    nombre      VARCHAR(50),
-    dniPromotor VARCHAR(20),
+    nombre      VARCHAR(50) NOT NULL,
+    dniPromotor VARCHAR(20) NOT NULL,
 
     CONSTRAINT cp_empresaexterna PRIMARY KEY (cif),
 

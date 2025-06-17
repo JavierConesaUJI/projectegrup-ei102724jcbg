@@ -1,9 +1,9 @@
 CREATE TABLE RegistroTiempo (
     cod             VARCHAR(20),
-    tiempo          TIME,
+    tiempo          TIME NOT NULL,
     comentarios     VARCHAR(200),
-    codPuntoControl VARCHAR(20),
-    codInscripcion  VARCHAR(20),
+    codPuntoControl VARCHAR(20) NOT NULL,
+    codInscripcion  VARCHAR(20) NOT NULL,
 
     CONSTRAINT cp_registrotiempo PRIMARY KEY (cod),
     CONSTRAINT calt_registrotiempo_puntocontrol FOREIGN KEY (codPuntoControl)

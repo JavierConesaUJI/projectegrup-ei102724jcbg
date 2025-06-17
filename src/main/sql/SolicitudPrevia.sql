@@ -1,7 +1,7 @@
 CREATE TABLE SolicitudPrevia (
     id                  VARCHAR(20),
-    nombre              VARCHAR(50),
-    estadoSolicitud     BOOLEAN,
+    nombre              VARCHAR(50) NOT NULL,
+    estadoSolicitud     BOOLEAN NOT NULL,
     fechaAprobacion     DATE,
     motivo              VARCHAR(100),
     personaContacto     VARCHAR(100),

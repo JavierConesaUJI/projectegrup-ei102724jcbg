@@ -11,25 +11,28 @@
           href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
 </head>
 <body>
-<div class="header">
+<header class="header">
     <div class="logo">
-        <a href="/"><img src="/img/logo.png"  alt="Gestión de MoRMaS"></a>
+        <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
     </div>
     <div class="accesos">
-        <div class="promotor" th:if="*{user != null}">
-            <a href="/promotor/areaPersonal" th:href="@{/promotor/areaPersonal}">Área privada</a>
-        </div>
         <div class="loggeduser" th:object="${session}">
             <p th:if="*{user == null}">
-                No autenticado <a href="/login" th:href="@{/login}"></a>
+                No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
             </p>
             <p th:unless="*{user == null}">
-                Autenticado como <span th:text="*{user.username}"></span>
-                <a href="/logout" th:href="@{/logout}">Salir</a>
+                <span th:if="*{user.tipoUsuario == 'promotor'}">
+                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+                </span>
+                <span th:if="*{user.tipoUsuario == 'participante'}">
+                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+                </span>
+                <span>Autenticado como <span th:text="*{user.username}"></span></span>
+                <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
             </p>
         </div>
     </div>
-</div>
+</header>
 <section class="hero">
     <div class="competiciones">
 <h2>Modificar competición</h2>
@@ -39,22 +42,28 @@
         <tr>
             <td><label>Nombre</label></td>
             <td><input type="text" th:field="*{nombre}" required/></td>
+            <td th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="error"></td>
         </tr>
         <tr>
             <td><label>Localización</label></td>
             <td><input type="text" th:field="*{localizacion}" required/></td>
+            <td th:if="${#fields.hasErrors('localizacion')}" th:errors="*{localizacion}" class="error"></td>
         </tr>
         <tr>
             <td><label>Fecha de inicio</label></td>
             <td><input type="date" th:field="*{fechaInicio}" required/></td>
+            <td th:if="${#fields.hasErrors('localizacion')}" th:errors="*{localizacion}" class="error"></td>
         </tr>
         <tr>
             <td><label>Fecha de fin</label></td>
             <td><input type="date" th:field="*{fechaFin}" required/></td>
+            <td th:if="${#fields.hasErrors('fechaFin')}" th:errors="*{fechaFin}" class="error"></td>
         </tr>
         <tr>
             <td><label>Tasa de registro (€)</label></td>
-            <td><input type="number" step="0.01" th:field="*{tasaDeRegistro}" required/></td>
+            <td><input type="number" step="0.1" th:field="*{tasaDeRegistro}" required/></td>
+            <td th:if="${#fields.hasErrors('tasaDeRegistro')}" th:errors="*{tasaDeRegistro}" class="error"></td>
+
         </tr>
         <tr>
             <td><input type="text" th:field="*{dniPromotor}" readonly="readonly" hidden/></td>

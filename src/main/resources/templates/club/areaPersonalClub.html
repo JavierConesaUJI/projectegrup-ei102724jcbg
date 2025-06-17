@@ -11,18 +11,24 @@
 </head>
 
 <body>
-<header>
-    <div class="header">
-        <div class="logo">
-            <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
-        </div>
+<header class="header">
+    <div class="logo">
+        <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+    </div>
+    <div class="accesos">
         <div class="loggeduser" th:object="${session}">
             <p th:if="*{user == null}">
                 No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
             </p>
             <p th:unless="*{user == null}">
-                Autenticado como <span th:text="*{user.username}"></span>
-                <a href="/logout" th:href="@{/logout}">Salir</a>
+                <span th:if="*{user.tipoUsuario == 'promotor'}">
+                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+                </span>
+                <span th:if="*{user.tipoUsuario == 'participante'}">
+                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+                </span>
+                <span>Autenticado como <span th:text="*{user.username}"></span></span>
+                <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
             </p>
         </div>
     </div>

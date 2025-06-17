@@ -23,6 +23,17 @@ body{
     flex-direction: row;
     gap: 40px;
     margin-right: 2%;
+    align-items: center;
+}
+
+.loggeduser p span,
+.loggeduser p a {
+    margin-right: 1.5rem;
+    vertical-align: middle;
+}
+
+.loggeduser p a:last-child {
+    margin-right: 0;
 }
 
 .accesos a{
@@ -37,6 +48,23 @@ body{
     color: black;
 }
 
+.access-link-logout {
+    font-size: 19px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid #6c757d;
+    border-radius: 0.25rem;
+    transition: all 0.15s ease-in-out;
+}
+
+.access-link-logout:hover {
+    color: #fff;
+    background-color: #adaeaf;
+    border-color: #6c757d;
+    text-decoration: none;
+}
 
 .logo {
     align-items: center;
@@ -159,6 +187,9 @@ body{
 }
 .form-group label {
     font-weight: 500; /* Hace las etiquetas un poco más negritas */
+}
+.error{
+    color: red;
 }
 
 
