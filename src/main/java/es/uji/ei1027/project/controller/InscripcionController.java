@@ -10,8 +10,12 @@ import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.Competicion;
 import es.uji.ei1027.project.model.Inscripcion;
 import es.uji.ei1027.project.model.Participante;
+import es.uji.ei1027.project.service.EmailService;
+import es.uji.ei1027.project.service.InscripcionService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +23,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.util.UUID;
 
@@ -29,6 +35,9 @@ public class InscripcionController {
     private CarreraDao carreraDao;
     private InscripcionService inscripcionService;
     private ParticipanteDao participanteDao;
+    private EmailService emailService;
+
+    private static final Logger logger = LoggerFactory.getLogger(InscripcionController.class);
 
 
 
@@ -47,6 +56,10 @@ public class InscripcionController {
         this.participanteDao = participanteDao;
     }
 
+    @Autowired
+    public void setEmailService(EmailService emailService) {
+        this.emailService = emailService;
+    }
 
     @RequestMapping("/list")
     public String listInscripcion(Model model) {
@@ -113,7 +126,6 @@ public class InscripcionController {
         String dni = p.getDni();
 
         try {
-            // Toda la lógica de elegibilidad se mueve al servicio
             InscripcionService.InscripcionData inscripcionData =
                     inscripcionService.checkEligibility(dni, codCarrera);
 
@@ -135,67 +147,34 @@ public class InscripcionController {
     }
 
     @GetMapping("/justificante/{dni}/{dorsal}")
-    public void descargarJustificante(HttpServletResponse response, @PathVariable String dni, @PathVariable String dorsal, HttpSession session) throws Exception {
-        response.setContentType("application/pdf");
-        response.setHeader("Content-Disposition", "attachment; filename=justificante.pdf");
+    public void descargarJustificante(HttpServletResponse response,
+                                      @PathVariable String dni,
+                                      @PathVariable String dorsal) {
+
         Participante participante = participanteDao.getParticipante(dni);
-        Carrera carrera = carreraDao.getCarrera(session.getAttribute("codCarrera").toString());
+        Inscripcion inscripcion = inscripcionDao.getInscripcionByDniAndDorsal(dni, dorsal);
+        Carrera carrera = carreraDao.getCarrera(inscripcion.getCodCarrera());
         Competicion competicion = carreraDao.getCompeticion(carrera.getCodCompeticion());
 
-        try (OutputStream out = response.getOutputStream()) {
-            Document document = new Document();
-            PdfWriter.getInstance(document, out);
-            document.open();
+        // Generar el PDF en bytes
+        byte[] pdfBytes;
+        try {
+            pdfBytes = generateJustificantePdfBytes(participante, carrera, competicion, dni, dorsal);
 
+            response.setContentType("application/pdf");
+            response.setHeader("Content-Disposition", "attachment; filename=justificante_inscripcion_" + dni + ".pdf");
 
-            Image logo = Image.getInstance("src/main/resources/static/img/logo.png");
-            logo.scaleToFit(250, 150);
-            logo.setAlignment(Image.ALIGN_LEFT);
-            document.add(logo);
+            OutputStream out = response.getOutputStream();
+            out.write(pdfBytes);
+            out.flush();
 
+        } catch (DocumentException e) {
+            logger.error("Error al generar justificante: {}", e.getMessage());
+        } catch (IOException e){
+            logger.error("Error de E/S: {}", e.getMessage());
 
-            document.add(Chunk.NEWLINE);
-            document.add(Chunk.NEWLINE);
-
-
-            Font titleFont = new Font(Font.FontFamily.HELVETICA, 20, Font.BOLD);
-            Paragraph titulo = new Paragraph("Justificante de Inscripción", titleFont);
-            titulo.setAlignment(Element.ALIGN_LEFT);
-            document.add(titulo);
-
-            document.add(Chunk.NEWLINE);
-
-
-            Font contentFont = new Font(Font.FontFamily.HELVETICA, 12, Font.NORMAL);
-
-            document.add(new Paragraph("Nombre de la competición: " + competicion.getNombre(), contentFont));
-            document.add(new Paragraph("Fecha de inicio: " + competicion.getFechaInicio(), contentFont));
-            document.add(new Paragraph("Fecha de fin: " + competicion.getFechaFin(), contentFont));
-
-            document.add(Chunk.NEWLINE);
-
-            document.add(new Paragraph("Precio de la inscripción: " + carrera.getPrecio(), contentFont));
-            document.add(new Paragraph("Categorías de edad de la carrera: " + carrera.getCategoriasEdadString(), contentFont));
-            document.add(new Paragraph("Categoria de sexo de la carrera: " + carrera.getCategoriaSexo(), contentFont));
-
-            document.add(Chunk.NEWLINE);
-
-            document.add(new Paragraph("Nombre del participante: " + participante.getNombre(), contentFont));
-            document.add(new Paragraph("DNI del participante: " + dni, contentFont));
-            document.add(new Paragraph("Dorsal asignado: " + dorsal, contentFont));
-            document.add(new Paragraph("Fecha de emisión: " + java.time.LocalDate.now(), contentFont));
-
-            document.add(Chunk.NEWLINE);
-            document.add(Chunk.NEWLINE);
-
-
-            Image qr = Image.getInstance("src/main/resources/static/img/qr.png");
-            qr.scaleToFit(120, 120);
-            qr.setAlignment(Image.ALIGN_LEFT);
-            document.add(qr);
-
-            document.close();
         }
+
     }
 
 
@@ -227,7 +206,37 @@ public class InscripcionController {
 
         inscripcionDao.addInscripcion(ins);
 
-        model.addAttribute("mensaje", "¡Inscripción completada con éxito!");
+        //  -- LÓGICA PARA ENVÍO DE CORREO ELECTRÓNICO --  //
+        try {
+            Participante participante = participanteDao.getParticipante(dniParticipante);
+            Carrera carrera = carreraDao.getCarrera(codCarrera);
+            Competicion competicion = carreraDao.getCompeticion(carrera.getCodCompeticion());
+
+            if (participante != null && carrera != null && competicion != null) {
+                // 1. Generar el PDF en bytes
+                byte[] pdfBytes = generateJustificantePdfBytes(participante, carrera, competicion, dniParticipante, nuevoDorsal);
+
+                // 2. Preparar el correo y enviarlo
+                String toEmail = participante.getEmail();
+                String subject = "Justificante de Inscripción a la carrera " + carrera.getInicio();
+                String body = "<p>Estimado/a <strong>" + participante.getNombre() + "</strong>,</p>"
+                        + "<p>Adjuntamos su justificante de inscripción a la carrera <strong>'" + carrera.getInicio() + "'</strong> "
+                        + "de la competición <strong>'" + competicion.getNombre() + "'</strong>.</p>"
+                        + "<p>Su dorsal asignado es: <strong>" + nuevoDorsal + "</strong>.</p>"
+                        + "<p>¡Mucha suerte en la carrera!</p>"
+                        + "<p>Atentamente,<br>El equipo de MoRMaS</p>";
+
+                emailService.sendEmailWithAttachment(toEmail, subject, body, pdfBytes, "justificante_inscripcion_" + dniParticipante + ".pdf");
+
+                model.addAttribute("mensaje", "¡Inscripción completada con éxito y justificante enviado a tu email!");
+            } else {
+                logger.error("No se pudo enviar el email: Faltan datos (Participante, Carrera o Competicion es null) para DNI: {}, Carrera: {}", dniParticipante, codCarrera);
+                model.addAttribute("mensaje", "¡Inscripción completada con éxito! Pero hubo un error al preparar el justificante para enviar por email (datos no encontrados).");
+            }
+        } catch (Exception e) {
+            logger.error("Error al enviar el correo con justificante para {}: {}", dniParticipante, e.getMessage(), e);
+            model.addAttribute("mensaje", "¡Inscripción completada con éxito! Pero hubo un error al enviar el justificante por email: " + e.getMessage());
+        }
         model.addAttribute("dorsal", nuevoDorsal);
         model.addAttribute("dni", dniParticipante);
         return "inscripciones/success";
@@ -235,5 +244,67 @@ public class InscripcionController {
 
     private String generateDorsal() {
         return "N" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+    }
+
+    private byte[] generateJustificantePdfBytes(Participante participante, Carrera carrera, Competicion competicion, String dni, String dorsal) throws DocumentException {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        Document document = new Document();
+        PdfWriter.getInstance(document, baos);
+        document.open();
+
+        try {
+            Image logo = Image.getInstance("src/main/resources/static/img/logo.png");
+            logo.scaleToFit(250, 150);
+            logo.setAlignment(Image.ALIGN_LEFT);
+            document.add(logo);
+        } catch (Exception e) {
+            logger.error("Error al cargar la imagen del logo: {}", e.getMessage());
+            document.add(new Paragraph("Logo no disponible"));
+        }
+
+        document.add(Chunk.NEWLINE);
+        document.add(Chunk.NEWLINE);
+
+        Font titleFont = new Font(Font.FontFamily.HELVETICA, 20, Font.BOLD);
+        Paragraph titulo = new Paragraph("Justificante de Inscripción", titleFont);
+        titulo.setAlignment(Element.ALIGN_LEFT);
+        document.add(titulo);
+
+        document.add(Chunk.NEWLINE);
+
+        Font contentFont = new Font(Font.FontFamily.HELVETICA, 12, Font.NORMAL);
+
+        document.add(new Paragraph("Nombre de la competición: " + competicion.getNombre(), contentFont));
+        document.add(new Paragraph("Fecha de inicio: " + competicion.getFechaInicio(), contentFont));
+        document.add(new Paragraph("Fecha de fin: " + competicion.getFechaFin(), contentFont));
+
+        document.add(Chunk.NEWLINE);
+
+        document.add(new Paragraph("Precio de la inscripción: " + carrera.getPrecio(), contentFont));
+        document.add(new Paragraph("Categorías de edad de la carrera: " + carrera.getCategoriasEdadString(), contentFont));
+        document.add(new Paragraph("Categoria de sexo de la carrera: " + carrera.getCategoriaSexo(), contentFont));
+
+        document.add(Chunk.NEWLINE);
+
+        document.add(new Paragraph("Nombre del participante: " + participante.getNombre(), contentFont));
+        document.add(new Paragraph("DNI del participante: " + dni, contentFont));
+        document.add(new Paragraph("Dorsal asignado: " + dorsal, contentFont));
+        document.add(new Paragraph("Fecha de emisión: " + java.time.LocalDate.now(), contentFont));
+
+        document.add(Chunk.NEWLINE);
+        document.add(Chunk.NEWLINE);
+
+        try {
+            Image qr = Image.getInstance("src/main/resources/static/img/qr.png");
+            qr.scaleToFit(120, 120);
+            qr.setAlignment(Image.ALIGN_LEFT);
+            document.add(qr);
+        } catch (Exception e) {
+            logger.error("Error al cargar la imagen del QR: {}", e.getMessage());
+            document.add(new Paragraph("QR no disponible"));
+        }
+
+        document.close();
+        return baos.toByteArray();
     }
 }

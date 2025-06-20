@@ -1,4 +1,4 @@
-package es.uji.ei1027.project.controller;
+package es.uji.ei1027.project.service;
 
 import es.uji.ei1027.project.dao.*;
 import es.uji.ei1027.project.model.Participante;

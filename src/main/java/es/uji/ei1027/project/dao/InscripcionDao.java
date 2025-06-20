@@ -26,8 +26,8 @@ public class InscripcionDao {
 
     public void addInscripcion(Inscripcion inscripcion) {
         try {
-            jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante, codCategoriaEdad, sexoParticipante ,dorsal) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCodCategoriaEdad(), inscripcion.getSexoParticipante() , inscripcion.getDorsal());
+            jdbcTemplate.update("INSERT INTO inscripcion (cod, tiempometa, codCarrera, dniParticipante,dorsal) VALUES (?, ?, ?, ?, ?)",
+                    inscripcion.getCod(), null, inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getDorsal());
 
         } catch (Exception e) {
             throw new ProjectException("Error al crear inscripción", "Error");
@@ -44,8 +44,8 @@ public class InscripcionDao {
 
 
     public void updateInscripcion(Inscripcion inscripcion) {
-        jdbcTemplate.update("UPDATE inscripcion SET tiempometa=?, codCarrera=?, dniParticipante=?, codCategoriaEdad=?, sexoParticipante=?,dorsal=? WHERE cod=?",
-                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(), inscripcion.getCodCategoriaEdad(), inscripcion.getSexoParticipante(),inscripcion.getDorsal(), inscripcion.getCod());
+        jdbcTemplate.update("UPDATE inscripcion SET tiempometa=?, codCarrera=?, dniParticipante=?,dorsal=? WHERE cod=?",
+                inscripcion.getTiempometa(), inscripcion.getCodCarrera(), inscripcion.getDniParticipante(),inscripcion.getDorsal(), inscripcion.getCod());
     }
 
 
@@ -70,6 +70,18 @@ public class InscripcionDao {
     public void deleteByCarreraAndParticipante(String codCarrera, String dniParticipante) {
         jdbcTemplate.update("DELETE FROM inscripcion WHERE codCarrera = ? AND dniParticipante = ?",
                 codCarrera, dniParticipante);
+    }
+
+    public Inscripcion getInscripcionByDniAndDorsal(String dniParticipante, String dorsal) {
+        try {
+            return jdbcTemplate.queryForObject(
+                    "SELECT * FROM Inscripcion WHERE dniParticipante = ? AND dorsal = ?",
+                    new InscripcionRowMapper(),
+                    dniParticipante, dorsal
+            );
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
 
