@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -105,17 +106,30 @@ public class AsignanController {
 
     @RequestMapping("/voluntarios/{codPuntoControl}")
     public String listVoluntariosPorPuntoControl(@PathVariable String codPuntoControl, Model model) {
-        List<Asignan> voluntarios = asignanDao.getVoluntariosByPuntoControl(codPuntoControl);
+        List<Asignan> asignaciones = asignanDao.getVoluntariosByPuntoControl(codPuntoControl);
+        List<Voluntario> voluntarios = new ArrayList<>();
+        for (Asignan asignacion : asignaciones) {
+            Voluntario v = voluntarioDao.getVoluntario(asignacion.getDniVoluntario());
+            if (v != null) {
+                voluntarios.add(v);
+            }
+        }
         model.addAttribute("voluntarios", voluntarios);
+
+
         PuntoControl puntoControl = puntoControlDao.getPuntoControl(codPuntoControl);
         String codCarrera = puntoControl.getCodCarrera();
         String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+
+        model.addAttribute("voluntarios", voluntarios);
+        model.addAttribute("codPuntoControl", codPuntoControl);
         model.addAttribute("localizacion", puntoControl.getLocalizacion());
-        model.addAttribute("codCarrera", puntoControl.getCodCarrera());
+        model.addAttribute("codCarrera", codCarrera);
         model.addAttribute("codCompeticion", codCompeticion);
 
         return "asignan/voluntarios";
     }
+
 
     @RequestMapping("/porCarrera/{codCarrera}")
     public String listPuntosPorCarrera(@PathVariable String codCarrera,

@@ -13,11 +13,6 @@
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
     <script>
-        function confirmarEliminar(event) {
-            if (!confirm('¿Está seguro de que quiere eliminar esta carrera?')) {
-                event.preventDefault();
-            }
-        }
 
         $(document).ready(function () {
             $('#tablaCarreras').DataTable({
@@ -80,7 +75,13 @@
                 <td th:text="${carrera.getCategoriasEdadString}"></td>
                 <td th:text="${carrera.precio}"></td>
                 <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
-                <td><a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}" onclick="confirmarEliminar(event)">Borrar</a></td>
+                <td>
+                <a href="@{/carrera/delete/{cod}(cod=${carrera.cod})}"
+                   onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')"
+                   class="btn btn-danger">
+                    Eliminar
+                </a>
+                </td>
                 <td>
                     <a class="btn btn-primary"
                        th:href="@{/puntoControl/porCarrera/{cod}(

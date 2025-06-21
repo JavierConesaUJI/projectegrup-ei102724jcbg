@@ -16,12 +16,6 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 
   <script>
-    function confirmarEliminar(event) {
-      if (!confirm('¿Está seguro de que quiere eliminar esta aportación?')) {
-        event.preventDefault();
-      }
-    }
-
     // Inicializar DataTable
     $(document).ready(function () {
       $('#tablaCompeticiones').DataTable({
@@ -68,7 +62,7 @@
       <tbody>
       <tr th:each="sponsor : ${sponsors}">
         <td th:text="${sponsor.nombre}"></td>
-        <td><a class="btn btn-danger" th:href="@{/aportacion/delete/{codCompeticion}/{codSponsor}(codCompeticion=${competicion.cod}, codSponsor=${sponsor.cod})}" onclick="confirmarEliminar(event)">Borrar</a></td>      </tr>
+        <td><a class="btn btn-danger" th:href="@{/aportacion/delete/{codCompeticion}/{codSponsor}(codCompeticion=${competicion.cod}, codSponsor=${sponsor.cod})}" onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a></td>      </tr>
 
       </tbody>
     </table>

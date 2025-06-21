@@ -8,28 +8,6 @@ body{
     background-size: cover;
 }
 
-header img {
-    height: 100px;
-    margin-left: 50px;
-    margin-top: 10px;
-}
-
-.header{
-    background-color: #abb9c546;
-    padding: 20px;
-}
-
-.logo {
-    align-items: center;
-    margin-left: 20px;
-}
-
-.logo img{
-    height: 100px;
-    object-fit: cover;
-    width: 350px;
-}
-
 .contenido {
     display: flex;
     justify-content: space-between;
@@ -38,7 +16,7 @@ header img {
     padding-top: 70px;
 }
 
-.accesos {
+.accesos-promotor {
     width: 30%;
     display: flex;
     justify-content: center;

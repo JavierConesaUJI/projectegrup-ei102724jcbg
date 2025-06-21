@@ -15,12 +15,6 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 
   <script>
-    function confirmarEliminar(event) {
-      if (!confirm('¿Está seguro de que quiere eliminar esta asignación?')) {
-        event.preventDefault();
-      }
-    }
-
     // Inicializar DataTable
     $(document).ready(function () {
       $('#tablaAsignan').DataTable({
@@ -61,15 +55,20 @@
 <table id="tablaAsignan" class="table table-striped">
   <thead>
   <tr>
-    <th>DNI Voluntario</th>
+    <th>Nombre Voluntario</th>
     <th></th>
   </tr>
   </thead>
   <tbody>
-  <tr th:each="asignan : ${voluntarios}">
-    <td th:text="${asignan.dniVoluntario}"></td>
-    <td><a class="btn btn-danger" th:href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${asignan.dniVoluntario}, codPuntoControl=${codPuntoControl})}"
-           onclick="confirmarEliminar(event)">Eliminar</a></td>
+  <tr th:each="voluntario : ${voluntarios}">
+    <td th:text="${voluntario.nombre} + ' ' + ${voluntario.apellido}"></td>
+    <td>
+      <a href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${voluntario.dni}, codPuntoControl=${codPuntoControl})}"
+         onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')"
+         class="btn btn-danger">
+        Eliminar
+      </a>
+    </td>
   </tr>
   </tbody>
 </table>

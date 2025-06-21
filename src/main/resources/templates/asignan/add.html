@@ -37,15 +37,15 @@
 
     <form th:action="@{/asignan/add}" th:object="${asignan}" method="post">
 
-  <table>
+  <table >
     <tr>
-      <td><label>DNI Voluntario:</label></td>
+      <td><label>Voluntario:</label></td>
       <td>
         <select th:field="*{dniVoluntario}" class="form-control" required>
-          <option value="" disabled selected>Selecciona un DNI</option>
+          <option value="" disabled selected>Selecciona un voluntario</option>
           <option th:each="vol : ${voluntarios}"
                   th:value="${vol.dni}"
-                  th:text="${vol.dni}">DNI</option>
+                  th:text="${vol.nombre + ' ' + vol.apellido}">Nombre</option>
         </select>
       </td>
     </tr>

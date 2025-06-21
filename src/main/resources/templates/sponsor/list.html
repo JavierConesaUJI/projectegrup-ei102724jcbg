@@ -14,12 +14,6 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 
   <script>
-    function confirmarEliminar(event) {
-      if (!confirm('¿Está seguro de que quiere eliminar este sponsor?')) { // Changed message to "sponsor"
-        event.preventDefault();
-      }
-    }
-
     // Initialize DataTable for the sponsors table
     $(document).ready(function () {
       $('#tablaSponsors').DataTable({
@@ -73,7 +67,7 @@
         <td th:text="${sponsor.nombre}"></td>
         <td><a class="btn btn-warning" th:href="@{/sponsor/update/{cod}(cod=${sponsor.cod})}">Editar</a>
         </td>
-        <td><a class="btn btn-danger" th:href="@{/sponsor/delete/{cod}(cod=${sponsor.cod})}" onclick="confirmarEliminar(event)">Borrar</a>
+        <td><a class="btn btn-danger" th:href="@{/sponsor/delete/{cod}(cod=${sponsor.cod})}" onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
         </td>
       </tr>
       </tbody>
