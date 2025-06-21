@@ -20,6 +20,7 @@ import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -38,20 +39,84 @@ public class CompeticionController {
     public void setSponsorDao(SponsorDao sponsorDao) {this.sponsorDao = sponsorDao;}
 
     @RequestMapping("/list")
-    public String listCompeticiones(Model model) {
-        model.addAttribute("competicion", competicionDao.getCompeticion());
+    public String listCompeticiones(Model model,
+                                    @RequestParam(required = false) String nombre,
+                                    @RequestParam(required = false) String orden) {
+        List<Competicion> lista = competicionDao.getCompeticion();
+
+        if (nombre != null && !nombre.isEmpty()) {
+            lista = lista.stream()
+                    .filter(c -> c.getNombre().toLowerCase().contains(nombre.toLowerCase()))
+                    .toList();
+        }
+
+        if (orden != null) {
+            switch (orden) {
+                case "nombre_asc" -> lista = lista.stream()
+                        .sorted(Comparator.comparing(Competicion::getNombre))
+                        .toList();
+                case "nombre_desc" -> lista = lista.stream()
+                        .sorted(Comparator.comparing(Competicion::getNombre).reversed())
+                        .toList();
+                case "fecha_asc" -> lista = lista.stream()
+                        .sorted(Comparator.comparing(Competicion::getFechaInicio))
+                        .toList();
+                case "fecha_desc" -> lista = lista.stream()
+                        .sorted(Comparator.comparing(Competicion::getFechaInicio).reversed())
+                        .toList();
+            }
+        }
+
+        model.addAttribute("competicion", lista);
+        model.addAttribute("nombreBuscado", nombre);
+        model.addAttribute("orden", orden);
+
         return "competicion/list";
     }
 
-    @RequestMapping("/viewersList")
-    public String listarCompeticiones(Model model, @RequestParam(value = "returnUrl", required = false) String returnUrl, HttpSession session) {
-        model.addAttribute("competicion", competicionDao.getCompeticion());
 
+    @RequestMapping("/viewersList")
+    public String listarCompeticionesFiltradas(
+            Model model,
+            @RequestParam(value = "nombre", required = false) String nombre,
+            @RequestParam(value = "orden", required = false) String orden,
+            @RequestParam(value = "returnUrl", required = false) String returnUrl,
+            HttpSession session) {
+
+        List<Competicion> lista = competicionDao.getCompeticion();
+
+        // Filtrado por nombre
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            String nombreLower = nombre.toLowerCase();
+            lista.removeIf(c -> c.getNombre() == null || !c.getNombre().toLowerCase().contains(nombreLower));
+        }
+
+        // Ordenación
+        if (orden != null) {
+            switch (orden) {
+                case "nombre_asc":
+                    lista.sort(Comparator.comparing(Competicion::getNombre, Comparator.nullsLast(String::compareToIgnoreCase)));
+                    break;
+                case "nombre_desc":
+                    lista.sort(Comparator.comparing(Competicion::getNombre, Comparator.nullsLast(String::compareToIgnoreCase)).reversed());
+                    break;
+                case "fecha_asc":
+                    lista.sort(Comparator.comparing(Competicion::getFechaInicio, Comparator.nullsLast(LocalDate::compareTo)));
+                    break;
+                case "fecha_desc":
+                    lista.sort(Comparator.comparing(Competicion::getFechaInicio, Comparator.nullsLast(LocalDate::compareTo)).reversed());
+                    break;
+            }
+        }
 
         session.setAttribute("returnUrl", returnUrl != null ? returnUrl : "/participante/index");
 
+        model.addAttribute("competicion", lista);
+        model.addAttribute("nombreBuscado", nombre);
+        model.addAttribute("orden", orden);
         return "competicion/viewersList";
     }
+
 
     @RequestMapping(value="/add")
     public String addCompeticiones(Model model, HttpSession session) {
