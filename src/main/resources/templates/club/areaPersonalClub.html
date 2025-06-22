@@ -39,10 +39,6 @@
         <h1>Mi Club</h1>
         <br>
 
-        <div th:if="${participante != null}">
-            <p>Hola, <span th:text="${participante.nombre}"></span>.</p>
-        </div>
-
         <div th:if="${message}">
             <p class="alert alert-info" th:text="${message}"></p>
             <a th:if="${message.contains('no estás asociado')}" th:href="@{/club/list}" class="btn btn-primary mt-3">Ver lista de Clubs</a>
@@ -59,18 +55,6 @@
                 <tr>
                     <th>CIF</th>
                     <td><span th:text="${club.cif}"></span></td>
-                </tr>
-                <tr>
-                    <th>Dirección</th>
-                    <td><span th:text="${club.direccion}"></span></td>
-                </tr>
-                <tr>
-                    <th>Teléfono</th>
-                    <td><span th:text="${club.telefono}"></span></td>
-                </tr>
-                <tr>
-                    <th>Email</th>
-                    <td><span th:text="${club.email}"></span></td>
                 </tr>
                 </tbody>
             </table>

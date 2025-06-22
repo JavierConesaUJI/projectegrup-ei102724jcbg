@@ -12,6 +12,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/club")
 public class ClubController {
@@ -55,10 +57,14 @@ public class ClubController {
 
         // --- Lógica para mostrar la información del club ---
         if (participante.getClubCif() != null && !participante.getClubCif().isEmpty()) {
-            // Si el participante tiene un CIF de club, intentar obtener el club
             Club club = clubDao.getClub(participante.getClubCif());
             if (club != null) {
-                model.addAttribute("club", club); // Añade el objeto Club si se encuentra
+                model.addAttribute("club", club);
+                String nombrePromotor = clubDao.getNombrePromotor(club.getDniPromotor());
+                List<Participante> miembros = participanteDao.getParticipantesByClub(club.getCif());
+
+                model.addAttribute("nombrePromotor", nombrePromotor);
+                model.addAttribute("miembros", miembros);
             } else {
                 // El participante tiene un CIF de club, pero el club no existe en la BD
                 model.addAttribute("message", "Hubo un error al cargar la información de tu club. El club podría no existir.");
