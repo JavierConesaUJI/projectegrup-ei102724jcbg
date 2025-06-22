@@ -35,22 +35,59 @@
     </div>
   </div>
 </header>
-<section class="contenido">
-  <div class="accesos-promotor">
-    <div class="links">
-      <ul style="list-style-type: none;">
-        <li><a href="../voluntario/list"><i class="fas fa-user-tie"></i>Voluntarios</a></li>
-        <li><a href="../sponsor/list"><i class="fas fa-handshake"></i>Sponsors</a></li>
-        <li><a href="../competicion/list"><i class="fas fa-trophy"></i>Mis Competiciones</a></li>
-      </ul>
-    </div>
-    <div class="volver">
-      <a class="btn btn-info" href="/"><i class="fas fa-arrow-left"></i>Volver</a>
-      <a class="btn btn-info" href="/promotor/areaPersonal"><i class="fas fa-user-circle"></i>Área personal</a>
-    </div>
+<section class="container mt-5">
+  <div th:if="${session.promotor != null}">
+    <h2 class="text-center mb-5">¡Bienvenido, <span th:text="${session.promotor.getNombre()}"></span>!</h2>
   </div>
-  <div class="imagen">
-    <img src="/img/promotor-img.jpg" alt="img">
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <a th:href="@{/voluntario/list}" class="text-decoration-none text-dark">
+        <div class="card h-100 shadow">
+          <div class="card-body">
+            <i class="fas fa-user-tie fa-3x mb-3 text-primary"></i>
+            <h5 class="card-title">Voluntarios</h5>
+            <p class="card-text">Consulta y asigna voluntarios.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <a th:href="@{/sponsor/list}" class="text-decoration-none text-dark">
+        <div class="card h-100 shadow">
+          <div class="card-body">
+            <i class="fas fa-handshake fa-3x mb-3 text-success"></i>
+            <h5 class="card-title">Sponsors</h5>
+            <p class="card-text">Consulta y asigna sponsors.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <a th:href="@{/competicion/list}" class="text-decoration-none text-dark">
+        <div class="card h-100 shadow">
+          <div class="card-body">
+            <i class="fas fa-trophy fa-3x mb-3 text-danger"></i>
+            <h5 class="card-title">Mis Competiciones</h5>
+            <p class="card-text">Gestiona tus competiciones.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <a href="/promotor/areaPersonal" class="text-decoration-none text-dark">
+        <div class="card h-100 shadow">
+          <div class="card-body">
+            <i class="fas fa-user-circle fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Área personal</h5>
+            <p class="card-text">Consulta tu información.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
   </div>
 </section>
 </body>
