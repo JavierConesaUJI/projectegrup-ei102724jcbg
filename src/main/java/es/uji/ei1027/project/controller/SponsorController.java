@@ -8,7 +8,10 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/sponsor")
@@ -22,10 +25,33 @@ public class SponsorController {
     }
 
     @RequestMapping("/list")
-    public String listSponsors(Model model) {
-        model.addAttribute("sponsors", sponsorDao.getSponsors());
+    public String listSponsors(@RequestParam(required = false) String nombre,
+                               @RequestParam(required = false) String orden,
+                               Model model) {
+
+        List<Sponsor> sponsors = sponsorDao.getSponsors();
+
+        // Filtrado por nombre
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            String nombreLower = nombre.toLowerCase();
+            sponsors = sponsors.stream()
+                    .filter(s -> s.getNombre() != null && s.getNombre().toLowerCase().contains(nombreLower))
+                    .collect(Collectors.toList());
+        }
+
+        // Ordenar por nombre
+        if ("asc".equalsIgnoreCase(orden)) {
+            sponsors.sort(Comparator.comparing(Sponsor::getNombre, String.CASE_INSENSITIVE_ORDER));
+        } else if ("desc".equalsIgnoreCase(orden)) {
+            sponsors.sort(Comparator.comparing(Sponsor::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+        }
+
+        model.addAttribute("sponsors", sponsors);
+        model.addAttribute("nombre", nombre);
+        model.addAttribute("orden", orden);
         return "sponsor/list";
     }
+
 
     @RequestMapping(value="/add")
     public String addSponsor(Model model) {

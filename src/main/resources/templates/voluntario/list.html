@@ -50,7 +50,21 @@
 <section class="hero">
     <div class="competiciones">
         <h1>Lista de voluntarios</h1>
-        <table id="tablaVoluntarios" class="table table-striped">
+
+        <!-- Buscador y ordenación -->
+        <form class="form-inline mb-3" method="get" th:action="@{/voluntario/list}">
+            <input type="text" class="form-control mr-2" name="nombre" placeholder="Buscar por nombre"
+                   th:value="${nombre}">
+            <select class="form-control mr-2" name="orden">
+                <option value="">Sin orden</option>
+                <option value="asc" th:selected="${orden == 'asc'}">Nombre A-Z</option>
+                <option value="desc" th:selected="${orden == 'desc'}">Nombre Z-A</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a class="btn btn-secondary ml-2" th:href="@{/voluntario/list}">Limpiar</a>
+        </form>
+
+        <table class="table table-striped">
             <thead>
             <tr>
                 <th>Dni</th>
@@ -69,17 +83,21 @@
                 <td th:text="${voluntario.apellido}"></td>
                 <td th:text="${voluntario.email}"></td>
                 <td th:text="${voluntario.disponibilidad}"></td>
-                <td><a class="btn btn-warning" th:href="@{/voluntario/update/{dni}(dni=${voluntario.dni})}">Editar</a>
+                <td>
+                    <a class="btn btn-warning" th:href="@{/voluntario/update/{dni}(dni=${voluntario.dni})}">Editar</a>
                 </td>
-                <td><a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}" onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
+                <td>
+                    <a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}"
+                       onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
                 </td>
             </tr>
             </tbody>
         </table>
-        <a class="btn btn-success" href="add">Añadir voluntario</a>
-        <br><br>
+
+        <a class="btn btn-success" href="add">Añadir voluntario</a><br><br>
         <a class="btn btn-info" href="../promotor/index">Volver</a>
     </div>
 </section>
+
 </body>
 </html>

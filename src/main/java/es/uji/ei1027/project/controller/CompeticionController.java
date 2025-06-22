@@ -23,6 +23,7 @@ import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/competicion")
@@ -188,14 +189,37 @@ public class CompeticionController {
     }
 
     @RequestMapping("/sponsor/porCompeticion/{cod}")
-    public String verSponsorsPorCompeticion(@PathVariable String cod, Model model) {
+    public String verSponsorsPorCompeticion(
+            @PathVariable String cod,
+            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) String orden,
+            Model model) {
+
         Competicion competicion = competicionDao.getCompeticion(cod);
         List<Sponsor> sponsors = sponsorDao.getSponsorsByCompeticion(cod);
 
+        // Filtrar por nombre si se ha enviado parámetro
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            String nombreLower = nombre.toLowerCase();
+            sponsors = sponsors.stream()
+                    .filter(s -> s.getNombre() != null && s.getNombre().toLowerCase().contains(nombreLower))
+                    .collect(Collectors.toList());
+        }
+
+        // Ordenar por nombre si se ha enviado parámetro
+        if ("asc".equalsIgnoreCase(orden)) {
+            sponsors.sort(Comparator.comparing(Sponsor::getNombre, String.CASE_INSENSITIVE_ORDER));
+        } else if ("desc".equalsIgnoreCase(orden)) {
+            sponsors.sort(Comparator.comparing(Sponsor::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+        }
+
         model.addAttribute("competicion", competicion);
         model.addAttribute("sponsors", sponsors);
+        model.addAttribute("nombre", nombre);
+        model.addAttribute("orden", orden);
 
         return "sponsor/porCompeticion";
     }
+
 
 }

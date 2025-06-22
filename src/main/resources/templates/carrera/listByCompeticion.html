@@ -7,21 +7,6 @@
 
     <link rel="stylesheet" href="/css/style.css"/>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
-    <script>
-
-        $(document).ready(function () {
-            $('#tablaCarreras').DataTable({
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
-                }
-            });
-        });
-    </script>
 </head>
 <body>
 <header class="header">
@@ -46,11 +31,25 @@
         </div>
     </div>
 </header>
+
 <section class="hero">
     <div class="competiciones">
-
         <h1>Carreras de la competición <span th:text="${nombre}"></span></h1>
-        <table id="tablaCarreras" class="table table-striped">
+
+        <!-- Ordenar por distancia -->
+        <form method="get"
+              th:action="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}"
+              class="form-inline mb-3">
+            <label class="mr-2">Ordenar por distancia:</label>
+            <select name="orden" class="form-control mr-2">
+                <option value="">Sin orden</option>
+                <option value="asc">Menor a mayor</option>
+                <option value="desc">Mayor a menor</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Aplicar</button>
+        </form>
+
+        <table class="table table-striped">
             <thead>
             <tr>
                 <th>Distancia</th>
@@ -76,17 +75,15 @@
                 <td th:text="${carrera.precio}"></td>
                 <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
                 <td>
-                <a href="@{/carrera/delete/{cod}(cod=${carrera.cod})}"
-                   onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')"
-                   class="btn btn-danger">
-                    Eliminar
-                </a>
+                    <a th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}"
+                       onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')"
+                       class="btn btn-danger">
+                        Eliminar
+                    </a>
                 </td>
                 <td>
                     <a class="btn btn-primary"
-                       th:href="@{/puntoControl/porCarrera/{cod}(
-                            cod=${carrera.cod},
-                            codCompeticion=${codCompeticion})}">
+                       th:href="@{/puntoControl/porCarrera/{cod}(cod=${carrera.cod}, codCompeticion=${codCompeticion})}">
                         Ver Puntos de Control
                     </a>
                 </td>

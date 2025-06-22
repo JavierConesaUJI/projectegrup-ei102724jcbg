@@ -8,23 +8,6 @@
   <!-- Estilos -->
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
-
-  <!-- Scripts -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
-
-  <script>
-    // Inicializar DataTable
-    $(document).ready(function () {
-      $('#tablaCompeticiones').DataTable({
-        language: {
-          url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
-        }
-      });
-    });
-  </script>
 </head>
 <body>
 <header class="header">
@@ -37,22 +20,36 @@
         No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
       </p>
       <p th:unless="*{user == null}">
-                <span th:if="*{user.tipoUsuario == 'promotor'}">
-                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
-                </span>
+        <span th:if="*{user.tipoUsuario == 'promotor'}">
+          <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+        </span>
         <span th:if="*{user.tipoUsuario == 'participante'}">
-                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
-                </span>
+          <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+        </span>
         <span>Autenticado como <span th:text="*{user.username}"></span></span>
         <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
       </p>
     </div>
   </div>
 </header>
+
 <section class="hero">
   <div class="competiciones">
     <h1>Sponsors de la Competición: <span th:text="${competicion.nombre}"></span></h1>
-    <table id="tablaCompeticiones" class="table table-striped">
+
+    <!-- Buscador y orden -->
+    <form method="get" th:action="@{/sponsor/porCompeticion/{cod}(cod=${competicion.cod})}" class="form-inline mb-3">
+      <input type="text" name="nombre" placeholder="Buscar por nombre" class="form-control mr-2" th:value="${nombre}">
+      <select name="orden" class="form-control mr-2">
+        <option value="">Sin orden</option>
+        <option value="asc" th:selected="${orden == 'asc'}">Nombre A-Z</option>
+        <option value="desc" th:selected="${orden == 'desc'}">Nombre Z-A</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Buscar</button>
+      <a class="btn btn-secondary ml-2" th:href="@{/sponsor/porCompeticion/{cod}(cod=${competicion.cod})}">Limpiar</a>
+    </form>
+
+    <table class="table table-striped">
       <thead>
       <tr>
         <th>Nombre del Sponsor</th>
@@ -62,8 +59,12 @@
       <tbody>
       <tr th:each="sponsor : ${sponsors}">
         <td th:text="${sponsor.nombre}"></td>
-        <td><a class="btn btn-danger" th:href="@{/aportacion/delete/{codCompeticion}/{codSponsor}(codCompeticion=${competicion.cod}, codSponsor=${sponsor.cod})}" onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a></td>      </tr>
-
+        <td>
+          <a class="btn btn-danger"
+             th:href="@{/aportacion/delete/{codCompeticion}/{codSponsor}(codCompeticion=${competicion.cod}, codSponsor=${sponsor.cod})}"
+             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
+        </td>
+      </tr>
       </tbody>
     </table>
 

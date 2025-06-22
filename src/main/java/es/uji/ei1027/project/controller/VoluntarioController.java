@@ -9,6 +9,10 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Controller
 @RequestMapping("/voluntario")
 public class VoluntarioController {
@@ -21,10 +25,33 @@ public class VoluntarioController {
     }
 
     @RequestMapping("/list")
-    public String listVoluntarios(Model model) {
-        model.addAttribute("voluntarios", voluntarioDao.getVoluntarios());
+    public String listVoluntarios(@RequestParam(required = false) String nombre,
+                                  @RequestParam(required = false) String orden,
+                                  Model model) {
+
+        List<Voluntario> voluntarios = voluntarioDao.getVoluntarios();
+
+        // Filtrado por nombre (contiene, insensible a mayúsculas)
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            String nombreLower = nombre.toLowerCase();
+            voluntarios = voluntarios.stream()
+                    .filter(v -> v.getNombre() != null && v.getNombre().toLowerCase().contains(nombreLower))
+                    .collect(Collectors.toList());
+        }
+
+        // Ordenación por nombre
+        if ("asc".equalsIgnoreCase(orden)) {
+            voluntarios.sort(Comparator.comparing(Voluntario::getNombre, String.CASE_INSENSITIVE_ORDER));
+        } else if ("desc".equalsIgnoreCase(orden)) {
+            voluntarios.sort(Comparator.comparing(Voluntario::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+        }
+
+        model.addAttribute("voluntarios", voluntarios);
+        model.addAttribute("nombre", nombre);
+        model.addAttribute("orden", orden);
         return "voluntario/list";
     }
+
 
     @GetMapping("/add")
     public String addVoluntario(Model model) {

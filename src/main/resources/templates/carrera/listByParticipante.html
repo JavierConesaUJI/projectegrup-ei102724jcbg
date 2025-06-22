@@ -53,6 +53,14 @@
 
     <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
 
+    <!-- Botones de filtrado por distancia -->
+    <div class="mb-3">
+      <a class="btn btn-outline-primary btn-sm"
+         th:href="@{'/carrera/porParticipante/' + ${codParticipante} + '?orden=asc'}">Ordenar por Distancia ↑</a>
+      <a class="btn btn-outline-primary btn-sm"
+         th:href="@{'/carrera/porParticipante/' + ${codParticipante} + '?orden=desc'}">Ordenar por Distancia ↓</a>
+    </div>
+
     <table id="tablaCarrerasParticipante" class="table table-striped">
       <thead>
       <tr>
@@ -64,7 +72,6 @@
         <th>Categorías por Edad</th>
         <th>Precio</th>
         <th>Acción</th>
-
       </tr>
       </thead>
       <tbody>
@@ -78,9 +85,9 @@
         <td th:text="${carrera.precio}"></td>
         <td>
           <a class="btn btn-danger btn-sm"
-             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}} " onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Desinscribirse</a>
+             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}"
+             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Desinscribirse</a>
         </td>
-
       </tr>
       </tbody>
     </table>
@@ -90,5 +97,6 @@
     </div>
   </div>
 </section>
+
 </body>
 </html>
