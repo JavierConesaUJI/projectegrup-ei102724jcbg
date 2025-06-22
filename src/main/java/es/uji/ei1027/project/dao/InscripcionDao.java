@@ -84,5 +84,14 @@ public class InscripcionDao {
         }
     }
 
+    public List<Inscripcion> getInscripcionesPorCarrera(String codCarrera) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM inscripcion WHERE codCarrera = ?",
+                    new InscripcionRowMapper(), codCarrera);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
 
 }

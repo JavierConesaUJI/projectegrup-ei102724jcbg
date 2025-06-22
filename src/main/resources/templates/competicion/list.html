@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="/img/montanas.png">
 
-  <!-- Estilos -->
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
@@ -37,7 +36,6 @@
   <div class="competiciones container mt-4">
     <h1>Listado de Competiciones</h1>
 
-    <!-- Formulario de búsqueda y orden -->
     <form method="get" class="form-row mb-3" th:action="@{/competicion/list}">
       <div class="col">
         <input class="form-control" type="text" name="nombre" placeholder="Buscar por nombre" th:value="${nombreBuscado}" />
@@ -58,7 +56,6 @@
       </div>
     </form>
 
-    <!-- Tabla de competiciones -->
     <table class="table table-striped" id="tablaCompeticiones">
       <thead>
       <tr>
