@@ -8,9 +8,6 @@
     <!-- Estilos -->
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
-
-
 </head>
 <body>
 <header class="header">
@@ -37,37 +34,40 @@
 </header>
 <section class="hero">
     <div class="competiciones">
-<h1>Puntos de control de la carrera  <span th:text="${nombre}"></span></h1>
+        <h1>Puntos de control de la carrera <span th:text="${nombre}"></span></h1>
 
+        <!-- 🔍 Formulario de búsqueda por localización -->
+        <form method="get" th:action="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera})}" class="form-inline mb-3">
+            <input type="hidden" name="codCompeticion" th:value="${codCompeticion}" />
+            <label for="localizacion" class="mr-2">Buscar por localización:</label>
+            <input type="text" id="localizacion" name="localizacion" class="form-control mr-2" th:value="${localizacion}" placeholder="Ej. avituallamiento">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
 
-<table id="tablaPuntos" class="table table-striped">
-    <thead>
-    <tr>
-        <th>Localización</th>
-        <th>Editar</th>
-        <th>Borrar</th>
-        <th>Asignar</th>
-        <th>Voluntarios</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="punto : ${puntosControl}">
-        <td th:text="${punto.localizacion}"></td>
-        <td><a class="btn btn-warning" th:href="@{/puntoControl/update/{cod}(cod=${punto.cod})}">Editar</a></td>
-        <td><a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a></td>
-        <td><a class="btn btn-info" th:href="@{/asignan/add(codPuntoControl=${punto.cod})}">Asignar voluntario</a></td>
-        <td><a class="btn btn-info" th:href="@{/asignan/voluntarios/{cod}(cod=${punto.cod})}">Ver voluntarios</a></td>
-    </tr>
-    </tbody>
-</table>
-<a class="btn btn-success" th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">Añadir nuevo punto de control</a>
-<a class="btn btn-info"
-   th:href="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}">
-    Volver
-</a>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Localización</th>
+                <th>Editar</th>
+                <th>Borrar</th>
+                <th>Asignar</th>
+                <th>Voluntarios</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="punto : ${puntosControl}">
+                <td th:text="${punto.localizacion}"></td>
+                <td><a class="btn btn-warning" th:href="@{/puntoControl/update/{cod}(cod=${punto.cod})}">Editar</a></td>
+                <td><a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a></td>
+                <td><a class="btn btn-info" th:href="@{/asignan/add(codPuntoControl=${punto.cod})}">Asignar voluntario</a></td>
+                <td><a class="btn btn-info" th:href="@{/asignan/voluntarios/{cod}(cod=${punto.cod})}">Ver voluntarios</a></td>
+            </tr>
+            </tbody>
+        </table>
 
+        <a class="btn btn-success" th:href="@{/puntoControl/add(codCarrera=${codCarrera})}">Añadir nuevo punto de control</a>
+        <a class="btn btn-info" th:href="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}">Volver</a>
     </div>
 </section>
-
 </body>
 </html>

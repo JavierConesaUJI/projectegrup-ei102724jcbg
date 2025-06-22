@@ -5,24 +5,9 @@
   <title>Carreras del Participante</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="/img/montanas.png">
-
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
-
-  <script>
-    $(document).ready(function () {
-      $('#tablaCarrerasParticipante').DataTable({
-        language: {
-          url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
-        }
-      });
-    });
-  </script>
 </head>
 <body>
 <header class="header">
@@ -35,32 +20,50 @@
         No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
       </p>
       <p th:unless="*{user == null}">
-                <span th:if="*{user.tipoUsuario == 'promotor'}">
-                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
-                </span>
+        <span th:if="*{user.tipoUsuario == 'promotor'}">
+          <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+        </span>
         <span th:if="*{user.tipoUsuario == 'participante'}">
-                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
-                </span>
+          <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+        </span>
         <span>Autenticado como <span th:text="*{user.username}"></span></span>
         <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
       </p>
     </div>
   </div>
 </header>
+
 <section class="hero">
-  <div class="competiciones">
+  <div class="competiciones container mt-4">
     <h2 class="mb-4">Carreras en las que estás inscrito:</h2>
 
     <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
 
-    <!-- Botones de filtrado por distancia -->
-    <div class="mb-3">
-      <a class="btn btn-outline-primary btn-sm"
-         th:href="@{'/carrera/porParticipante/' + ${codParticipante} + '?orden=asc'}">Ordenar por Distancia ↑</a>
-      <a class="btn btn-outline-primary btn-sm"
-         th:href="@{'/carrera/porParticipante/' + ${codParticipante} + '?orden=desc'}">Ordenar por Distancia ↓</a>
-    </div>
+    <!-- Filtros de ordenación y por sexo -->
+    <form method="get" class="form-inline mb-4" th:action="@{'/carrera/porParticipante/' + ${codParticipante}}">
+      <!-- Botones de orden por distancia -->
+      <div class="form-group mr-3">
+        <label class="mr-2">Ordenar por:</label>
+        <input type="hidden" name="sexo" th:value="${sexo}" />
+        <button type="submit" name="orden" value="asc" class="btn btn-primary mr-2">Distancia ↑</button>
+        <button type="submit" name="orden" value="desc" class="btn btn-primary">Distancia ↓</button>
+      </div>
 
+
+      <!-- Select para sexo -->
+      <div class="form-group ml-4">
+        <label for="sexo" class="mr-2">Filtrar por sexo:</label>
+        <select id="sexo" name="sexo" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
+          <option value="" th:selected="${sexo == null}">Todos</option>
+          <option value="masculino" th:selected="${sexo == 'masculino'}">Masculino</option>
+          <option value="femenino" th:selected="${sexo == 'femenino'}">Femenino</option>
+          <option value="mixto" th:selected="${sexo == 'mixto'}">Mixto</option>
+        </select>
+      </div>
+    </form>
+
+
+    <!-- Tabla de carreras -->
     <table id="tablaCarrerasParticipante" class="table table-striped">
       <thead>
       <tr>
@@ -86,7 +89,9 @@
         <td>
           <a class="btn btn-danger btn-sm"
              th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}"
-             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Desinscribirse</a>
+             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">
+            Desinscribirse
+          </a>
         </td>
       </tr>
       </tbody>

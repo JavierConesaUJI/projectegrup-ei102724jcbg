@@ -18,12 +18,12 @@
         No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
       </p>
       <p th:unless="*{user == null}">
-                <span th:if="*{user.tipoUsuario == 'promotor'}">
-                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
-                </span>
+        <span th:if="*{user.tipoUsuario == 'promotor'}">
+          <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+        </span>
         <span th:if="*{user.tipoUsuario == 'participante'}">
-                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
-                </span>
+          <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+        </span>
         <span>Autenticado como <span th:text="*{user.username}"></span></span>
         <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
       </p>
@@ -34,6 +34,14 @@
 <section class="hero">
   <div class="competiciones container mt-4">
     <h1>Clasificación Final: <span th:text="${carrera.inicio}"></span></h1>
+
+    <!-- 🔍 Formulario de búsqueda por nombre -->
+    <form method="get" th:action="@{/carrera/{codCarrera}/clasificacion(codCarrera=${carrera.cod})}" class="form-inline mb-3">
+      <input type="hidden" name="orden" th:value="${orden}" />
+      <label for="nombre" class="mr-2">Buscar por participante:</label>
+      <input type="text" id="nombre" name="nombre" class="form-control mr-2" th:value="${nombre}" placeholder="Nombre o apellido">
+      <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
 
     <a class="btn btn-success my-3" th:href="@{/carrera/{cod}/add-tiempo-final(cod=${carrera.cod})}">
       Añadir Tiempo Final
@@ -51,9 +59,7 @@
       <tbody>
       <tr th:each="insc, iterStat : ${clasificacion}">
         <td th:text="${insc.tiempometa != null ? iterStat.count : '-'}"></td>
-
         <td th:text="${nombresParticipantes[insc.dniParticipante]}"></td>
-
         <td th:text="${insc.tiempometa != null ? #temporals.format(insc.tiempometa, 'HH:mm:ss') : 'Pendiente'}"></td>
 
         <td class="text-center">
@@ -80,8 +86,8 @@
             Puntos de control
           </a>
         </td>
-
       </tr>
+
       <tr th:if="${#lists.isEmpty(clasificacion)}">
         <td colspan="6" class="text-center text-muted">No hay participantes inscritos en esta carrera.</td>
       </tr>

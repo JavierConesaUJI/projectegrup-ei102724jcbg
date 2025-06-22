@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/puntoControl")
@@ -105,13 +106,25 @@ public class PuntoControlController {
     public String listPuntosPorCarrera(
             @PathVariable String codCarrera,
             @RequestParam("codCompeticion") String codCompeticion,
+            @RequestParam(name = "localizacion", required = false) String localizacion,
             Model model) {
+
+        List<PuntoControl> puntos = puntoControlDao.getPuntosPorCarrera(codCarrera);
+
+        if (localizacion != null && !localizacion.trim().isEmpty()) {
+            puntos = puntos.stream()
+                    .filter(p -> p.getLocalizacion().toLowerCase().contains(localizacion.toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
         model.addAttribute("codCarrera", codCarrera);
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("nombre", carreraDao.getCarrera(codCarrera).getInicio());
-        model.addAttribute("puntosControl", puntoControlDao.getPuntosPorCarrera(codCarrera));
+        model.addAttribute("puntosControl", puntos);
+        model.addAttribute("localizacion", localizacion); // mantener valor en el input
         return "puntoControl/listByCarrera";
     }
+
 
 
     @RequestMapping("/competicion/{codCompeticion}/list")

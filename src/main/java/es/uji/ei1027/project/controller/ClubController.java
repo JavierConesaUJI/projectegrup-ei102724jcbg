@@ -13,6 +13,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/club")
@@ -32,10 +33,20 @@ public class ClubController {
     }
 
     @RequestMapping("/list")
-    public String listClubs(Model model) {
-        model.addAttribute("clubs", clubDao.getClubs());
+    public String listClubs(@RequestParam(required = false) String nombre, Model model) {
+        List<Club> clubs = clubDao.getClubs();
+
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            clubs = clubs.stream()
+                    .filter(c -> c.getNombre().toLowerCase().contains(nombre.toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        model.addAttribute("nombre", nombre);
+        model.addAttribute("clubs", clubs);
         return "club/list";
     }
+
 
     @RequestMapping("/areaPersonalClub")
     public String areaPersonalClub(Model model, HttpSession session) {

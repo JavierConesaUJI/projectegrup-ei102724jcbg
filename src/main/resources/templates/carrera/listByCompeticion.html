@@ -36,17 +36,48 @@
     <div class="competiciones">
         <h1>Carreras de la competición <span th:text="${nombre}"></span></h1>
 
-        <!-- Ordenar por distancia -->
+        <!-- 🔍 Filtro por nombre, sexo y categoría -->
         <form method="get"
               th:action="@{/carrera/porCompeticion/{codCompeticion}(codCompeticion=${codCompeticion})}"
-              class="form-inline mb-3">
-            <label class="mr-2">Ordenar por distancia:</label>
-            <select name="orden" class="form-control mr-2">
-                <option value="">Sin orden</option>
-                <option value="asc">Menor a mayor</option>
-                <option value="desc">Mayor a menor</option>
-            </select>
-            <button type="submit" class="btn btn-primary">Aplicar</button>
+              class="form-inline mb-3 flex-wrap">
+
+            <div class="form-group mr-3 mb-2">
+                <label for="nombre" class="mr-2">Nombre:</label>
+                <input type="text" name="nombre" id="nombre" class="form-control" th:value="${nombre}">
+            </div>
+
+            <div class="form-group mr-3 mb-2">
+                <label for="sexo" class="mr-2">Sexo:</label>
+                <select name="sexo" id="sexo" class="form-control">
+                    <option value="">Todos</option>
+                    <option value="Masculino" th:selected="${sexo == 'Masculino'}">Masculino</option>
+                    <option value="Femenino" th:selected="${sexo == 'Femenino'}">Femenino</option>
+                    <option value="Mixto" th:selected="${sexo == 'Mixto'}">Mixto</option>
+                </select>
+            </div>
+
+            <div class="form-group mr-3 mb-2">
+                <label for="categoria" class="mr-2">Categoría:</label>
+                <select name="categoria" id="categoria" class="form-control">
+                    <option value="">Todas</option>
+                    <option value="Sub 18" th:selected="${categoria == 'Sub 18'}">Sub 18 (0-17)</option>
+                    <option value="Junior" th:selected="${categoria == 'Junior'}">Junior (18-22)</option>
+                    <option value="Senior" th:selected="${categoria == 'Senior'}">Senior (23-39)</option>
+                    <option value="Veterano A" th:selected="${categoria == 'Veterano A'}">Veterano A (40-49)</option>
+                    <option value="Veterano B" th:selected="${categoria == 'Veterano B'}">Veterano B (50+)</option>
+                </select>
+            </div>
+
+            <div class="form-group mr-3 mb-2">
+                <label for="orden" class="mr-2">Orden distancia:</label>
+                <select name="orden" id="orden" class="form-control">
+                    <option value="">Sin orden</option>
+                    <option value="asc" th:selected="${orden == 'asc'}">Menor a mayor</option>
+                    <option value="desc" th:selected="${orden == 'desc'}">Mayor a menor</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary mb-2">Filtrar</button>
         </form>
 
         <table class="table table-striped">
