@@ -9,20 +9,6 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
-
-    <script>
-        // Inicializar DataTable para la tabla de voluntarios
-        $(document).ready(function () {
-            $('#tablaVoluntarios').DataTable({
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
-                }
-            });
-        });
-    </script>
 </head>
 <body>
 <header class="header">
@@ -51,7 +37,6 @@
     <div class="competiciones">
         <h1>Lista de voluntarios</h1>
 
-        <!-- Buscador y ordenación -->
         <form class="form-inline mb-3" method="get" th:action="@{/voluntario/list}">
             <input type="text" class="form-control mr-2" name="nombre" placeholder="Buscar por nombre"
                    th:value="${nombre}">
@@ -87,8 +72,7 @@
                     <a class="btn btn-warning" th:href="@{/voluntario/update/{dni}(dni=${voluntario.dni})}">Editar</a>
                 </td>
                 <td>
-                    <a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}"
-                       onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
+                    <a class="btn btn-danger" th:href="@{/voluntario/delete/{dni}(dni=${voluntario.dni})}">Borrar</a>
                 </td>
             </tr>
             </tbody>

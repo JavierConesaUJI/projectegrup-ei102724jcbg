@@ -75,11 +75,7 @@
                 <td th:text="${carrera.precio}"></td>
                 <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
                 <td>
-                    <a th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}"
-                       onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')"
-                       class="btn btn-danger">
-                        Eliminar
-                    </a>
+                    <a th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Eliminar</a>
                 </td>
                 <td>
                     <a class="btn btn-primary"

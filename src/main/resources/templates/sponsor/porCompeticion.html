@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="/img/montanas.png">
 
-  <!-- Estilos -->
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
 </head>
@@ -37,7 +36,6 @@
   <div class="competiciones">
     <h1>Sponsors de la Competición: <span th:text="${competicion.nombre}"></span></h1>
 
-    <!-- Buscador y orden -->
     <form method="get" th:action="@{/sponsor/porCompeticion/{cod}(cod=${competicion.cod})}" class="form-inline mb-3">
       <input type="text" name="nombre" placeholder="Buscar por nombre" class="form-control mr-2" th:value="${nombre}">
       <select name="orden" class="form-control mr-2">
@@ -61,8 +59,7 @@
         <td th:text="${sponsor.nombre}"></td>
         <td>
           <a class="btn btn-danger"
-             th:href="@{/aportacion/delete/{codCompeticion}/{codSponsor}(codCompeticion=${competicion.cod}, codSponsor=${sponsor.cod})}"
-             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
+             th:href="@{/aportacion/delete/{codCompeticion}/{codSponsor}(codCompeticion=${competicion.cod}, codSponsor=${sponsor.cod})}">Borrar</a>
         </td>
       </tr>
       </tbody>
