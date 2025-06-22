@@ -101,5 +101,20 @@ public class RegistroTiempoDao {
         }
     }
 
+    public List<RegistroTiempo> getRegistrosPorInscripcion(String codInscripcion) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM RegistroTiempo WHERE codInscripcion = ? ORDER BY tiempo ASC",
+                    new RegistroTiempoRowMapper(), codInscripcion);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+    public boolean existeRegistroParaInscripcionYPunto(String codInscripcion, String codPuntoControl) {
+        String sql = "SELECT COUNT(*) FROM RegistroTiempo WHERE codInscripcion = ? AND codPuntoControl = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{codInscripcion, codPuntoControl}, Integer.class);
+        return count != null && count > 0;
+    }
+
 
 }

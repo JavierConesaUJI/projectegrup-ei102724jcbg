@@ -2,6 +2,7 @@ package es.uji.ei1027.project.dao;
 
 import es.uji.ei1027.project.controller.ProjectException;
 import es.uji.ei1027.project.model.Inscripcion;
+import es.uji.ei1027.project.model.RegistroTiempo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,6 +88,42 @@ public class InscripcionDao {
     public List<Inscripcion> getInscripcionesPorCarrera(String codCarrera) {
         try {
             return jdbcTemplate.query("SELECT * FROM inscripcion WHERE codCarrera = ?",
+                    new InscripcionRowMapper(), codCarrera);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Inscripcion> getClasificacionPorCarrera(String codCarrera, String orden) {
+        String orderBy = "ASC";
+        if ("desc".equalsIgnoreCase(orden)) {
+            orderBy = "DESC";
+        }
+
+
+        String sql = "SELECT * FROM inscripcion " +
+                "WHERE codCarrera = ? AND tiempometa IS NOT NULL " +
+                "ORDER BY tiempometa " + orderBy;
+        try {
+            return jdbcTemplate.query(sql, new InscripcionRowMapper(), codCarrera);
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+    public Inscripcion getInscripcionPorParticipanteYCarrera(String dniParticipante, String codCarrera) {
+        try {
+            return jdbcTemplate.queryForObject("SELECT * FROM inscripcion WHERE dniParticipante = ? AND codCarrera = ?",
+                    new InscripcionRowMapper(), dniParticipante, codCarrera);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
+
+    public List<Inscripcion> getInscripcionesSinTiempo(String codCarrera) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM inscripcion WHERE codCarrera = ? AND tiempometa IS NULL",
                     new InscripcionRowMapper(), codCarrera);
         } catch (EmptyResultDataAccessException e) {
             return new ArrayList<>();

@@ -1,10 +1,10 @@
 package es.uji.ei1027.project.model;
 
-import java.sql.Time;
+import java.time.LocalTime;
 
 public class Inscripcion {
     private String cod;
-    private Time tiempometa;
+    private LocalTime tiempometa;
     private String codCarrera;
     private String dniParticipante;
     private String dorsal;
@@ -20,11 +20,10 @@ public class Inscripcion {
         this.cod = cod;
     }
 
-    public Time getTiempometa() {
+    public LocalTime getTiempometa() {
         return tiempometa;
     }
-
-    public void setTiempometa(Time tiempometa) {
+    public void setTiempometa(LocalTime tiempometa) {
         this.tiempometa = tiempometa;
     }
 

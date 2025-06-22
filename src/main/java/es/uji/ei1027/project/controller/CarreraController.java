@@ -1,8 +1,8 @@
 package es.uji.ei1027.project.controller;
-import es.uji.ei1027.project.dao.CarreraCategoriaEdadDao;
-import es.uji.ei1027.project.dao.CarreraDao;
-import es.uji.ei1027.project.dao.CategoriaEdadDao;
+import es.uji.ei1027.project.dao.*;
 import es.uji.ei1027.project.model.Competicion;
+import es.uji.ei1027.project.model.Inscripcion;
+import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.validator.CarreraValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,9 +12,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Carrera;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.UUID;
+import java.time.LocalTime;
+import java.util.*;
 
 
 @Controller
@@ -24,6 +23,12 @@ public class CarreraController {
     private CarreraDao carreraDao;
     private CategoriaEdadDao categoriaEdadDao;
     private CarreraCategoriaEdadDao carreraCategoriaEdadDao;
+
+    @Autowired
+    private InscripcionDao inscripcionDao;
+
+    @Autowired
+    private ParticipanteDao participanteDao;
     @Autowired
     public void setCarreraDao(CarreraDao carreraDao) {
         this.carreraDao=carreraDao;
@@ -160,7 +165,6 @@ public class CarreraController {
 
         List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
 
-        // ↕️ Ordenación por distancia
         if ("asc".equals(orden)) {
             carreras.sort((c1, c2) -> Double.compare(c1.getDistancia(), c2.getDistancia()));
         } else if ("desc".equals(orden)) {
@@ -221,4 +225,99 @@ public class CarreraController {
     }
 
 
+    @GetMapping("/{codCarrera}/clasificacion")
+    public String verClasificacion(
+            @PathVariable String codCarrera,
+            @RequestParam(required = false, defaultValue = "asc") String orden,
+            Model model) {
+
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
+        if (carrera == null) {
+            return "redirect:/competicion/list";
+        }
+
+        List<Inscripcion> clasificacion = inscripcionDao.getClasificacionPorCarrera(codCarrera, orden);
+
+        Map<String, String> nombresParticipantes = new HashMap<>();
+        for(Inscripcion inscripcion : clasificacion) {
+            Participante p = participanteDao.getParticipante(inscripcion.getDniParticipante());
+            if (p != null) {
+                nombresParticipantes.put(inscripcion.getDniParticipante(), p.getNombre() + " " + p.getApellido());
+            }
+        }
+
+        model.addAttribute("carrera", carrera);
+        model.addAttribute("clasificacion", clasificacion);
+        model.addAttribute("nombresParticipantes", nombresParticipantes);
+        model.addAttribute("orden", orden);
+
+        return "carrera/clasificacion";
+    }
+
+    @GetMapping("/{codCarrera}/add-tiempo-final")
+    public String addTiempoFinalForm(@PathVariable String codCarrera, Model model) {
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
+
+
+        List<Inscripcion> inscripcionesSinTiempo = inscripcionDao.getInscripcionesSinTiempo(codCarrera);
+
+        Map<String, String> nombresParticipantes = new HashMap<>();
+        for(Inscripcion i : inscripcionesSinTiempo) {
+            Participante p = participanteDao.getParticipante(i.getDniParticipante());
+            if (p != null) {
+                nombresParticipantes.put(i.getCod(), p.getNombre() + " " + p.getApellido());
+            }
+        }
+
+        model.addAttribute("inscripcion", new Inscripcion());
+        model.addAttribute("carrera", carrera);
+        model.addAttribute("inscripcionesSinTiempo", inscripcionesSinTiempo);
+        model.addAttribute("nombresParticipantes", nombresParticipantes);
+
+        return "carrera/add_tiempo_final";
+    }
+
+
+    @PostMapping("/add-tiempo-final")
+    public String processAddTiempoFinal(
+            @RequestParam String codInscripcion,
+            @RequestParam String tiempometa,
+            @RequestParam String codCarrera) {
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
+        if (inscripcion != null) {
+            LocalTime tiempoFinal = LocalTime.parse(tiempometa);
+            inscripcion.setTiempometa(tiempoFinal);
+            inscripcionDao.updateInscripcion(inscripcion);
+        }
+
+        return "redirect:/carrera/" + codCarrera + "/clasificacion";
+    }
+
+    @GetMapping("/inscripcion/{codInscripcion}/editar-tiempo")
+    public String showUpdateTiempoFinalForm(@PathVariable String codInscripcion, Model model) {
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
+        model.addAttribute("inscripcion", inscripcion);
+        model.addAttribute("carrera", carreraDao.getCarrera(inscripcion.getCodCarrera()));
+        model.addAttribute("participante", participanteDao.getParticipante(inscripcion.getDniParticipante()));
+        return "carrera/update_tiempo_final";
+    }
+
+    @PostMapping("/update-tiempo-final")
+    public String processUpdateTiempoFinal(@ModelAttribute("inscripcion") Inscripcion inscripcion) {
+        // El método updateInscripcion que ya tienes debería funcionar aquí
+        inscripcionDao.updateInscripcion(inscripcion);
+        return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
+    }
+
+    @GetMapping("/inscripcion/{codInscripcion}/delete-tiempo")
+    public String deleteTiempoFinal(@PathVariable String codInscripcion) {
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
+        if (inscripcion != null) {
+            inscripcion.setTiempometa(null);
+            inscripcionDao.updateInscripcion(inscripcion);
+            return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
+        }
+        return "redirect:/competicion/list";
+    }
 }

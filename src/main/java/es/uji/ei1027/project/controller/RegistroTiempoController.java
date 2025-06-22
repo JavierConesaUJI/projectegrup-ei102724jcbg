@@ -9,10 +9,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.PostMapping;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 
 @Controller
@@ -77,16 +74,37 @@ public class RegistroTiempoController {
     @PostMapping("/add")
     public String processAddSubmit(@ModelAttribute("registroTiempo") RegistroTiempo registro,
                                    BindingResult bindingResult,
-                                   @RequestParam("codCarrera") String codCarrera,
-                                   @RequestParam("codCompeticion") String codCompeticion,
+                                   @RequestParam String codCarrera,
+                                   @RequestParam String codCompeticion,
                                    Model model) {
 
-        if (bindingResult.hasErrors()) {
-            System.out.println("Errores en el formulario: " + bindingResult.getAllErrors());
-            return addRegistroTiempo(model, codCarrera, codCompeticion);
+        if (registroTiempoDao.existeRegistroParaInscripcionYPunto(registro.getCodInscripcion(), registro.getCodPuntoControl())) {
+            bindingResult.rejectValue("codPuntoControl", "error.registroTiempo",
+                    "Ya se ha registrado un tiempo para este punto de control.");
         }
+
+        if (bindingResult.hasErrors()) {
+
+
+            Inscripcion inscripcion = inscripcionDao.getInscripcion(registro.getCodInscripcion());
+            if (inscripcion == null) { return "redirect:/"; } // Seguridad
+
+            model.addAttribute("participante", participanteDao.getParticipante(inscripcion.getDniParticipante()));
+            model.addAttribute("carrera", carreraDao.getCarrera(codCarrera));
+            model.addAttribute("codCompeticion", codCompeticion);
+            model.addAttribute("puntosControl", puntoControlDao.getPuntosPorCarrera(codCarrera));
+
+            return "registroTiempo/add_tiempo_paso";
+        }
+
         registroTiempoDao.addRegistroTiempo(registro);
-        return "redirect:/registroTiempo/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(registro.getCodInscripcion());
+        String dniParticipante = (inscripcion != null) ? inscripcion.getDniParticipante() : "";
+
+        return "redirect:/registroTiempo/porParticipante/" + dniParticipante
+                + "?codCarrera=" + codCarrera
+                + "&codCompeticion=" + codCompeticion;
     }
 
 
@@ -105,24 +123,40 @@ public class RegistroTiempoController {
     @PostMapping("/update")
     public String processUpdateSubmit(@ModelAttribute("registroTiempo") RegistroTiempo registro,
                                       BindingResult bindingResult,
-                                      @RequestParam("codCarrera") String codCarrera,
-                                      @RequestParam("codCompeticion") String codCompeticion,
                                       Model model) {
         if (bindingResult.hasErrors()) {
-            return editRegistroTiempo(model, registro.getCod(), codCarrera, codCompeticion);
+            return "registroTiempo/update";
         }
-
         registroTiempoDao.updateRegistroTiempo(registro);
-        return "redirect:/registroTiempo/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(registro.getCodInscripcion());
+        String dniParticipante = (inscripcion != null) ? inscripcion.getDniParticipante() : "";
+        String codCarrera = (inscripcion != null) ? inscripcion.getCodCarrera() : "";
+        String codCompeticion = (inscripcion != null) ? carreraDao.getCarrera(codCarrera).getCodCompeticion() : "";
+
+        return "redirect:/registroTiempo/porParticipante/" + dniParticipante
+                + "?codCarrera=" + codCarrera
+                + "&codCompeticion=" + codCompeticion;
     }
 
-    @RequestMapping(value="/delete/{cod}")
+    @GetMapping("/delete/{cod}")
     public String processDelete(@PathVariable String cod,
                                 @RequestParam("codCarrera") String codCarrera,
                                 @RequestParam("codCompeticion") String codCompeticion) {
 
+        RegistroTiempo registroABorrar = registroTiempoDao.getRegistroTiempo(cod);
+        if (registroABorrar == null) return "redirect:/";
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(registroABorrar.getCodInscripcion());
+        if (inscripcion == null) return "redirect:/";
+
+        String dniParticipante = inscripcion.getDniParticipante();
+
         registroTiempoDao.deleteRegistroTiempo(cod);
-        return "redirect:/registroTiempo/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
+
+        return "redirect:/registroTiempo/porParticipante/" + dniParticipante
+                + "?codCarrera=" + codCarrera
+                + "&codCompeticion=" + codCompeticion;
     }
 
 
@@ -184,5 +218,68 @@ public class RegistroTiempoController {
         return "registroTiempo/listByCarreraViewer";
     }
 
+
+    @GetMapping("/porParticipante/{dniParticipante}")
+    public String listTiemposPorParticipante(
+            @PathVariable String dniParticipante,
+            @RequestParam String codCarrera,
+            @RequestParam String codCompeticion,
+            Model model) {
+
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcionPorParticipanteYCarrera(dniParticipante, codCarrera);
+
+        List<RegistroTiempo> registrosTiempo = new ArrayList<>();
+        if (inscripcion != null) {
+            registrosTiempo = registroTiempoDao.getRegistrosPorInscripcion(inscripcion.getCod());
+        } else {
+            System.out.println("No se encontró inscripción para el participante " + dniParticipante + " en la carrera " + codCarrera);
+        }
+
+        Map<String, String> nombresPuntosControl = new HashMap<>();
+        for (RegistroTiempo rt : registrosTiempo) {
+            PuntoControl pc = puntoControlDao.getPuntoControl(rt.getCodPuntoControl());
+            if (pc != null) {
+                nombresPuntosControl.put(rt.getCodPuntoControl(), pc.getLocalizacion());
+            }
+        }
+
+        model.addAttribute("participante", participanteDao.getParticipante(dniParticipante));
+        model.addAttribute("carrera", carreraDao.getCarrera(codCarrera));
+        model.addAttribute("codCompeticion", codCompeticion); // Para el botón de volver a la clasificación
+        model.addAttribute("registrosTiempo", registrosTiempo);
+        model.addAttribute("nombresPuntosControl", nombresPuntosControl);
+
+        return "registroTiempo/detallePorParticipante";
+    }
+
+    @GetMapping("/add-tiempo-paso")
+    public String addTiempoPasoForm(
+            @RequestParam String dniParticipante,
+            @RequestParam String codCarrera,
+            @RequestParam String codCompeticion,
+            Model model) {
+
+        Participante participante = participanteDao.getParticipante(dniParticipante);
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcionPorParticipanteYCarrera(dniParticipante, codCarrera);
+
+        List<PuntoControl> puntosControl = puntoControlDao.getPuntosPorCarrera(codCarrera);
+
+        RegistroTiempo nuevoRegistro = new RegistroTiempo();
+        nuevoRegistro.setCod("RT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+        if (inscripcion != null) {
+            nuevoRegistro.setCodInscripcion(inscripcion.getCod());
+        }
+
+        model.addAttribute("registroTiempo", nuevoRegistro);
+        model.addAttribute("participante", participante);
+        model.addAttribute("carrera", carrera);
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("puntosControl", puntosControl);
+
+        return "registroTiempo/add_tiempo_paso";
+    }
 
 }
