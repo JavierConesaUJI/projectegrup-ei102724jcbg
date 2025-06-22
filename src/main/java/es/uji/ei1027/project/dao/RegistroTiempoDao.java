@@ -66,5 +66,40 @@ public class RegistroTiempoDao {
         }
     }
 
+    public List<RegistroTiempo> getRegistrosFiltradosYOrdenados(String codCarrera, String nombreParticipante, String codPuntoControl, String orden) {
+        StringBuilder sql = new StringBuilder(
+                "SELECT rt.* FROM RegistroTiempo rt " +
+                        "JOIN Inscripcion i ON rt.codInscripcion = i.cod " +
+                        "JOIN Participante p ON i.dniParticipante = p.dni " +
+                        "WHERE i.codCarrera = ?");
+
+        List<Object> params = new ArrayList<>();
+        params.add(codCarrera);
+
+        if (nombreParticipante != null && !nombreParticipante.trim().isEmpty()) {
+            sql.append(" AND (p.nombre LIKE ? OR p.apellido LIKE ?)");
+            String searchTerm = "%" + nombreParticipante.trim() + "%";
+            params.add(searchTerm);
+            params.add(searchTerm);
+        }
+
+        if (codPuntoControl != null && !codPuntoControl.trim().isEmpty()) {
+            sql.append(" AND rt.codPuntoControl = ?");
+            params.add(codPuntoControl);
+        }
+
+        if ("desc".equalsIgnoreCase(orden)) {
+            sql.append(" ORDER BY rt.tiempo DESC");
+        } else {
+            sql.append(" ORDER BY rt.tiempo ASC");
+        }
+
+        try {
+            return jdbcTemplate.query(sql.toString(), new RegistroTiempoRowMapper(), params.toArray());
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
 
 }

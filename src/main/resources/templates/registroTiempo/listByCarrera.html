@@ -29,13 +29,39 @@
   <div class="competiciones container mt-4">
     <h1>Resultados de la carrera <span th:text="${carrera.inicio}"></span></h1>
 
-    <a class="btn btn-success my-3" th:href="@{/registroTiempo/add(codCarrera=${carrera.cod}, codCompeticion=${codCompeticion})}">
+    <form method="get" class="form-row mb-4 p-3 border rounded" th:action="@{/registroTiempo/porCarrera/{codCarrera}(codCarrera=${carrera.cod})}">
+      <input type="hidden" name="codCompeticion" th:value="${codCompeticion}" />
+      <div class="col-md-4">
+        <input class="form-control" type="text" name="nombreParticipante" placeholder="Nombre o apellido..." th:value="${nombreBuscado}" />
+      </div>
+      <div class="col-md-3">
+        <select class="form-control" name="puntoControl">
+          <option value="">-- Todos --</option>
+          <option th:each="pc : ${puntosDeControlDisponibles}"
+                  th:value="${pc.cod}"
+                  th:text="${pc.localizacion}"
+                  th:selected="${pc.cod == puntoSeleccionado}"></option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-control" name="orden">
+          <option value="asc" th:selected="${orden == 'asc' || orden == null}">Menor a mayor (Clasificación)</option>
+          <option value="desc" th:selected="${orden == 'desc'}">Mayor a menor</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary btn-block">Aplicar</button>
+      </div>
+    </form>
+
+    <a class="btn btn-success mb-3" th:href="@{/registroTiempo/add(codCarrera=${carrera.cod}, codCompeticion=${codCompeticion})}">
       Añadir nuevo tiempo
     </a>
 
     <table class="table table-striped">
       <thead>
       <tr>
+        <th>Pos.</th>
         <th>Participante</th>
         <th>Punto de control</th>
         <th>Tiempo</th>
@@ -44,7 +70,8 @@
       </tr>
       </thead>
       <tbody>
-      <tr th:each="rt : ${registrosTiempo}">
+      <tr th:each="rt, iterStat : ${registrosTiempo}">
+        <td th:text="${iterStat.count}"></td>
         <td th:text="${nombresParticipantes[rt.codInscripcion]}"></td>
         <td th:text="${nombresPuntosControl[rt.codPuntoControl]}"></td>
         <td th:text="${#temporals.format(rt.tiempo, 'HH:mm:ss')}"></td>
@@ -57,7 +84,7 @@
         </td>
       </tr>
       <tr th:if="${#lists.isEmpty(registrosTiempo)}">
-        <td colspan="6" class="text-center text-muted">Aún no hay tiempos registrados para esta carrera.</td>
+        <td colspan="7" class="text-center text-muted">Aún no hay tiempos registrados para esta carrera.</td>
       </tr>
       </tbody>
     </table>

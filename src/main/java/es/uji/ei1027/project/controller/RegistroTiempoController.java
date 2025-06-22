@@ -130,11 +130,15 @@ public class RegistroTiempoController {
     public String listByCarrera(
             @PathVariable String codCarrera,
             @RequestParam("codCompeticion") String codCompeticion,
+            @RequestParam(required = false) String nombreParticipante,
+            @RequestParam(required = false) String puntoControl,
+            @RequestParam(required = false, defaultValue = "asc") String orden, // Por defecto, ordenamos como clasificación
             Model model) {
 
-        List<RegistroTiempo> registrosTiempo = registroTiempoDao.getRegistrosPorCarrera(codCarrera);
-        Carrera carrera = carreraDao.getCarrera(codCarrera);
+        List<RegistroTiempo> registrosTiempo = registroTiempoDao.getRegistrosFiltradosYOrdenados(
+                codCarrera, nombreParticipante, puntoControl, orden);
 
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
         Map<String, String> nombresParticipantes = new HashMap<>();
         Map<String, String> nombresPuntosControl = new HashMap<>();
 
@@ -146,10 +150,9 @@ public class RegistroTiempoController {
                     nombresParticipantes.put(rt.getCodInscripcion(), participante.getNombre() + " " + participante.getApellido());
                 }
             }
-
-            PuntoControl puntoControl = puntoControlDao.getPuntoControl(rt.getCodPuntoControl());
-            if (puntoControl != null) {
-                nombresPuntosControl.put(rt.getCodPuntoControl(), puntoControl.getLocalizacion());
+            PuntoControl pc = puntoControlDao.getPuntoControl(rt.getCodPuntoControl());
+            if (pc != null) {
+                nombresPuntosControl.put(rt.getCodPuntoControl(), pc.getLocalizacion());
             }
         }
 
@@ -159,15 +162,24 @@ public class RegistroTiempoController {
         model.addAttribute("nombresParticipantes", nombresParticipantes);
         model.addAttribute("nombresPuntosControl", nombresPuntosControl);
 
+        model.addAttribute("puntosDeControlDisponibles", puntoControlDao.getPuntosPorCarrera(codCarrera));
+
+        model.addAttribute("nombreBuscado", nombreParticipante);
+        model.addAttribute("puntoSeleccionado", puntoControl);
+        model.addAttribute("orden", orden);
+
         return "registroTiempo/listByCarrera";
     }
     @GetMapping("/porCarreraViewer/{codCarrera}")
     public String listByCarreraViewer(
             @PathVariable String codCarrera,
             @RequestParam("codCompeticion") String codCompeticion,
+            @RequestParam(required = false) String nombreParticipante,
+            @RequestParam(required = false) String puntoControl,
+            @RequestParam(required = false, defaultValue = "asc") String orden,
             Model model) {
 
-        listByCarrera(codCarrera, codCompeticion, model);
+        listByCarrera(codCarrera, codCompeticion, nombreParticipante, puntoControl, orden, model);
 
         return "registroTiempo/listByCarreraViewer";
     }
