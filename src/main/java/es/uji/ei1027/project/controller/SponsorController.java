@@ -7,6 +7,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 
 import java.util.Comparator;
 import java.util.List;
@@ -31,7 +34,6 @@ public class SponsorController {
 
         List<Sponsor> sponsors = sponsorDao.getSponsors();
 
-        // Filtrado por nombre
         if (nombre != null && !nombre.trim().isEmpty()) {
             String nombreLower = nombre.toLowerCase();
             sponsors = sponsors.stream()
@@ -39,7 +41,6 @@ public class SponsorController {
                     .collect(Collectors.toList());
         }
 
-        // Ordenar por nombre
         if ("asc".equalsIgnoreCase(orden)) {
             sponsors.sort(Comparator.comparing(Sponsor::getNombre, String.CASE_INSENSITIVE_ORDER));
         } else if ("desc".equalsIgnoreCase(orden)) {
@@ -90,9 +91,21 @@ public class SponsorController {
     }
 
     @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod) {
-        sponsorDao.deleteSponsor(cod);
-        return "redirect:../list";
+    public String processDelete(@PathVariable String cod, RedirectAttributes redirectAttributes) { // Añadido RedirectAttributes
+        try {
+            sponsorDao.deleteSponsor(cod);
+            redirectAttributes.addFlashAttribute("mensajeExito", "Sponsor borrado correctamente.");
+        } catch (DataIntegrityViolationException e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se puede borrar el sponsor. Asegúrate de que no esté asociado a ninguna competición.");
+
+            return "redirect:/sponsor/list";
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar borrar el sponsor.");
+            return "redirect:/sponsor/list";
+        }
+        return "redirect:/sponsor/list"; // Ruta absoluta
     }
 
 

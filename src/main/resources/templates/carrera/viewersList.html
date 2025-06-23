@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/img/montanas.png">
 
-    <!-- Estilos -->
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
@@ -46,7 +45,6 @@
             Debes iniciar sesión como atleta para inscribirte.
         </div>
 
-        <!-- Filtro por distancia -->
         <form method="get"
               th:action="@{/carrera/porCompeticion/viewer/{codCompeticion}(codCompeticion=${codCompeticion})}"
               class="form-inline mb-3">
@@ -86,6 +84,13 @@
                        th:if="${session.participante != null}"
                        th:href="@{/inscripcion/inscribirCarrera/{codCarrera}(codCarrera=${carrera.cod})}">
                         Inscribirse
+                    </a>
+                </td>
+
+                <td>
+                    <a class="btn btn-info"
+                       th:href="@{/carrera/{cod}/clasificacion_publica(cod=${carrera.cod})}">
+                        Ver Resultados
                     </a>
                 </td>
             </tr>

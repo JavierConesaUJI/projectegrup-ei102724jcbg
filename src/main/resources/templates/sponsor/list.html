@@ -36,6 +36,18 @@
 <section class="hero">
   <div class="competiciones">
     <h1>Lista de sponsors</h1>
+    <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeExito}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeError}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
 
     <form class="form-inline mb-3" method="get" th:action="@{/sponsor/list}">
       <input type="text" class="form-control mr-2" name="nombre" placeholder="Buscar por nombre"

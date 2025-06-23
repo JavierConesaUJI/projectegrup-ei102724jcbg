@@ -282,4 +282,20 @@ public class RegistroTiempoController {
         return "registroTiempo/add_tiempo_paso";
     }
 
+    @GetMapping("/detalle-publico/{dniParticipante}")
+    public String verDetallePublico(
+            @PathVariable String dniParticipante,
+            @RequestParam String codCarrera,
+            Model model) {
+
+
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
+        String codCompeticion = (carrera != null) ? carrera.getCodCompeticion() : "";
+
+
+        listTiemposPorParticipante(dniParticipante, codCarrera, codCompeticion, model);
+
+        return "registroTiempo/detalle_participante_publico";
+    }
+
 }

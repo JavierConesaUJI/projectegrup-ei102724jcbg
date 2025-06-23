@@ -63,9 +63,8 @@
   <tr th:each="voluntario : ${voluntarios}">
     <td th:text="${voluntario.nombre} + ' ' + ${voluntario.apellido}"></td>
     <td>
-      <a href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${voluntario.dni}, codPuntoControl=${codPuntoControl})}"
-         onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')"
-         class="btn btn-danger">
+      <a class="btn btn-danger"
+         th:href="@{/asignan/delete/{dniVoluntario}/{codPuntoControl}(dniVoluntario=${voluntario.dni}, codPuntoControl=${codPuntoControl})}">
         Eliminar
       </a>
     </td>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Tiempos de <th:block th:text="${participante.nombre}" /></title>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/img/montanas.png">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+</head>
+<body>
+<header class="header">
+  <div class="logo">
+    <a href="/"><img src="/img/logo.png" alt="Gestión de MoRMaS"></a>
+  </div>
+  <div class="accesos">
+    <div class="loggeduser" th:object="${session}">
+      <p th:if="*{user == null}">
+        No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
+      </p>
+      <p th:unless="*{user == null}">
+                <span th:if="*{user.tipoUsuario == 'promotor'}">
+                    <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+                </span>
+        <span th:if="*{user.tipoUsuario == 'participante'}">
+                    <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+                </span>
+        <span>Autenticado como <span th:text="*{user.username}"></span></span>
+        <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="competiciones container mt-4">
+    <h1>Tiempos de paso de <span th:text="${participante.nombre} + ' ' + ${participante.apellido}"></span> en <span th:text="${carrera.inicio}"></span></h1>
+
+    <table class="table table-striped mt-4">
+      <thead>
+      <tr>
+        <th>Punto de control</th>
+        <th>Tiempo de paso</th>
+        <th>Comentarios</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="rt : ${registrosTiempo}">
+        <td th:text="${nombresPuntosControl[rt.codPuntoControl]}"></td>
+        <td th:text="${#temporals.format(rt.tiempo, 'HH:mm:ss')}"></td>
+        <td th:text="${rt.comentarios}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(registrosTiempo)}">
+        <td colspan="3" class="text-center text-muted">No hay tiempos de paso registrados para este participante en esta carrera.</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <a class="btn btn-info mt-3"
+       th:href="@{'/carrera/' + ${carrera.cod} + '/clasificacion_publica'}">
+      Volver a la Clasificación
+    </a>  </div>
+</section>
+</body>
+</html>

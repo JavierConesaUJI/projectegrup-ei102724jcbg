@@ -14,7 +14,8 @@ public class VoluntarioRowMapper implements RowMapper<Voluntario> {
         voluntario.setNombre(rs.getString("nombre"));
         voluntario.setApellido(rs.getString("apellido"));
         voluntario.setEmail(rs.getString("email"));
-        voluntario.setDisponibilidad(rs.getString("disponibilidad")); // Mantiene como String
+        voluntario.setDisponibilidad(rs.getString("disponibilidad"));
+        voluntario.setEstado(rs.getBoolean("estado"));
         return voluntario;
     }
 }

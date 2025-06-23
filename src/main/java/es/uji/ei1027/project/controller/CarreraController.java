@@ -6,11 +6,13 @@ import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.validator.CarreraValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Carrera;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalTime;
 import java.util.*;
@@ -145,15 +147,41 @@ public class CarreraController {
     }
 
     @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod) {
+    public String processDelete(@PathVariable String cod, RedirectAttributes redirectAttributes) { // Añadido RedirectAttributes
         Carrera carrera = carreraDao.getCarrera(cod);
-        if (carrera != null) {
-            carreraCategoriaEdadDao.deleteCategoriasByCarrera(cod);
-            carreraDao.deleteCarrera(cod);
-            return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
-        } else {
-            return "redirect:/competicion/list";
+
+        if (carrera == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La carrera que intentas borrar no existe.");
+            return "redirect:/competicion/list"; // O a donde sea apropiado
         }
+
+        String codCompeticionParaRedirigir = carrera.getCodCompeticion();
+
+        try {
+            carreraCategoriaEdadDao.deleteCategoriasByCarrera(cod);
+
+            carreraDao.deleteCarrera(cod);
+
+            redirectAttributes.addFlashAttribute("mensajeExito", "Carrera '" + carrera.getInicio() + "' borrada correctamente.");
+
+        } catch (DataIntegrityViolationException e) {
+            System.err.println("Error de integridad al borrar carrera " + cod + ": " + e.getMessage()); // Para tu log
+
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se puede borrar la carrera '" + carrera.getInicio() +
+                            "'. Asegúrate de que no tenga puntos de control con voluntarios asignados.");
+
+            return "redirect:/carrera/porCompeticion/" + codCompeticionParaRedirigir;
+
+        } catch (Exception e) {
+            // Captura para otros errores inesperados
+            System.err.println("Error inesperado al borrar carrera " + cod + ": " + e.getMessage()); // Para tu log
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar borrar la carrera '" + carrera.getInicio() + "'.");
+            return "redirect:/carrera/porCompeticion/" + codCompeticionParaRedirigir;
+        }
+
+        return "redirect:/carrera/porCompeticion/" + codCompeticionParaRedirigir;
     }
 
 
@@ -230,14 +258,12 @@ public class CarreraController {
                                               Model model) {
         List<Carrera> carreras = carreraDao.getCarrerasPorParticipante(dni);
 
-        // Filtrado por sexo
         if (sexo != null && !sexo.isEmpty()) {
             carreras = carreras.stream()
                     .filter(c -> c.getCategoriaSexo().equalsIgnoreCase(sexo))
                     .toList();
         }
 
-        // Orden por distancia
         if ("asc".equalsIgnoreCase(orden)) {
             carreras.sort(Comparator.comparing(Carrera::getDistancia));
         } else if ("desc".equalsIgnoreCase(orden)) {
@@ -283,7 +309,6 @@ public class CarreraController {
             }
         }
 
-        // 🧠 Filtro por nombre (insensible a mayúsculas/minúsculas)
         if (nombre != null && !nombre.trim().isEmpty()) {
             String nombreLower = nombre.toLowerCase();
             clasificacion = clasificacion.stream()
@@ -370,4 +395,18 @@ public class CarreraController {
         }
         return "redirect:/competicion/list";
     }
+
+
+    @GetMapping("/{codCarrera}/clasificacion_publica")
+    public String verClasificacionPublica(
+            @PathVariable String codCarrera,
+            @RequestParam(required = false, defaultValue = "asc") String orden,
+            @RequestParam(required = false) String nombre,
+            Model model) {
+
+        verClasificacion(codCarrera, orden, nombre, model);
+        return "carrera/clasificacion_publica";
+    }
+
+
 }

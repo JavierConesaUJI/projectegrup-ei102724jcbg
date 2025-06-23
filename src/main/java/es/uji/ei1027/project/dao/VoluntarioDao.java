@@ -21,8 +21,8 @@ public class VoluntarioDao {
     }
 
     public void addVoluntario(Voluntario voluntario) {
-        jdbcTemplate.update("INSERT INTO Voluntario (dni, nombre, apellido, email, disponibilidad) VALUES(?, ?, ?, ?, ?)",
-                voluntario.getDni(), voluntario.getNombre(), voluntario.getApellido(), voluntario.getEmail(), voluntario.getDisponibilidad());
+        jdbcTemplate.update("INSERT INTO Voluntario (dni, nombre, apellido, email, disponibilidad, estado) VALUES(?, ?, ?, ?, ?)",
+                voluntario.getDni(), voluntario.getNombre(), voluntario.getApellido(), voluntario.getEmail(), voluntario.getDisponibilidad(), voluntario.isEstado());
     }
 
     public void deleteVoluntario(String dni) {
@@ -30,8 +30,8 @@ public class VoluntarioDao {
     }
 
     public void updateVoluntario(Voluntario voluntario) {
-        jdbcTemplate.update("UPDATE Voluntario SET nombre=?, apellido=?, email=?, disponibilidad=? WHERE dni=?",
-                voluntario.getNombre(), voluntario.getApellido(), voluntario.getEmail(), voluntario.getDisponibilidad(), voluntario.getDni());
+        jdbcTemplate.update("UPDATE Voluntario SET nombre=?, apellido=?, email=?, disponibilidad=?, estado=? WHERE dni=?",
+                voluntario.getNombre(), voluntario.getApellido(), voluntario.getEmail(), voluntario.getDisponibilidad(),voluntario.isEstado(), voluntario.getDni());
     }
 
     public Voluntario getVoluntario(String dni) {
@@ -47,6 +47,15 @@ public class VoluntarioDao {
         try {
             return jdbcTemplate.query("SELECT * FROM Voluntario",
                     new VoluntarioRowMapper());
+        } catch (EmptyResultDataAccessException e) {
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Voluntario> getVoluntariosPorEstado(boolean estado) {
+        try {
+            return jdbcTemplate.query("SELECT * FROM Voluntario WHERE estado = ?",
+                    new VoluntarioRowMapper(), estado);
         } catch (EmptyResultDataAccessException e) {
             return new ArrayList<>();
         }

@@ -62,8 +62,14 @@ public class AsignanDao {
             return jdbcTemplate.query("SELECT * FROM Asignan WHERE codPuntoControl = ?",
                     new AsignanRowMapper(), codPuntoControl);
         } catch (EmptyResultDataAccessException e) {
-            return new ArrayList<>(); // Retorna una lista vacía si no hay asignaciones
+            return new ArrayList<>();
         }
+    }
+
+    public boolean tieneAsignacionesActivas(String dniVoluntario) {
+        String sql = "SELECT COUNT(*) FROM Asignan WHERE dniVoluntario = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{dniVoluntario}, Integer.class);
+        return count != null && count > 0;
     }
 
 }

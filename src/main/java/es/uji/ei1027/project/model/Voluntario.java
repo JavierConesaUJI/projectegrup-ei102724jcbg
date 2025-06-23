@@ -6,6 +6,8 @@ public class Voluntario {
     private String apellido;
     private String email;
     private String disponibilidad;
+    private boolean estado;
+
 
     public Voluntario() {
     }
@@ -33,6 +35,9 @@ public class Voluntario {
     public String getDisponibilidad() { return disponibilidad; }
     public void setDisponibilidad(String disponibilidad) { this.disponibilidad = disponibilidad; }
 
+    public boolean isEstado() {return estado;}
+    public void setEstado(boolean estado) {this.estado = estado;}
+
     @Override
     public String toString() {
         return "Voluntario{" +
@@ -41,6 +46,7 @@ public class Voluntario {
                 ", apellido='" + apellido + '\'' +
                 ", email='" + email + '\'' +
                 ", disponibilidad='" + disponibilidad + '\'' +
+                ", estado=" + estado + // AÑADIDO
                 '}';
     }
 }

@@ -1,13 +1,16 @@
 package es.uji.ei1027.project.controller;
 
+import es.uji.ei1027.project.dao.AsignanDao;
 import es.uji.ei1027.project.dao.VoluntarioDao;
 import es.uji.ei1027.project.model.Voluntario;
 import es.uji.ei1027.project.validator.VoluntarioValidator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Comparator;
 import java.util.List;
@@ -23,6 +26,9 @@ public class VoluntarioController {
     public void setVoluntarioDao(VoluntarioDao voluntarioDao) {
         this.voluntarioDao = voluntarioDao;
     }
+
+    @Autowired
+    private AsignanDao asignanDao;
 
     @RequestMapping("/list")
     public String listVoluntarios(@RequestParam(required = false) String nombre,
@@ -92,6 +98,37 @@ public class VoluntarioController {
     public String processDelete(@PathVariable String dni) {
         voluntarioDao.deleteVoluntario(dni);
         return "redirect:../list";
+    }
+
+    @GetMapping("/cambiarEstado/{dni}")
+    public String cambiarEstadoVoluntario(@PathVariable String dni,
+                                          @RequestParam boolean nuevoEstado,
+                                          RedirectAttributes redirectAttributes) {
+        Voluntario voluntario = voluntarioDao.getVoluntario(dni);
+        if (voluntario == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "Voluntario no encontrado.");
+            return "redirect:/voluntario/list";
+        }
+
+        if (!nuevoEstado) {
+            if (asignanDao.tieneAsignacionesActivas(dni)) {
+                redirectAttributes.addFlashAttribute("mensajeError",
+                        "No se puede dar de baja al voluntario '" + voluntario.getNombre() + " " + voluntario.getApellido() +
+                                "' porque está asignado a uno o más puntos de control. Por favor, desasígnelo primero.");
+                return "redirect:/voluntario/list";
+            }
+        }
+
+        try {
+            voluntario.setEstado(nuevoEstado);
+            voluntarioDao.updateVoluntario(voluntario);
+            String estadoMsg = nuevoEstado ? "Activado" : "Dado de Baja";
+            redirectAttributes.addFlashAttribute("mensajeExito", "Voluntario '" + voluntario.getNombre() + " " + voluntario.getApellido() + "' " + estadoMsg + " correctamente.");
+        } catch (Exception e) { // Mantenemos la captura genérica para otros posibles errores
+            redirectAttributes.addFlashAttribute("mensajeError", "Error al cambiar el estado del voluntario: " + e.getMessage());
+        }
+
+        return "redirect:/voluntario/list";
     }
 
 

@@ -4,6 +4,7 @@ import es.uji.ei1027.project.dao.AsignanDao;
 import es.uji.ei1027.project.dao.CarreraDao;
 import es.uji.ei1027.project.dao.VoluntarioDao;
 import es.uji.ei1027.project.model.Asignan;
+import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.PuntoControl;
 import es.uji.ei1027.project.dao.PuntoControlDao;
 import es.uji.ei1027.project.model.Voluntario;
@@ -65,6 +66,7 @@ public class AsignanController {
         return "redirect:/error";
     }
 
+    // En AsignanController.java
     @GetMapping(value = "/add")
     public String addAsignan(@RequestParam(required = false) String codPuntoControl, Model model) {
         Asignan asignan = new Asignan();
@@ -77,14 +79,17 @@ public class AsignanController {
             String codCarrera = puntoControl.getCodCarrera();
             model.addAttribute("codCarrera", codCarrera);
 
-            String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
-            model.addAttribute("codCompeticion",codCompeticion);
-
-            model.addAttribute("localizacion",puntoControl.getLocalizacion());
+            Carrera carrera = carreraDao.getCarrera(codCarrera);
+            if (carrera != null) {
+                String codCompeticion = carrera.getCodCompeticion();
+                model.addAttribute("codCompeticion", codCompeticion);
+            }
+            model.addAttribute("localizacion", puntoControl.getLocalizacion());
         }
 
-        List<Voluntario> voluntarios = voluntarioDao.getVoluntarios();
-        model.addAttribute("voluntarios", voluntarios);
+
+        List<Voluntario> voluntariosActivos = voluntarioDao.getVoluntariosPorEstado(true);
+        model.addAttribute("voluntarios", voluntariosActivos); // La vista usará esta lista
 
         model.addAttribute("asignan", asignan);
         model.addAttribute("codPuntoControl", codPuntoControl);

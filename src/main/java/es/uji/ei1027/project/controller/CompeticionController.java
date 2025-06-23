@@ -12,12 +12,14 @@ import es.uji.ei1027.project.model.Sponsor;
 import es.uji.ei1027.project.validator.CompeticionValidator;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -86,13 +88,11 @@ public class CompeticionController {
 
         List<Competicion> lista = competicionDao.getCompeticion();
 
-        // Filtrado por nombre
         if (nombre != null && !nombre.trim().isEmpty()) {
             String nombreLower = nombre.toLowerCase();
             lista.removeIf(c -> c.getNombre() == null || !c.getNombre().toLowerCase().contains(nombreLower));
         }
 
-        // Ordenación
         if (orden != null) {
             switch (orden) {
                 case "nombre_asc":
@@ -171,9 +171,24 @@ public class CompeticionController {
     }
 
     @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod) {
-        competicionDao.deleteCompeticion(cod);
-        return "redirect:../list";
+    public String processDelete(@PathVariable String cod, RedirectAttributes redirectAttributes) { // Añadido RedirectAttributes
+        try {
+            competicionDao.deleteCompeticion(cod);
+            redirectAttributes.addFlashAttribute("mensajeExito", "Competición borrada correctamente.");
+        } catch (DataIntegrityViolationException e) {
+
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se puede borrar la competición. Asegúrate de que no tenga carreras o sponsors asociados.");
+
+            return "redirect:/competicion/list";
+        } catch (Exception e) {
+
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar borrar la competición.");
+            return "redirect:/competicion/list";
+        }
+
+        return "redirect:/competicion/list";
     }
 
     private String generateCompeticionCode() {
