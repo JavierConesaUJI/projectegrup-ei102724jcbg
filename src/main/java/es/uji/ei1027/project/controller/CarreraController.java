@@ -26,6 +26,7 @@ public class CarreraController {
     private CarreraDao carreraDao;
     private CategoriaEdadDao categoriaEdadDao;
     private CarreraCategoriaEdadDao carreraCategoriaEdadDao;
+    private CompeticionDao competicionDao;
 
     @Autowired
     private InscripcionDao inscripcionDao;
@@ -40,6 +41,11 @@ public class CarreraController {
     @Autowired
     public void setCategoriaEdadDao(CategoriaEdadDao categoriaEdadDao) {
         this.categoriaEdadDao = categoriaEdadDao;
+    }
+
+    @Autowired
+    public void setCompeticionDao(CompeticionDao competicionDao) {
+        this.competicionDao = competicionDao;
     }
 
     @Autowired
@@ -146,44 +152,36 @@ public class CarreraController {
         return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion();
     }
 
-    @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod, RedirectAttributes redirectAttributes) { // Añadido RedirectAttributes
+    @RequestMapping(value="/confirmDelete", method = RequestMethod.POST)
+    public String processDelete(@RequestParam("codCarreraToDelete") String cod,
+                                         @RequestParam("codCompeticion") String codCompeticion,
+                                         RedirectAttributes redirectAttributes) {
         Carrera carrera = carreraDao.getCarrera(cod);
 
         if (carrera == null) {
             redirectAttributes.addFlashAttribute("mensajeError", "La carrera que intentas borrar no existe.");
-            return "redirect:/competicion/list"; // O a donde sea apropiado
+            return "redirect:/competicion/list";
         }
-
-        String codCompeticionParaRedirigir = carrera.getCodCompeticion();
 
         try {
             carreraCategoriaEdadDao.deleteCategoriasByCarrera(cod);
-
             carreraDao.deleteCarrera(cod);
-
             redirectAttributes.addFlashAttribute("mensajeExito", "Carrera '" + carrera.getInicio() + "' borrada correctamente.");
 
         } catch (DataIntegrityViolationException e) {
-            System.err.println("Error de integridad al borrar carrera " + cod + ": " + e.getMessage()); // Para tu log
-
             redirectAttributes.addFlashAttribute("mensajeError",
                     "No se puede borrar la carrera '" + carrera.getInicio() +
                             "'. Asegúrate de que no tenga puntos de control con voluntarios asignados.");
-
-            return "redirect:/carrera/porCompeticion/" + codCompeticionParaRedirigir;
+            return "redirect:/carrera/porCompeticion/" + codCompeticion;
 
         } catch (Exception e) {
-            // Captura para otros errores inesperados
-            System.err.println("Error inesperado al borrar carrera " + cod + ": " + e.getMessage()); // Para tu log
             redirectAttributes.addFlashAttribute("mensajeError",
                     "Ocurrió un error inesperado al intentar borrar la carrera '" + carrera.getInicio() + "'.");
-            return "redirect:/carrera/porCompeticion/" + codCompeticionParaRedirigir;
+            return "redirect:/carrera/porCompeticion/" + codCompeticion;
         }
 
-        return "redirect:/carrera/porCompeticion/" + codCompeticionParaRedirigir;
+        return "redirect:/carrera/porCompeticion/" + codCompeticion;
     }
-
 
 
     @RequestMapping("/porCompeticion/{codCompeticion}")
@@ -193,6 +191,7 @@ public class CarreraController {
             @RequestParam(required = false) String nombre,
             @RequestParam(required = false) String sexo,
             @RequestParam(required = false) String categoria,
+            @RequestParam(value = "confirmDelete", required = false) String confirmDeleteCodCarrera,
             Model model) {
 
         List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
@@ -200,16 +199,12 @@ public class CarreraController {
         if (sexo != null && !sexo.isEmpty()) {
             carreras.removeIf(c -> !c.getCategoriaSexo().equalsIgnoreCase(sexo));
         }
-
         if (categoria != null && !categoria.isEmpty()) {
             carreras.removeIf(c -> !c.getCategoriasEdadString().contains(categoria));
         }
-
         if (nombre != null && !nombre.isEmpty()) {
             carreras.removeIf(c -> !c.toString().toLowerCase().contains(nombre.toLowerCase()));
-            // Alternativamente filtra por nombres de inscripciones si lo necesitas.
         }
-
         if ("asc".equals(orden)) {
             carreras.sort(Comparator.comparingDouble(Carrera::getDistancia));
         } else if ("desc".equals(orden)) {
@@ -225,10 +220,29 @@ public class CarreraController {
         model.addAttribute("categoria", categoria);
         model.addAttribute("nombre", nombre);
 
+
+        if (confirmDeleteCodCarrera != null && !confirmDeleteCodCarrera.isEmpty()) {
+            Carrera carreraToDelete = carreraDao.getCarrera(confirmDeleteCodCarrera);
+            if (carreraToDelete != null) {
+                model.addAttribute("carreraToDelete", carreraToDelete);
+            } else {
+                model.addAttribute("mensajeError", "La carrera a borrar no existe.");
+            }
+        }
+
         return "carrera/listByCompeticion";
     }
 
 
+    @RequestMapping(value = "/delete/{cod}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String cod, RedirectAttributes redirectAttributes) {
+        Carrera carrera = carreraDao.getCarrera(cod);
+        if (carrera == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La carrera a eliminar no fue encontrada.");
+            return "redirect:/competicion/list";
+        }
+        return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion() + "?confirmDelete=" + cod;
+    }
 
     @RequestMapping("/porCompeticionViewer/{codCompeticion}")
     public String listCarrerasPorCompeticionViewer(@PathVariable String codCompeticion,
@@ -407,6 +421,4 @@ public class CarreraController {
         verClasificacion(codCarrera, orden, nombre, model);
         return "carrera/clasificacion_publica";
     }
-
-
 }

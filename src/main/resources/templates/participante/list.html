@@ -65,7 +65,10 @@
                     <a class="btn btn-warning" th:href="@{/participante/update/{dni}(dni=${participante.dni})}">Editar</a>
                 </td>
                 <td>
-                    <a class="btn btn-danger" th:href="@{/participante/delete/{dni}(dni=${participante.dni})}" onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">Borrar</a>
+                    <a class="btn btn-danger"
+                       th:href="@{/participante/confirm-delete/{dni}(dni=${participante.dni})}">
+                        Borrar
+                    </a>
                 </td>
             </tr>
             </tbody>

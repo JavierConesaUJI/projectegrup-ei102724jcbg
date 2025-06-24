@@ -17,6 +17,7 @@ import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.dao.ParticipanteDao;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.util.regex.Matcher;
@@ -156,6 +157,20 @@ public class ParticipanteController {
         } else {
             return "redirect:/participante/index";
         }
+    }
+
+    @GetMapping("/participante/confirm-delete/{dni}")
+    public String confirmDelete(@PathVariable String dni, Model model) {
+        Participante participante = participanteDao.getParticipante(dni);
+        model.addAttribute("participante", participante);
+        return "participante/confirm-delete";
+    }
+
+    @PostMapping("/participante/delete")
+    public String deleteParticipante(@RequestParam String dni, RedirectAttributes redirectAttributes) {
+        participanteDao.deleteParticipante(dni);
+        redirectAttributes.addFlashAttribute("message", "Participante eliminado correctamente.");
+        return "redirect:/participante/list";
     }
 
 }

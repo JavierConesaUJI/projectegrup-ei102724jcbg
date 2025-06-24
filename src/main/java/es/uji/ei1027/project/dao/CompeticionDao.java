@@ -34,7 +34,7 @@ public class CompeticionDao {
         jdbcTemplate.update("DELETE FROM competicion WHERE cod = ?", competicion.getCod());
     }
 
-    public void deleteCompeticion(String cod) {
+    public  void deleteCompeticion(String cod) {
         jdbcTemplate.update("DELETE FROM competicion WHERE cod = ?", cod);
     }
 
