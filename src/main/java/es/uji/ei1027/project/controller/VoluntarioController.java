@@ -27,8 +27,11 @@ public class VoluntarioController {
         this.voluntarioDao = voluntarioDao;
     }
 
-    @Autowired
+
     private AsignanDao asignanDao;
+
+    @Autowired
+    public void setAsignanDao(AsignanDao asignanDao) {this.asignanDao = asignanDao;}
 
     @RequestMapping("/list")
     public String listVoluntarios(@RequestParam(required = false) String nombre,
@@ -45,11 +48,22 @@ public class VoluntarioController {
                     .collect(Collectors.toList());
         }
 
-        // Ordenación por nombre
-        if ("asc".equalsIgnoreCase(orden)) {
-            voluntarios.sort(Comparator.comparing(Voluntario::getNombre, String.CASE_INSENSITIVE_ORDER));
-        } else if ("desc".equalsIgnoreCase(orden)) {
-            voluntarios.sort(Comparator.comparing(Voluntario::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+        //  Ordenación por nombre y estado
+        if (orden != null) {
+            switch (orden) {
+                case "asc":
+                    voluntarios.sort(Comparator.comparing(Voluntario::getNombre, String.CASE_INSENSITIVE_ORDER));
+                    break;
+                case "desc":
+                    voluntarios.sort(Comparator.comparing(Voluntario::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+                    break;
+                case "estado_activo_primero":
+                    voluntarios.sort(Comparator.comparing(Voluntario::isEstado).reversed());
+                    break;
+                case "estado_baja_primero":
+                    voluntarios.sort(Comparator.comparing(Voluntario::isEstado));
+                    break;
+            }
         }
 
         model.addAttribute("voluntarios", voluntarios);
@@ -124,7 +138,7 @@ public class VoluntarioController {
             voluntarioDao.updateVoluntario(voluntario);
             String estadoMsg = nuevoEstado ? "Activado" : "Dado de Baja";
             redirectAttributes.addFlashAttribute("mensajeExito", "Voluntario '" + voluntario.getNombre() + " " + voluntario.getApellido() + "' " + estadoMsg + " correctamente.");
-        } catch (Exception e) { // Mantenemos la captura genérica para otros posibles errores
+        } catch (Exception e) {
             redirectAttributes.addFlashAttribute("mensajeError", "Error al cambiar el estado del voluntario: " + e.getMessage());
         }
 

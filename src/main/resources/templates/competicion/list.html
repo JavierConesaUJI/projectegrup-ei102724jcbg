@@ -50,7 +50,7 @@
 
     <div th:if="${competicionToDelete}" class="alert alert-warning mt-3" role="alert">
       <h4 class="alert-heading">Confirmar Eliminación de Competición</h4>
-      <p>¿Estás seguro de que quieres eliminar la competición: <span th:text="${competicionToDelete.nombre}"></span> (Código: <span th:text="${competicionToDelete.cod}"></span>)?</p>
+      <p>¿Estás seguro de que quieres eliminar la competición: <span th:text="${competicionToDelete.nombre}"></span>?</p>
       <p class="mb-0">Esta acción es irreversible.</p>
       <hr>
       <form th:action="@{/competicion/confirmDeleteCompeticion}" method="post" class="d-inline-block">

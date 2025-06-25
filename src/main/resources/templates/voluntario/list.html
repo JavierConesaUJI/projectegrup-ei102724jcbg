@@ -35,6 +35,9 @@
                 <option value="">Sin orden</option>
                 <option value="asc" th:selected="${orden == 'asc'}">Nombre A-Z</option>
                 <option value="desc" th:selected="${orden == 'desc'}">Nombre Z-A</option>
+                <option value="estado_activo_primero" th:selected="${orden == 'estado_activo_primero'}">Estado (Activo primero)</option>
+                <option value="estado_baja_primero" th:selected="${orden == 'estado_baja_primero'}">Estado (Baja primero)</option>
+
             </select>
             <button type="submit" class="btn btn-primary">Buscar</button>
         </form>

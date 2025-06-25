@@ -34,15 +34,6 @@
     <h4>Carrera: <span th:text="${carrera.inicio}"></span></h4>
 
 
-    <a class="btn btn-success my-3"
-       th:href="@{/registroTiempo/add-tiempo-paso(
-       dniParticipante=${participante.dni},
-       codCarrera=${carrera.cod},
-       codCompeticion=${codCompeticion}
-   )}">
-      Añadir nuevo tiempo de paso
-    </a>
-
     <table class="table table-striped">
       <thead>
       <tr>
@@ -70,7 +61,12 @@
       </tbody>
     </table>
 
-    <a class="btn btn-info mt-3" th:href="@{/carrera/{cod}/clasificacion(cod=${carrera.cod})}">Volver a la Clasificación</a>
+    <a class="btn btn-success" th:href="@{/registroTiempo/add-tiempo-paso(dniParticipante=${participante.dni},codCarrera=${carrera.cod},
+       codCompeticion=${codCompeticion})}">
+      Añadir nuevo tiempo de paso
+    </a>
+
+    <a class="btn btn-info" th:href="@{/carrera/{cod}/clasificacion(cod=${carrera.cod})}">Volver a la Clasificación</a>
   </div>
 </section>
 </body>

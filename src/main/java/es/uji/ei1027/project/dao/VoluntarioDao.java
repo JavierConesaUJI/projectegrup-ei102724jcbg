@@ -21,7 +21,7 @@ public class VoluntarioDao {
     }
 
     public void addVoluntario(Voluntario voluntario) {
-        jdbcTemplate.update("INSERT INTO Voluntario (dni, nombre, apellido, email, disponibilidad, estado) VALUES(?, ?, ?, ?, ?)",
+        jdbcTemplate.update("INSERT INTO Voluntario (dni, nombre, apellido, email, disponibilidad, estado) VALUES(?, ?, ?, ?, ?, ?)",
                 voluntario.getDni(), voluntario.getNombre(), voluntario.getApellido(), voluntario.getEmail(), voluntario.getDisponibilidad(), voluntario.isEstado());
     }
 

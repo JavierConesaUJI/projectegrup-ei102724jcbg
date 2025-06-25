@@ -27,12 +27,9 @@ public class CarreraController {
     private CategoriaEdadDao categoriaEdadDao;
     private CarreraCategoriaEdadDao carreraCategoriaEdadDao;
     private CompeticionDao competicionDao;
-
-    @Autowired
     private InscripcionDao inscripcionDao;
-
-    @Autowired
     private ParticipanteDao participanteDao;
+
     @Autowired
     public void setCarreraDao(CarreraDao carreraDao) {
         this.carreraDao=carreraDao;
@@ -52,6 +49,12 @@ public class CarreraController {
     public void setCarreraCategoriaEdadDao(CarreraCategoriaEdadDao carreraCategoriaEdadDao) {
         this.carreraCategoriaEdadDao = carreraCategoriaEdadDao;
     }
+
+    @Autowired
+    public void setInscripcionDao(InscripcionDao inscripcionDao) {this.inscripcionDao = inscripcionDao;}
+
+    @Autowired
+    public void setParticipanteDao(ParticipanteDao participanteDao) {this.participanteDao = participanteDao;}
 
     @RequestMapping("/list")
     public String listCarreras(Model model) {
@@ -188,7 +191,7 @@ public class CarreraController {
     public String listCarrerasPorCompeticion(
             @PathVariable String codCompeticion,
             @RequestParam(required = false) String orden,
-            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) String filtroNombre,
             @RequestParam(required = false) String sexo,
             @RequestParam(required = false) String categoria,
             @RequestParam(value = "confirmDelete", required = false) String confirmDeleteCodCarrera,
@@ -202,8 +205,8 @@ public class CarreraController {
         if (categoria != null && !categoria.isEmpty()) {
             carreras.removeIf(c -> !c.getCategoriasEdadString().contains(categoria));
         }
-        if (nombre != null && !nombre.isEmpty()) {
-            carreras.removeIf(c -> !c.toString().toLowerCase().contains(nombre.toLowerCase()));
+        if (filtroNombre != null && !filtroNombre.isEmpty()) {
+            carreras.removeIf(c -> !c.toString().toLowerCase().contains(filtroNombre.toLowerCase()));
         }
         if ("asc".equals(orden)) {
             carreras.sort(Comparator.comparingDouble(Carrera::getDistancia));
@@ -213,12 +216,12 @@ public class CarreraController {
 
         model.addAttribute("carreras", carreras);
         model.addAttribute("codCompeticion", codCompeticion);
-        model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
+        model.addAttribute("nombreCompeticion", carreraDao.getCompeticion(codCompeticion).getNombre());
 
         model.addAttribute("orden", orden);
         model.addAttribute("sexo", sexo);
         model.addAttribute("categoria", categoria);
-        model.addAttribute("nombre", nombre);
+        model.addAttribute("filtroNombre", filtroNombre);
 
 
         if (confirmDeleteCodCarrera != null && !confirmDeleteCodCarrera.isEmpty()) {
@@ -304,7 +307,8 @@ public class CarreraController {
     public String verClasificacion(
             @PathVariable String codCarrera,
             @RequestParam(required = false, defaultValue = "asc") String orden,
-            @RequestParam(required = false) String nombre,  // <- Nuevo parámetro
+            @RequestParam(required = false) String nombre,
+            @RequestParam(value = "confirmDeleteInscripcionCod", required = false) String confirmDeleteInscripcionCod,
             Model model) {
 
         Carrera carrera = carreraDao.getCarrera(codCarrera);
@@ -337,7 +341,19 @@ public class CarreraController {
         model.addAttribute("clasificacion", clasificacion);
         model.addAttribute("nombresParticipantes", nombresParticipantes);
         model.addAttribute("orden", orden);
-        model.addAttribute("nombre", nombre);  // <- para mantener valor en el input
+        model.addAttribute("nombre", nombre);
+
+        if (confirmDeleteInscripcionCod != null && !confirmDeleteInscripcionCod.isEmpty()) {
+            Inscripcion inscripcionToDelete = inscripcionDao.getInscripcion(confirmDeleteInscripcionCod);
+            if (inscripcionToDelete != null) {
+                Participante participanteDelete = participanteDao.getParticipante(inscripcionToDelete.getDniParticipante());
+                model.addAttribute("inscripcionToDelete", inscripcionToDelete);
+                model.addAttribute("participanteToDeleteNombre", (participanteDelete != null) ? (participanteDelete.getNombre() + " " + participanteDelete.getApellido()) : "participante desconocido");
+                model.addAttribute("tiempoToDelete", inscripcionToDelete.getTiempometa() != null ? inscripcionToDelete.getTiempometa().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")) : "no registrado");
+            } else {
+                model.addAttribute("mensajeError", "El tiempo a borrar no existe o la inscripción no fue encontrada.");
+            }
+        }
 
         return "carrera/clasificacion";
     }
@@ -399,26 +415,50 @@ public class CarreraController {
         return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
     }
 
+
     @GetMapping("/inscripcion/{codInscripcion}/delete-tiempo")
-    public String deleteTiempoFinal(@PathVariable String codInscripcion) {
+    public String initiateDeleteTiempoFinalConfirmation(@PathVariable String codInscripcion,
+                                                        RedirectAttributes redirectAttributes) {
         Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
-        if (inscripcion != null) {
-            inscripcion.setTiempometa(null);
-            inscripcionDao.updateInscripcion(inscripcion);
-            return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La inscripción con el tiempo a eliminar no fue encontrada.");
+            return "redirect:/competicion/list"; // O a una página de error más genérica si no hay carrera asociada
         }
-        return "redirect:/competicion/list";
+        return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion" +
+                "?confirmDeleteInscripcionCod=" + codInscripcion;
     }
 
 
-    @GetMapping("/{codCarrera}/clasificacion_publica")
-    public String verClasificacionPublica(
-            @PathVariable String codCarrera,
-            @RequestParam(required = false, defaultValue = "asc") String orden,
-            @RequestParam(required = false) String nombre,
-            Model model) {
+    @RequestMapping(value="/inscripcion/confirmDeleteTiempo", method = RequestMethod.POST)
+    public String confirmDeleteTiempoFinal(@RequestParam("codInscripcionToDelete") String codInscripcion,
+                                           @RequestParam("codCarreraRetorno") String codCarreraRetorno, // Para la redirección
+                                           RedirectAttributes redirectAttributes) {
 
-        verClasificacion(codCarrera, orden, nombre, model);
-        return "carrera/clasificacion_publica";
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
+
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "El tiempo final a borrar no fue encontrado.");
+            return "redirect:/carrera/" + codCarreraRetorno + "/clasificacion";
+        }
+
+        try {
+            inscripcion.setTiempometa(null);
+            inscripcionDao.updateInscripcion(inscripcion);
+
+            Carrera carrera = carreraDao.getCarrera(inscripcion.getCodCarrera());
+            Participante participante = participanteDao.getParticipante(inscripcion.getDniParticipante());
+            String nombreParticipante = (participante != null) ? (participante.getNombre() + " " + participante.getApellido()) : "desconocido";
+            String nombreCarrera = (carrera != null) ? carrera.getInicio() : "desconocida";
+
+
+            redirectAttributes.addFlashAttribute("mensajeExito",
+                    "El tiempo final del participante '" + nombreParticipante + "' en la carrera '" + nombreCarrera + "' ha sido borrado correctamente.");
+
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar borrar el tiempo final: " + e.getMessage());
+        }
+
+        return "redirect:/carrera/" + codCarreraRetorno + "/clasificacion";
     }
 }

@@ -5,10 +5,12 @@ import es.uji.ei1027.project.dao.PuntoControlDao;
 import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.PuntoControl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.UUID;
@@ -90,7 +92,8 @@ public class PuntoControlController {
     @RequestMapping(value="/confirmDelete", method = RequestMethod.POST)
     public String processDelete(@RequestParam("codPuntoControlToDelete") String cod,
                                 @RequestParam("codCarrera") String codCarrera,
-                                @RequestParam("codCompeticion") String codCompeticion ){
+                                @RequestParam("codCompeticion") String codCompeticion,
+                                RedirectAttributes redirectAttributes) {
         PuntoControl puntoControl = puntoControlDao.getPuntoControl(cod);
 
         if (puntoControl == null) {
@@ -99,8 +102,14 @@ public class PuntoControlController {
 
         try {
             puntoControlDao.deletePuntoControl(cod);
+            redirectAttributes.addFlashAttribute("mensajeExito", "Punto de control borrado correctamente.");
+
+        } catch (DataIntegrityViolationException e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se puede borrar el punto de control. Asegúrate de que no tenga registros de tiempo asociados.");
         } catch (Exception e) {
-            e.printStackTrace();
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar borrar la competición.");
         }
         return "redirect:/puntoControl/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }

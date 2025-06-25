@@ -23,6 +23,7 @@ public class Inscripcion {
     public LocalTime getTiempometa() {
         return tiempometa;
     }
+
     public void setTiempometa(LocalTime tiempometa) {
         this.tiempometa = tiempometa;
     }

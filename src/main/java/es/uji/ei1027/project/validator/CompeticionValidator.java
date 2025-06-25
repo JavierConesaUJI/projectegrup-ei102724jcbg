@@ -4,8 +4,6 @@ import es.uji.ei1027.project.model.Competicion;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
 
-import java.time.LocalDate;
-
 public class CompeticionValidator implements Validator {
 
 
