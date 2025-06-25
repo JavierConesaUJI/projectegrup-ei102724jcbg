@@ -304,7 +304,8 @@ public class CarreraController {
     public String verClasificacion(
             @PathVariable String codCarrera,
             @RequestParam(required = false, defaultValue = "asc") String orden,
-            @RequestParam(required = false) String nombre,  // <- Nuevo parámetro
+            @RequestParam(required = false) String nombre,
+            @RequestParam(value = "confirmDeleteTiempoCodInscripcion", required = false) String confirmDeleteTiempoCodInscripcion,
             Model model) {
 
         Carrera carrera = carreraDao.getCarrera(codCarrera);
@@ -338,6 +339,16 @@ public class CarreraController {
         model.addAttribute("nombresParticipantes", nombresParticipantes);
         model.addAttribute("orden", orden);
         model.addAttribute("nombre", nombre);  // <- para mantener valor en el input
+
+        if (confirmDeleteTiempoCodInscripcion != null && !confirmDeleteTiempoCodInscripcion.isEmpty()) {
+            Inscripcion inscripcionToDelete = inscripcionDao.getInscripcion(confirmDeleteTiempoCodInscripcion);
+            if (inscripcionToDelete != null) {
+                model.addAttribute("inscripcionToDelete", inscripcionToDelete);
+                model.addAttribute("nombreParticipanteToDelete", nombresParticipantes.get(inscripcionToDelete.getDniParticipante()));
+            } else {
+                model.addAttribute("mensajeError", "La inscripción para borrar el tiempo final no existe.");
+            }
+        }
 
         return "carrera/clasificacion";
     }
@@ -394,20 +405,33 @@ public class CarreraController {
 
     @PostMapping("/update-tiempo-final")
     public String processUpdateTiempoFinal(@ModelAttribute("inscripcion") Inscripcion inscripcion) {
-        // El método updateInscripcion que ya tienes debería funcionar aquí
         inscripcionDao.updateInscripcion(inscripcion);
         return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
     }
 
     @GetMapping("/inscripcion/{codInscripcion}/delete-tiempo")
-    public String deleteTiempoFinal(@PathVariable String codInscripcion) {
+    public String initiateDeleteTiempoFinalConfirmation(@PathVariable String codInscripcion, RedirectAttributes redirectAttributes) {
+        Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La inscripción no fue encontrada.");
+            return "redirect:/carrera/list";
+        }
+        return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion?confirmDeleteTiempoCodInscripcion=" + codInscripcion;
+    }
+
+    @PostMapping("/inscripcion/confirmDeleteTiempoFinal")
+    public String processDeleteTiempoFinal( @RequestParam("codInscripcionToDelete") String codInscripcion,
+                                            @RequestParam("codCarrera") String codCarrera,
+                                            RedirectAttributes redirectAttributes) {
         Inscripcion inscripcion = inscripcionDao.getInscripcion(codInscripcion);
         if (inscripcion != null) {
             inscripcion.setTiempometa(null);
             inscripcionDao.updateInscripcion(inscripcion);
+            redirectAttributes.addFlashAttribute("mensajeExito", "Tiempo final borrado correctamente.");
             return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
         }
-        return "redirect:/competicion/list";
+        redirectAttributes.addFlashAttribute("mensajeError", "No se pudo encontrar la inscripción para borrar el tiempo.");
+        return "redirect:/carrera/" + codCarrera + "/clasificacion";
     }
 
 
@@ -418,7 +442,7 @@ public class CarreraController {
             @RequestParam(required = false) String nombre,
             Model model) {
 
-        verClasificacion(codCarrera, orden, nombre, model);
+        verClasificacion(codCarrera, orden, nombre, null, model);
         return "carrera/clasificacion_publica";
     }
 }
