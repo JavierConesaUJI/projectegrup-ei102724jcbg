@@ -37,11 +37,37 @@
   <div class="competiciones container mt-4">
     <h2 class="mb-4">Carreras en las que estás inscrito:</h2>
 
+    <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeExito}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeError}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
     <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
 
-    <!-- Filtros de ordenación y por sexo -->
+    <div th:if="${carreraToDesinscribir}" class="alert alert-warning mt-3" role="alert">
+      <h4 class="alert-heading">Confirmar Desinscripción</h4>
+      <p>¿Estás seguro de que quieres desinscribirte de la carrera: <span th:text="${carreraToDesinscribir.inicio}"></span>?</p>
+      <p class="mb-0">Esta acción es irreversible y te eliminará de la lista de participantes de esta carrera.</p>
+      <hr>
+      <form th:action="@{/inscripcion/confirmDeleteInscripcion}" method="post" class="d-inline-block">
+        <input type="hidden" name="codCarreraToDelete" th:value="${carreraToDesinscribir.cod}" />
+        <input type="hidden" name="dniParticipanteToDelete" th:value="${participanteToDesinscribir.dni}" />
+        <button type="submit" class="btn btn-danger mr-2">Sí, Desinscribirme</button>
+      </form>
+      <a th:href="@{/carrera/porParticipante/{dni}(dni=${codParticipante})}" class="btn btn-secondary">No, Cancelar</a>
+    </div>
+
+    <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
+
     <form method="get" class="form-inline mb-4" th:action="@{'/carrera/porParticipante/' + ${codParticipante}}">
-      <!-- Botones de orden por distancia -->
       <div class="form-group mr-3">
         <label class="mr-2">Ordenar por:</label>
         <input type="hidden" name="sexo" th:value="${sexo}" />
@@ -50,7 +76,6 @@
       </div>
 
 
-      <!-- Select para sexo -->
       <div class="form-group ml-4">
         <label for="sexo" class="mr-2">Filtrar por sexo:</label>
         <select id="sexo" name="sexo" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
@@ -88,8 +113,7 @@
         <td th:text="${carrera.precio}"></td>
         <td>
           <a class="btn btn-danger btn-sm"
-             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}"
-             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">
+             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}">
             Desinscribirse
           </a>
         </td>

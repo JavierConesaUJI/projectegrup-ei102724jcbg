@@ -33,6 +33,33 @@
     <h3>Tiempos de paso de <span th:text="${participante.nombre} + ' ' + ${participante.apellido}"></span></h3>
     <h4>Carrera: <span th:text="${carrera.inicio}"></span></h4>
 
+    <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeExito}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeError}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div th:if="${registroTiempoToDelete}" class="alert alert-warning mt-3" role="alert">
+      <h4 class="alert-heading">Confirmar Borrado de Tiempo de Paso</h4>
+      <p>¿Estás seguro de que quieres eliminar el tiempo de paso de <span th:text="${nombreParticipanteToDelete}"></span> en el punto de control <span th:text="${nombrePuntoControlToDelete}"></span> (Tiempo: <span th:text="${#temporals.format(registroTiempoToDelete.tiempo, 'HH:mm:ss')}"></span>)?</p>
+      <p class="mb-0">Esta acción es irreversible.</p>
+      <hr>
+      <form th:action="@{/registroTiempo/confirmDeleteTiempoPaso}" method="post" class="d-inline-block">
+        <input type="hidden" name="codRegistroTiempo" th:value="${registroTiempoToDelete.cod}" />
+        <input type="hidden" name="codCarrera" th:value="${codCarrera}" />
+        <input type="hidden" name="codCompeticion" th:value="${codCompeticion}" />
+        <input type="hidden" name="dniParticipante" th:value="${dniParticipante}" />
+        <button type="submit" class="btn btn-danger mr-2">Sí, Borrar Tiempo</button>
+      </form>
+      <a th:href="@{/registroTiempo/porParticipante/{dniParticipante}(dniParticipante=${dniParticipante}, codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}" class="btn btn-secondary">No, Cancelar</a>
+    </div>
 
     <table class="table table-striped">
       <thead>
@@ -52,7 +79,10 @@
           <a class="btn btn-warning" th:href="@{/registroTiempo/update/{cod}(cod=${rt.cod}, codCarrera=${carrera.cod}, codCompeticion=${codCompeticion})}">Editar</a>
         </td>
         <td class="text-center">
-          <a class="btn btn-danger" th:href="@{/registroTiempo/delete/{cod}(cod=${rt.cod}, codCarrera=${carrera.cod}, codCompeticion=${codCompeticion})}">Borrar</a>
+          <a class="btn btn-danger"
+             th:href="@{/registroTiempo/delete/{cod}(cod=${rt.cod}, codCarrera=${carrera.cod}, codCompeticion=${codCompeticion})}">
+            Borrar
+          </a>
         </td>
       </tr>
       <tr th:if="${#lists.isEmpty(registrosTiempo)}">

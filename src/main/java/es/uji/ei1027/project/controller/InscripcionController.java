@@ -106,10 +106,31 @@ public class InscripcionController {
 
     @RequestMapping(value="/delete/{codCarrera}/{dniParticipante}", method = RequestMethod.GET)
     public String borrarInscripcion(@PathVariable String codCarrera,
-                                    @PathVariable String dniParticipante) {
+                                    @PathVariable String dniParticipante,
+                                    RedirectAttributes redirectAttributes) {
 
-        inscripcionDao.deleteByCarreraAndParticipante(codCarrera, dniParticipante);
-        return "redirect:/carrera/porParticipante/"+dniParticipante;
+        Inscripcion inscripcion = inscripcionDao.getInscripcionByCarreraAndParticipante(codCarrera, dniParticipante);
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La inscripción a desinscribir no fue encontrada.");
+            return "redirect:/carrera/porParticipante/" + dniParticipante;
+        }
+
+        String confirmParam = codCarrera + "_" + dniParticipante;
+        return "redirect:/carrera/porParticipante/" + dniParticipante + "?confirmDelete=" + confirmParam;
+    }
+
+    @RequestMapping(value="/confirmDeleteInscripcion", method = RequestMethod.POST)
+    public String processConfirmedDeleteInscripcion(@RequestParam("codCarreraToDelete") String codCarrera,
+                                                    @RequestParam("dniParticipanteToDelete") String dniParticipante,
+                                                    RedirectAttributes redirectAttributes) {
+        try {
+            inscripcionDao.deleteByCarreraAndParticipante(codCarrera, dniParticipante);
+            redirectAttributes.addFlashAttribute("mensajeExito", "¡Te has desinscrito de la carrera correctamente!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se pudo desinscribir de la carrera.");
+        }
+        return "redirect:/carrera/porParticipante/" + dniParticipante;
     }
 
 

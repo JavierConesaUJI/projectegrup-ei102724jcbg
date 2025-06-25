@@ -59,6 +59,16 @@ public class InscripcionDao {
         }
     }
 
+    public Inscripcion getInscripcionByCarreraAndParticipante(String codCarrera, String dniParticipante) {
+        try {
+            return jdbcTemplate.queryForObject(
+                    "SELECT * FROM inscripcion WHERE codCarrera = ? AND dniParticipante = ?",
+                    new InscripcionRowMapper(), codCarrera, dniParticipante);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
     public List<Inscripcion> getInscripcion() {
         try {
             return jdbcTemplate.query("SELECT * FROM inscripcion", new InscripcionRowMapper());

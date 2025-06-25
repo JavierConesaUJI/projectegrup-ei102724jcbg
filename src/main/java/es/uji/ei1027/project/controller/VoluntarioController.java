@@ -108,10 +108,55 @@ public class VoluntarioController {
         return "redirect:list";
     }
 
-    @RequestMapping(value="/delete/{dni}")
-    public String processDelete(@PathVariable String dni) {
-        voluntarioDao.deleteVoluntario(dni);
-        return "redirect:../list";
+    @PostMapping("/confirmDeleteVoluntario")
+    public String processDelete(
+            @RequestParam("dniVoluntario") String dniVoluntario,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            if (asignanDao.tieneAsignacionesActivas(dniVoluntario)) {
+                redirectAttributes.addFlashAttribute("mensajeError",
+                        "No se pudo borrar el voluntario porque sigue teniendo asignaciones activas.");
+                return "redirect:/voluntario/list";
+            }
+
+            voluntarioDao.deleteVoluntario(dniVoluntario);
+            redirectAttributes.addFlashAttribute("mensajeExito", "¡Voluntario eliminado correctamente!");
+        } catch (DataIntegrityViolationException e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se pudo eliminar el voluntario debido a restricciones de datos (ej. está asignado a un punto de control).");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar eliminar el voluntario: " + e.getMessage());
+        }
+        return "redirect:/voluntario/list";
+    }
+
+    @GetMapping("/delete/{dni}")
+    public String initiateDeleteVoluntarioConfirmation(
+            @PathVariable String dni,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        Voluntario voluntarioToDelete = voluntarioDao.getVoluntario(dni);
+        if (voluntarioToDelete == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "El voluntario a borrar no fue encontrado.");
+            return "redirect:/voluntario/list";
+        }
+
+        if (asignanDao.tieneAsignacionesActivas(dni)) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se puede borrar al voluntario '" + voluntarioToDelete.getNombre() + " " + voluntarioToDelete.getApellido() +
+                            "' porque está asignado a uno o más puntos de control. Por favor, desasígnelo primero.");
+            return "redirect:/voluntario/list";
+        }
+
+        model.addAttribute("voluntarioToDelete", voluntarioToDelete);
+
+        List<Voluntario> voluntarios = voluntarioDao.getVoluntarios();
+        model.addAttribute("voluntarios", voluntarios);
+
+        return "voluntario/list";
     }
 
     @GetMapping("/cambiarEstado/{dni}")

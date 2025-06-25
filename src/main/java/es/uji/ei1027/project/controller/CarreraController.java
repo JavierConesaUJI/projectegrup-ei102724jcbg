@@ -272,6 +272,7 @@ public class CarreraController {
     public String listCarrerasPorParticipante(@PathVariable String dni,
                                               @RequestParam(required = false) String orden,
                                               @RequestParam(required = false) String sexo,
+                                              @RequestParam(value = "confirmDelete", required = false) String confirmDeleteCodCarreraDni,
                                               Model model) {
         List<Carrera> carreras = carreraDao.getCarrerasPorParticipante(dni);
 
@@ -292,6 +293,27 @@ public class CarreraController {
         model.addAttribute("orden", orden);
         model.addAttribute("sexo", sexo);
 
+
+        if (confirmDeleteCodCarreraDni != null && !confirmDeleteCodCarreraDni.isEmpty()) {
+            String[] parts = confirmDeleteCodCarreraDni.split("_");
+            if (parts.length == 2) {
+                String codCarreraToConfirm = parts[0];
+                String dniParticipanteToConfirm = parts[1];
+
+                Carrera carreraToDelete = carreraDao.getCarrera(codCarreraToConfirm);
+                Participante participanteToConfirm = participanteDao.getParticipante(dniParticipanteToConfirm);
+
+                if (carreraToDelete != null && participanteToConfirm != null) {
+                    model.addAttribute("carreraToDesinscribir", carreraToDelete);
+                    model.addAttribute("participanteToDesinscribir", participanteToConfirm);
+                    model.addAttribute("confirmDeleteCodCarreraDni", confirmDeleteCodCarreraDni);
+                } else {
+                    model.addAttribute("mensajeError", "La inscripción a desinscribir no existe.");
+                }
+            } else {
+                model.addAttribute("mensajeError", "Parámetro de confirmación de desinscripción inválido.");
+            }
+        }
         return "carrera/listByParticipante";
     }
 
