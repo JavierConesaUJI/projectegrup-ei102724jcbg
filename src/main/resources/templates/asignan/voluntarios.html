@@ -49,7 +49,34 @@
   </div>
 </header>
 <section class="hero">
+
   <div class="competiciones">
+
+    <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeExito}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeError}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div th:if="${voluntarioToDelete}" class="alert alert-warning mt-3" role="alert">
+      <h4 class="alert-heading">Confirmar Desasignación de Voluntario</h4>
+      <p>¿Estás seguro de que quieres desasignar a <span th:text="${voluntarioToDelete.nombre} + ' ' + ${voluntarioToDelete.apellido}"></span> (DNI: <span th:text="${voluntarioToDelete.dni}"></span>) del punto de control <span th:text="${localizacion}"></span>?</p>
+      <p class="mb-0">Esta acción desvinculará al voluntario de este punto.</p>
+      <hr>
+      <form th:action="@{/asignan/confirmDeleteAsignan}" method="post" class="d-inline-block">
+        <input type="hidden" name="dniVoluntarioToDelete" th:value="${voluntarioToDelete.dni}" />
+        <input type="hidden" name="codPuntoControl" th:value="${codPuntoControl}" /> <button type="submit" class="btn btn-danger mr-2">Sí, Desasignar</button>
+      </form>
+      <a th:href="@{/asignan/voluntarios/{codPuntoControl}(codPuntoControl=${codPuntoControl})}" class="btn btn-secondary">No, Cancelar</a>
+    </div>
+
 <h2>Voluntarios asignados al punto de control <span th:text="${localizacion}"></span></h2>
 
 <table id="tablaAsignan" class="table table-striped">

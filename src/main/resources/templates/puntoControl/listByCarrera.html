@@ -44,6 +44,18 @@
             <button type="submit" class="btn btn-primary">Buscar</button>
         </form>
 
+        <div th:if="${puntoControlToDelete}" class="alert alert-warning mt-3" role="alert">
+            <h4 class="alert-heading">Confirmar Eliminación de Punto de Control</h4>
+            <p>¿Estás seguro de que quieres eliminar el punto de control: <span th:text="${puntoControlToDelete.localizacion}"></span> (Código: <span th:text="${puntoControlToDelete.cod}"></span>)?</p>
+            <p class="mb-0">Esta acción es irreversible y podría afectar a asignaciones de voluntarios.</p>
+            <hr>
+            <form th:action="@{/puntoControl/confirmDelete}" method="post" class="d-inline-block">
+                <input type="hidden" name="codPuntoControlToDelete" th:value="${puntoControlToDelete.cod}" />
+                <input type="hidden" name="codCarrera" th:value="${codCarrera}" /> <input type="hidden" name="codCompeticion" th:value="${codCompeticion}" /> <button type="submit" class="btn btn-danger mr-2">Sí, Eliminar Definitivamente</button>
+            </form>
+            <a th:href="@{/puntoControl/porCarrera/{codCarrera}(codCarrera=${codCarrera}, codCompeticion=${codCompeticion})}" class="btn btn-secondary">No, Cancelar</a>
+        </div>
+
         <table class="table table-striped">
             <thead>
             <tr>
@@ -58,7 +70,9 @@
             <tr th:each="punto : ${puntosControl}">
                 <td th:text="${punto.localizacion}"></td>
                 <td><a class="btn btn-warning" th:href="@{/puntoControl/update/{cod}(cod=${punto.cod})}">Editar</a></td>
-                <td><a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a></td>
+                <td>
+                    <a class="btn btn-danger" th:href="@{/puntoControl/delete/{cod}(cod=${punto.cod})}">Borrar</a>
+                </td>
                 <td><a class="btn btn-info" th:href="@{/asignan/add(codPuntoControl=${punto.cod})}">Asignar voluntario</a></td>
                 <td><a class="btn btn-info" th:href="@{/asignan/voluntarios/{cod}(cod=${punto.cod})}">Ver voluntarios</a></td>
             </tr>

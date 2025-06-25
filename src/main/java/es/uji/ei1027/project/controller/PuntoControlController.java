@@ -87,19 +87,22 @@ public class PuntoControlController {
         return "redirect:porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
 
-    @RequestMapping(value="/delete/{cod}", method = RequestMethod.GET)
-    public String processDelete(@PathVariable String cod){
+    @RequestMapping(value="/confirmDelete", method = RequestMethod.POST)
+    public String processDelete(@RequestParam("codPuntoControlToDelete") String cod,
+                                @RequestParam("codCarrera") String codCarrera,
+                                @RequestParam("codCompeticion") String codCompeticion ){
         PuntoControl puntoControl = puntoControlDao.getPuntoControl(cod);
 
-        puntoControlDao.deletePuntoControl(cod);
-
-        if (puntoControl != null) {
-            String codCarrera = puntoControl.getCodCarrera();
-            String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
-
+        if (puntoControl == null) {
             return "redirect:/puntoControl/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
         }
-        return "redirect:/error";
+
+        try {
+            puntoControlDao.deletePuntoControl(cod);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return "redirect:/puntoControl/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion;
     }
 
     @RequestMapping("/porCarrera/{codCarrera}")
@@ -107,6 +110,7 @@ public class PuntoControlController {
             @PathVariable String codCarrera,
             @RequestParam("codCompeticion") String codCompeticion,
             @RequestParam(name = "localizacion", required = false) String localizacion,
+            @RequestParam(value = "confirmDelete", required = false) String confirmDeleteCodPuntoControl,
             Model model) {
 
         List<PuntoControl> puntos = puntoControlDao.getPuntosPorCarrera(codCarrera);
@@ -121,11 +125,34 @@ public class PuntoControlController {
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("nombre", carreraDao.getCarrera(codCarrera).getInicio());
         model.addAttribute("puntosControl", puntos);
-        model.addAttribute("localizacion", localizacion); // mantener valor en el input
+        model.addAttribute("localizacion", localizacion);
+
+        if (confirmDeleteCodPuntoControl != null && !confirmDeleteCodPuntoControl.isEmpty()) {
+            PuntoControl puntoControlToDelete = puntoControlDao.getPuntoControl(confirmDeleteCodPuntoControl);
+            if (puntoControlToDelete != null) {
+                model.addAttribute("puntoControlToDelete", puntoControlToDelete);
+            } else {
+                model.addAttribute("mensajeError", "El punto de control a borrar no existe.");
+            }
+        }
+
         return "puntoControl/listByCarrera";
     }
 
+    @RequestMapping(value = "/delete/{cod}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String cod,
+                                             Model model) {
 
+        PuntoControl puntoControl = puntoControlDao.getPuntoControl(cod);
+        if (puntoControl == null) {
+            return "redirect:/puntoControl/list";
+        }
+
+        String codCarrera = puntoControl.getCodCarrera();
+        String codCompeticion = carreraDao.getCarrera(codCarrera).getCodCompeticion();
+
+        return "redirect:/puntoControl/porCarrera/" + codCarrera + "?codCompeticion=" + codCompeticion + "&confirmDelete=" + cod;
+    }
 
     @RequestMapping("/competicion/{codCompeticion}/list")
     public String listCompeticionCarreras(@PathVariable String codCompeticion, Model model) {

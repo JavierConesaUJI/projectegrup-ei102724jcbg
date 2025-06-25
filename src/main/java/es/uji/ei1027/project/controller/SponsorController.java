@@ -1,6 +1,7 @@
 package es.uji.ei1027.project.controller;
 
 import es.uji.ei1027.project.dao.SponsorDao;
+import es.uji.ei1027.project.model.Carrera;
 import es.uji.ei1027.project.model.Sponsor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -30,6 +31,7 @@ public class SponsorController {
     @RequestMapping("/list")
     public String listSponsors(@RequestParam(required = false) String nombre,
                                @RequestParam(required = false) String orden,
+                               @RequestParam(value = "confirmDelete", required = false) String confirmDeleteCodSponsor,
                                Model model) {
 
         List<Sponsor> sponsors = sponsorDao.getSponsors();
@@ -50,7 +52,27 @@ public class SponsorController {
         model.addAttribute("sponsors", sponsors);
         model.addAttribute("nombre", nombre);
         model.addAttribute("orden", orden);
+
+        if (confirmDeleteCodSponsor != null && !confirmDeleteCodSponsor.isEmpty()) {
+            Sponsor sponsorToDelete = sponsorDao.getSponsor(confirmDeleteCodSponsor);
+            if (sponsorToDelete != null) {
+                model.addAttribute("sponsorToDelete", sponsorToDelete);
+            } else {
+                model.addAttribute("mensajeError", "El sponsor a a borrar no existe.");
+            }
+        }
+
         return "sponsor/list";
+    }
+
+    @RequestMapping(value = "/delete/{cod}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String cod, RedirectAttributes redirectAttributes) {
+        Sponsor sponsor = sponsorDao.getSponsor(cod);
+        if (sponsor == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "El sponsor a eliminar no fue encontrada.");
+            return "redirect:/sponsor/list";
+        }
+        return "redirect:/sponsor/list?confirmDelete=" + cod;
     }
 
 
@@ -90,8 +112,16 @@ public class SponsorController {
         return "redirect:list";
     }
 
-    @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod, RedirectAttributes redirectAttributes) { // Añadido RedirectAttributes
+    @RequestMapping(value="/confirmDelete", method = RequestMethod.POST)
+    public String processDelete(@RequestParam("codSponsorToDelete") String cod,
+                                RedirectAttributes redirectAttributes) {
+        Sponsor sponsor = sponsorDao.getSponsor(cod);
+
+        if (sponsor == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "El sponsor que intentas borrar no existe.");
+            return "redirect:/sponsor/list";
+        }
+
         try {
             sponsorDao.deleteSponsor(cod);
             redirectAttributes.addFlashAttribute("mensajeExito", "Sponsor borrado correctamente.");
@@ -105,7 +135,7 @@ public class SponsorController {
                     "Ocurrió un error inesperado al intentar borrar el sponsor.");
             return "redirect:/sponsor/list";
         }
-        return "redirect:/sponsor/list"; // Ruta absoluta
+        return "redirect:/sponsor/list";
     }
 
 

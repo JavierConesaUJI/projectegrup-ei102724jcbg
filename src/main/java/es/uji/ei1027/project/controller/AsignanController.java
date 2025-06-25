@@ -97,20 +97,23 @@ public class AsignanController {
     }
 
 
-    @GetMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}")
+    /*@GetMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}")
     public String deleteAsignan(@PathVariable String dniVoluntario, @PathVariable String codPuntoControl) {
         asignanDao.deleteAsignan(dniVoluntario, codPuntoControl);
         return "redirect:/asignan/voluntarios/" + codPuntoControl;
-    }
+    }*/
 
-    @RequestMapping(value="/delete/{dniVoluntario}/{codPuntoControl}")
-    public String processDelete(@PathVariable String dniVoluntario, @PathVariable String codPuntoControlString) {
+    @RequestMapping(value = "/confirmDeleteAsignan", method = RequestMethod.POST)
+    public String processDelete(@RequestParam("dniVoluntarioToDelete") String dniVoluntario,
+                                @RequestParam("codPuntoControl") String codPuntoControlString) {
         asignanDao.deleteAsignan(dniVoluntario, codPuntoControlString);
-        return "redirect:../list";
+        return "redirect:/asignan/voluntarios/" + codPuntoControlString;
     }
 
     @RequestMapping("/voluntarios/{codPuntoControl}")
-    public String listVoluntariosPorPuntoControl(@PathVariable String codPuntoControl, Model model) {
+    public String listVoluntariosPorPuntoControl(@PathVariable String codPuntoControl,
+                                                 @RequestParam(value = "confirmDeleteDni", required = false) String confirmDeleteDni,
+                                                 Model model) {
         List<Asignan> asignaciones = asignanDao.getVoluntariosByPuntoControl(codPuntoControl);
         List<Voluntario> voluntarios = new ArrayList<>();
         for (Asignan asignacion : asignaciones) {
@@ -132,9 +135,30 @@ public class AsignanController {
         model.addAttribute("codCarrera", codCarrera);
         model.addAttribute("codCompeticion", codCompeticion);
 
+        if (confirmDeleteDni != null && !confirmDeleteDni.isEmpty()) {
+            Voluntario voluntarioToDelete = voluntarioDao.getVoluntario(confirmDeleteDni);
+            if (voluntarioToDelete != null) {
+                model.addAttribute("voluntarioToDelete", voluntarioToDelete);
+                // Ya tenemos el codPuntoControl y el dniVoluntarioToDelete, suficiente para el formulario
+            } else {
+                model.addAttribute("mensajeError", "El voluntario a desasignar no existe.");
+            }
+        }
         return "asignan/voluntarios";
     }
 
+    @RequestMapping(value = "/delete/{dniVoluntario}/{codPuntoControl}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String dniVoluntario,
+                                             @PathVariable String codPuntoControl,
+                                             Model model) {
+
+        Asignan asignan = asignanDao.getAsignan(dniVoluntario, codPuntoControl);
+        if (asignan == null) {
+            model.addAttribute("mensajeError", "La asignación a eliminar no fue encontrada.");
+        }
+
+        return "redirect:/asignan/voluntarios/" + codPuntoControl + "?confirmDeleteDni=" + dniVoluntario;
+    }
 
     @RequestMapping("/porCarrera/{codCarrera}")
     public String listPuntosPorCarrera(@PathVariable String codCarrera,
