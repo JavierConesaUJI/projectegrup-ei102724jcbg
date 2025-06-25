@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/aportacion")
@@ -41,11 +42,18 @@ public class AportacionController {
         return "aportacion/add";
     }
 
+    @RequestMapping(value = "/confirmDeleteAportacion", method = RequestMethod.POST)
+    public String processDelete(@RequestParam("codCompeticion") String codCompeticion,
+                                                   @RequestParam("codSponsorToDelete") String codSponsor,
+                                                   RedirectAttributes redirectAttributes) {
+        try {
+            aportacionDao.deleteAportacion(codCompeticion, codSponsor);
+            redirectAttributes.addFlashAttribute("mensajeExito", "Sponsor desvinculado de la competición correctamente.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Error");
+        }
 
-
-    @RequestMapping(value="/delete/{codCompeticion}/{codSponsor}")
-    public String processDelete(@PathVariable String codCompeticion, @PathVariable String codSponsor) {
-        aportacionDao.deleteAportacion(codCompeticion, codSponsor);
         return "redirect:/competicion/sponsor/porCompeticion/" + codCompeticion;
     }
 
@@ -53,6 +61,20 @@ public class AportacionController {
     public String addSponsorToCompeticion(@PathVariable String codCompeticion, @ModelAttribute("aportacion") Aportacion aportacion) {
         aportacion.setCodCompeticion(codCompeticion);
         aportacionDao.addAportacion(aportacion);
-        return "redirect:/competicion/list";
+        return "redirect:/competicion/sponsor/porCompeticion/" + codCompeticion;
+    }
+
+    @RequestMapping(value = "/delete/{codCompeticion}/{codSponsor}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String codCompeticion,
+                                             @PathVariable String codSponsor,
+                                             RedirectAttributes redirectAttributes) {
+
+        Aportacion aportacion = aportacionDao.getAportacion(codCompeticion, codSponsor);
+        if (aportacion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La aportación a eliminar no fue encontrada.");
+            return "redirect:/aportacion/competicion/sponsor/porCompeticion/" + codCompeticion;
+        }
+
+        return "redirect:/competicion/sponsor/porCompeticion/" + codCompeticion + "?confirmDeleteCodSponsor=" + codSponsor;
     }
 }

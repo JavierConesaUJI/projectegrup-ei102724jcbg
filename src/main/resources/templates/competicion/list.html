@@ -48,6 +48,18 @@
       </button>
     </div>
 
+    <div th:if="${competicionToDelete}" class="alert alert-warning mt-3" role="alert">
+      <h4 class="alert-heading">Confirmar Eliminación de Competición</h4>
+      <p>¿Estás seguro de que quieres eliminar la competición: <span th:text="${competicionToDelete.nombre}"></span> (Código: <span th:text="${competicionToDelete.cod}"></span>)?</p>
+      <p class="mb-0">Esta acción es irreversible.</p>
+      <hr>
+      <form th:action="@{/competicion/confirmDeleteCompeticion}" method="post" class="d-inline-block">
+        <input type="hidden" name="codCompeticionToDelete" th:value="${competicionToDelete.cod}" />
+        <button type="submit" class="btn btn-danger mr-2">Sí, Eliminar Definitivamente</button>
+      </form>
+      <a th:href="@{/competicion/list}" class="btn btn-secondary">No, Cancelar</a>
+    </div>
+
     <form method="get" class="form-row mb-3" th:action="@{/competicion/list}">
       <div class="col">
         <input class="form-control" type="text" name="nombre" placeholder="Buscar por nombre" th:value="${nombreBuscado}" />

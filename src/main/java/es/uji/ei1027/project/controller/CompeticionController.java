@@ -44,7 +44,8 @@ public class CompeticionController {
     @RequestMapping("/list")
     public String listCompeticiones(Model model,
                                     @RequestParam(required = false) String nombre,
-                                    @RequestParam(required = false) String orden) {
+                                    @RequestParam(required = false) String orden,
+                                    @RequestParam(value = "confirmDeleteCod", required = false) String confirmDeleteCod) {
         List<Competicion> lista = competicionDao.getCompeticion();
 
         if (nombre != null && !nombre.isEmpty()) {
@@ -73,6 +74,15 @@ public class CompeticionController {
         model.addAttribute("competicion", lista);
         model.addAttribute("nombreBuscado", nombre);
         model.addAttribute("orden", orden);
+
+        if (confirmDeleteCod != null && !confirmDeleteCod.isEmpty()) {
+            Competicion competicionToDelete = competicionDao.getCompeticion(confirmDeleteCod);
+            if (competicionToDelete != null) {
+                model.addAttribute("competicionToDelete", competicionToDelete);
+            } else {
+                model.addAttribute("mensajeError", "La competición a borrar no existe.");
+            }
+        }
 
         return "competicion/list";
     }
@@ -115,6 +125,7 @@ public class CompeticionController {
         model.addAttribute("competicion", lista);
         model.addAttribute("nombreBuscado", nombre);
         model.addAttribute("orden", orden);
+
         return "competicion/viewersList";
     }
 
@@ -170,8 +181,9 @@ public class CompeticionController {
         return "redirect:list";
     }
 
-    @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod, RedirectAttributes redirectAttributes) { // Añadido RedirectAttributes
+    @RequestMapping(value="/confirmDeleteCompeticion", method = RequestMethod.POST)
+    public String processConfirmedDeleteCompeticion(@RequestParam("codCompeticionToDelete") String cod,
+                                                    RedirectAttributes redirectAttributes) {
         try {
             competicionDao.deleteCompeticion(cod);
             redirectAttributes.addFlashAttribute("mensajeExito", "Competición borrada correctamente.");
@@ -180,15 +192,23 @@ public class CompeticionController {
             redirectAttributes.addFlashAttribute("mensajeError",
                     "No se puede borrar la competición. Asegúrate de que no tenga carreras o sponsors asociados.");
 
-            return "redirect:/competicion/list";
         } catch (Exception e) {
 
             redirectAttributes.addFlashAttribute("mensajeError",
                     "Ocurrió un error inesperado al intentar borrar la competición.");
-            return "redirect:/competicion/list";
         }
 
         return "redirect:/competicion/list";
+    }
+
+    @RequestMapping(value="/delete/{cod}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String cod, RedirectAttributes redirectAttributes) {
+        Competicion competicion = competicionDao.getCompeticion(cod);
+        if (competicion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La competición a eliminar no fue encontrada.");
+            return "redirect:/competicion/list";
+        }
+        return "redirect:/competicion/list?confirmDeleteCod=" + cod;
     }
 
     private String generateCompeticionCode() {
@@ -208,6 +228,8 @@ public class CompeticionController {
             @PathVariable String cod,
             @RequestParam(required = false) String nombre,
             @RequestParam(required = false) String orden,
+            @RequestParam(value = "confirmDeleteCodSponsor", required = false) String confirmDeleteCodSponsor,
+
             Model model) {
 
         Competicion competicion = competicionDao.getCompeticion(cod);
@@ -232,6 +254,15 @@ public class CompeticionController {
         model.addAttribute("sponsors", sponsors);
         model.addAttribute("nombre", nombre);
         model.addAttribute("orden", orden);
+
+        if (confirmDeleteCodSponsor != null && !confirmDeleteCodSponsor.isEmpty()) {
+            Sponsor sponsorToDelete = sponsorDao.getSponsor(confirmDeleteCodSponsor);
+            if (sponsorToDelete != null) {
+                model.addAttribute("sponsorToDelete", sponsorToDelete);
+            } else {
+                model.addAttribute("mensajeError", "El sponsor a desvincular no existe.");
+            }
+        }
 
         return "sponsor/porCompeticion";
     }
