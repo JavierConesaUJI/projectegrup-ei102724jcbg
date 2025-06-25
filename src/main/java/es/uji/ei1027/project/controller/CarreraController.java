@@ -63,15 +63,50 @@ public class CarreraController {
     }
 
     @RequestMapping("/viewersList/{codCompeticion}")
-    public String viewersListCarreras(@PathVariable String codCompeticion, Model model, HttpSession session){
-        model.addAttribute("carreras", carreraDao.getCarrerasPorCompeticion(codCompeticion));
+    public String viewersListCarreras(@PathVariable String codCompeticion,
+                                      @RequestParam(required = false) String orden,
+                                      @RequestParam(required = false) String sexo,
+                                      @RequestParam(required = false) String categoria,
+                                      Model model,
+                                      HttpSession session) {
+
+        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
+
+        // Filtro por sexo
+        if (sexo != null && !sexo.isEmpty()) {
+            String sexoFiltrado = sexo.trim().toLowerCase();
+            carreras.removeIf(c -> c.getCategoriaSexo() == null ||
+                    !c.getCategoriaSexo().trim().equalsIgnoreCase(sexoFiltrado));
+        }
+
+        // Filtro por categoría de edad (usa lista de strings)
+        if (categoria != null && !categoria.isEmpty()) {
+            String categoriaFiltrada = categoria.trim().toLowerCase();
+            carreras.removeIf(c -> c.getCategoriasEdadSeleccionadas() == null ||
+                    c.getCategoriasEdadSeleccionadas().stream()
+                            .noneMatch(cat -> cat.trim().equalsIgnoreCase(categoriaFiltrada)));
+        }
+
+        // Orden por distancia
+        if (orden != null) {
+            switch (orden) {
+                case "asc" -> carreras.sort(Comparator.comparingDouble(Carrera::getDistancia));
+                case "desc" -> carreras.sort(Comparator.comparingDouble(Carrera::getDistancia).reversed());
+            }
+        }
+
+        model.addAttribute("carreras", carreras);
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("nombre", carreraDao.getCompeticion(codCompeticion).getNombre());
 
-        session.getAttribute("returnUrl");
+        model.addAttribute("orden", orden);
+        model.addAttribute("sexo", sexo);
+        model.addAttribute("categoria", categoria);
 
         return "carrera/viewersList";
     }
+
+
 
     @GetMapping(value="/add")
     public String addCarrera(@RequestParam String codCompeticion,
@@ -191,7 +226,6 @@ public class CarreraController {
     public String listCarrerasPorCompeticion(
             @PathVariable String codCompeticion,
             @RequestParam(required = false) String orden,
-            @RequestParam(required = false) String filtroNombre,
             @RequestParam(required = false) String sexo,
             @RequestParam(required = false) String categoria,
             @RequestParam(value = "confirmDelete", required = false) String confirmDeleteCodCarrera,
@@ -199,15 +233,27 @@ public class CarreraController {
 
         List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
 
+        // Filtro por sexo
         if (sexo != null && !sexo.isEmpty()) {
-            carreras.removeIf(c -> !c.getCategoriaSexo().equalsIgnoreCase(sexo));
+            String sexoFiltrado = sexo.trim().toLowerCase();
+            carreras = carreras.stream()
+                    .filter(c -> {
+                        String catSexo = c.getCategoriaSexo();
+                        return catSexo != null && catSexo.trim().toLowerCase().equals(sexoFiltrado);
+                    })
+                    .toList();
         }
+
+        // Filtro por categoría de edad
         if (categoria != null && !categoria.isEmpty()) {
-            carreras.removeIf(c -> !c.getCategoriasEdadString().contains(categoria));
+            String categoriaFiltrada = categoria.trim().toLowerCase();
+            carreras.removeIf(c ->
+                    c.getCategoriasEdadSeleccionadas() == null ||
+                            c.getCategoriasEdadSeleccionadas().stream()
+                                    .noneMatch(cat -> cat.trim().equalsIgnoreCase(categoriaFiltrada))
+            );
         }
-        if (filtroNombre != null && !filtroNombre.isEmpty()) {
-            carreras.removeIf(c -> !c.toString().toLowerCase().contains(filtroNombre.toLowerCase()));
-        }
+        // Orden por distancia
         if ("asc".equals(orden)) {
             carreras.sort(Comparator.comparingDouble(Carrera::getDistancia));
         } else if ("desc".equals(orden)) {
@@ -217,12 +263,9 @@ public class CarreraController {
         model.addAttribute("carreras", carreras);
         model.addAttribute("codCompeticion", codCompeticion);
         model.addAttribute("nombreCompeticion", carreraDao.getCompeticion(codCompeticion).getNombre());
-
         model.addAttribute("orden", orden);
         model.addAttribute("sexo", sexo);
         model.addAttribute("categoria", categoria);
-        model.addAttribute("filtroNombre", filtroNombre);
-
 
         if (confirmDeleteCodCarrera != null && !confirmDeleteCodCarrera.isEmpty()) {
             Carrera carreraToDelete = carreraDao.getCarrera(confirmDeleteCodCarrera);
@@ -235,6 +278,8 @@ public class CarreraController {
 
         return "carrera/listByCompeticion";
     }
+
+
 
 
     @RequestMapping(value = "/delete/{cod}", method = RequestMethod.GET)
@@ -276,12 +321,14 @@ public class CarreraController {
                                               Model model) {
         List<Carrera> carreras = carreraDao.getCarrerasPorParticipante(dni);
 
+        // Filtro por sexo
         if (sexo != null && !sexo.isEmpty()) {
             carreras = carreras.stream()
                     .filter(c -> c.getCategoriaSexo().equalsIgnoreCase(sexo))
                     .toList();
         }
 
+        // Ordenar por distancia
         if ("asc".equalsIgnoreCase(orden)) {
             carreras.sort(Comparator.comparing(Carrera::getDistancia));
         } else if ("desc".equalsIgnoreCase(orden)) {
@@ -293,7 +340,7 @@ public class CarreraController {
         model.addAttribute("orden", orden);
         model.addAttribute("sexo", sexo);
 
-
+        // Lógica de confirmación de desinscripción
         if (confirmDeleteCodCarreraDni != null && !confirmDeleteCodCarreraDni.isEmpty()) {
             String[] parts = confirmDeleteCodCarreraDni.split("_");
             if (parts.length == 2) {
@@ -314,8 +361,10 @@ public class CarreraController {
                 model.addAttribute("mensajeError", "Parámetro de confirmación de desinscripción inválido.");
             }
         }
-        return "carrera/listByParticipante";
+
+        return "carrera/listByParticipante"; // Asegúrate de que el nombre coincide con tu plantilla HTML
     }
+
 
 
 
@@ -489,7 +538,44 @@ public class CarreraController {
             @RequestParam(required = false) String nombre,
             Model model) {
 
-        verClasificacion(codCarrera, orden, nombre, null, model);
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
+        if (carrera == null) {
+            return "redirect:/competicion/list";
+        }
+
+        // Obtener clasificación ordenada (asc o desc)
+        List<Inscripcion> clasificacion = inscripcionDao.getClasificacionPorCarrera(codCarrera, orden);
+
+        // Obtener nombres de participantes
+        Map<String, String> nombresParticipantes = new HashMap<>();
+        for (Inscripcion inscripcion : clasificacion) {
+            Participante p = participanteDao.getParticipante(inscripcion.getDniParticipante());
+            if (p != null) {
+                String nombreCompleto = p.getNombre() + " " + p.getApellido();
+                nombresParticipantes.put(inscripcion.getDniParticipante(), nombreCompleto);
+            }
+        }
+
+        // Filtro por nombre si se especificó
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            String nombreLower = nombre.toLowerCase();
+            clasificacion = clasificacion.stream()
+                    .filter(insc -> {
+                        String nombreCompleto = nombresParticipantes.get(insc.getDniParticipante());
+                        return nombreCompleto != null && nombreCompleto.toLowerCase().contains(nombreLower);
+                    })
+                    .collect(Collectors.toList());
+        }
+
+        // Añadir al modelo
+        model.addAttribute("carrera", carrera);
+        model.addAttribute("clasificacion", clasificacion);
+        model.addAttribute("nombresParticipantes", nombresParticipantes);
+        model.addAttribute("orden", orden);
+        model.addAttribute("nombre", nombre);
+
         return "carrera/clasificacion_publica";
     }
+
+
 }

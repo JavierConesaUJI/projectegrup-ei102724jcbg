@@ -7,7 +7,7 @@
   <link rel="icon" href="/img/montanas.png">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="header">
@@ -17,17 +17,17 @@
   <div class="accesos">
     <div class="loggeduser" th:object="${session}">
       <p th:if="*{user == null}">
-        No autenticado <a href="/login/participante" th:href="@{/login/participante}">Entrar</a>
+        No autenticado <a th:href="@{/login/participante}">Entrar</a>
       </p>
       <p th:unless="*{user == null}">
         <span th:if="*{user.tipoUsuario == 'promotor'}">
-          <a href="/promotor/index" th:href="@{/promotor/index}">Página principal</a>
+          <a th:href="@{/promotor/index}">Página principal</a>
         </span>
         <span th:if="*{user.tipoUsuario == 'participante'}">
-          <a href="/participante/index" th:href="@{/participante/index}">Página principal</a>
+          <a th:href="@{/participante/index}">Página principal</a>
         </span>
         <span>Autenticado como <span th:text="*{user.username}"></span></span>
-        <a href="/logout" th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
+        <a th:href="@{/logout}" class="access-link-logout">Cerrar Sesión</a>
       </p>
     </div>
   </div>
@@ -37,6 +37,7 @@
   <div class="competiciones container mt-4">
     <h2 class="mb-4">Carreras en las que estás inscrito:</h2>
 
+    <!-- Mensajes -->
     <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
       <span th:text="${mensajeExito}"></span>
       <button type="button" class="close" data-dismiss="alert" aria-label="Close">
@@ -52,6 +53,7 @@
 
     <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
 
+    <!-- Confirmar desinscripción -->
     <div th:if="${carreraToDesinscribir}" class="alert alert-warning mt-3" role="alert">
       <h4 class="alert-heading">Confirmar Desinscripción</h4>
       <p>¿Estás seguro de que quieres desinscribirte de la carrera: <span th:text="${carreraToDesinscribir.inicio}"></span>?</p>
@@ -65,28 +67,31 @@
       <a th:href="@{/carrera/porParticipante/{dni}(dni=${codParticipante})}" class="btn btn-secondary">No, Cancelar</a>
     </div>
 
-    <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
-
+    <!-- Filtros de búsqueda -->
     <form method="get" class="form-inline mb-4" th:action="@{'/carrera/porParticipante/' + ${codParticipante}}">
-      <div class="form-group mr-3">
-        <label class="mr-2">Ordenar por:</label>
-        <input type="hidden" name="sexo" th:value="${sexo}" />
-        <button type="submit" name="orden" value="asc" class="btn btn-primary mr-2">Distancia ↑</button>
-        <button type="submit" name="orden" value="desc" class="btn btn-primary">Distancia ↓</button>
-      </div>
+      <label class="mr-2 font-weight-bold">Buscar por:</label>
 
-
-      <div class="form-group ml-4">
-        <label for="sexo" class="mr-2">Filtrar por sexo:</label>
-        <select id="sexo" name="sexo" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
-          <option value="" th:selected="${sexo == null}">Todos</option>
-          <option value="masculino" th:selected="${sexo == 'masculino'}">Masculino</option>
-          <option value="femenino" th:selected="${sexo == 'femenino'}">Femenino</option>
-          <option value="mixto" th:selected="${sexo == 'mixto'}">Mixto</option>
+      <div class="form-group mr-2">
+        <label for="orden" class="sr-only">Ordenar por</label>
+        <select class="form-control" id="orden" name="orden">
+          <option value="">Ordenar por distancia</option>
+          <option value="asc" th:selected="${orden == 'asc'}">Distancia (menor a mayor)</option>
+          <option value="desc" th:selected="${orden == 'desc'}">Distancia (mayor a menor)</option>
         </select>
       </div>
-    </form>
 
+      <div class="form-group mr-2">
+        <label for="sexo" class="sr-only">Filtrar por sexo</label>
+        <select id="sexo" name="sexo" class="form-control">
+          <option value="" th:selected="${sexo == null}">Sexo (todos)</option>
+          <option value="masculino" th:selected="${sexo == 'Masculino'}">Masculino</option>
+          <option value="femenino" th:selected="${sexo == 'Femenino'}">Femenino</option>
+          <option value="mixto" th:selected="${sexo == 'Mixto'}">Mixto</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
 
     <!-- Tabla de carreras -->
     <table id="tablaCarrerasParticipante" class="table table-striped">
