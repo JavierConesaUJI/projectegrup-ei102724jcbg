@@ -410,7 +410,6 @@ public class CarreraController {
 
     @PostMapping("/update-tiempo-final")
     public String processUpdateTiempoFinal(@ModelAttribute("inscripcion") Inscripcion inscripcion) {
-        // El método updateInscripcion que ya tienes debería funcionar aquí
         inscripcionDao.updateInscripcion(inscripcion);
         return "redirect:/carrera/" + inscripcion.getCodCarrera() + "/clasificacion";
     }
@@ -460,5 +459,15 @@ public class CarreraController {
         }
 
         return "redirect:/carrera/" + codCarreraRetorno + "/clasificacion";
+    }
+    @GetMapping("/{codCarrera}/clasificacion_publica")
+    public String verClasificacionPublica(
+            @PathVariable String codCarrera,
+            @RequestParam(required = false, defaultValue = "asc") String orden,
+            @RequestParam(required = false) String nombre,
+            Model model) {
+
+        verClasificacion(codCarrera, orden, nombre, null, model);
+        return "carrera/clasificacion_publica";
     }
 }
