@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -49,7 +50,8 @@ public class ClubController {
 
 
     @RequestMapping("/areaPersonalClub")
-    public String areaPersonalClub(Model model, HttpSession session) {
+    public String areaPersonalClub(Model model, HttpSession session,
+                                   @RequestParam(value = "confirmSalirDni", required = false) String confirmSalirDni) {
         UserDetails user = (UserDetails) session.getAttribute("user");
 
         if (user == null || !user.getTipoUsuario().equals("participante")) {
@@ -62,7 +64,7 @@ public class ClubController {
         if (participante == null) {
             session.invalidate();
             model.addAttribute("message", "Error: No se pudieron cargar sus datos de participante. Por favor, inicie sesión de nuevo.");
-            return "redirect:/login";
+            return "redirect:/login/participante";
         }
         model.addAttribute("participante", participante);
 
@@ -83,6 +85,15 @@ public class ClubController {
         } else {
             // El participante no tiene un club asignado (clubCif es null o vacío)
             model.addAttribute("message", "Actualmente no estás asociado a ningún club. ¡Anímate a unirte a uno!");
+        }
+        if (confirmSalirDni != null && !confirmSalirDni.isEmpty()) {
+            // Aseguramos que el DNI del participante en sesión sea el mismo que se pidió confirmar
+            if (participante.getDni().equals(confirmSalirDni)) {
+                model.addAttribute("confirmSalirParticipanteDni", participante.getDni());
+                model.addAttribute("confirmSalirClubNombre", (participante.getClubCif() != null && !participante.getClubCif().isEmpty() && clubDao.getClub(participante.getClubCif()) != null) ? clubDao.getClub(participante.getClubCif()).getNombre() : "tu club");
+            } else {
+                model.addAttribute("mensajeError", "Solicitud de confirmación inválida.");
+            }
         }
 
         return "club/areaPersonalClub";
@@ -123,6 +134,103 @@ public class ClubController {
     public String processDelete(@PathVariable String cif) {
         clubDao.deleteClub(cif);
         return "redirect:../list";
+    }
+
+    @GetMapping("/unirse/{cif}")
+    public String unirseClub(@PathVariable String cif,
+                             HttpSession session,
+                             RedirectAttributes redirectAttributes) {
+        UserDetails user = (UserDetails) session.getAttribute("user");
+
+        if (user == null || !user.getTipoUsuario().equals("participante")) {
+            return "redirect:/login/participante";
+        }
+        Participante participante = participanteDao.getParticipante(user.getUsername());
+
+        Club club = clubDao.getClub(cif);
+        if (club == null) {
+            redirectAttributes.addFlashAttribute("error", "El club al que intentas unirte no existe.");
+            return "redirect:/club/list";
+        }
+        if (participante.getClubCif() != null && !participante.getClubCif().isEmpty()) {
+            if (participante.getClubCif().equals(cif)) {
+                redirectAttributes.addFlashAttribute("info", "Ya eres miembro de este club.");
+            } else {
+                redirectAttributes.addFlashAttribute("error", "Ya eres miembro del club '" + clubDao.getClub(participante.getClubCif()).getNombre() + "'. Debes salir de tu club actual para unirte a otro.");
+            }
+            return "redirect:/club/list";
+        }
+        try {
+            participante.setClubCif(cif);
+            participanteDao.updateParticipante(participante);
+
+            session.setAttribute("participante", participante);
+
+            redirectAttributes.addFlashAttribute("mensajeExito", "¡Te has unido correctamente al club '" + club.getNombre() + "'!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError", "Error al unirte al club '" + club.getNombre() + "': " + e.getMessage());
+        }
+
+        return "redirect:/club/areaPersonalClub";
+    }
+
+    @PostMapping("/confirmSalir")
+    public String confirmSalirClub(HttpSession session,
+                                   RedirectAttributes redirectAttributes,
+                                   @RequestParam("participanteDni") String participanteDniConfirm) {
+
+        Participante participante = (Participante) session.getAttribute("participante");
+        UserDetails user = (UserDetails) session.getAttribute("user");
+
+        if (participante == null || user == null || !user.getTipoUsuario().equals("participante") || !participante.getDni().equals(participanteDniConfirm)) {
+            redirectAttributes.addFlashAttribute("error", "Acceso denegado o sesión inválida para esta acción.");
+            return "redirect:/login/participante";
+        }
+
+        if (participante.getClubCif() == null || participante.getClubCif().isEmpty()) {
+            redirectAttributes.addFlashAttribute("info", "Actualmente no estás asociado a ningún club.");
+            return "redirect:/club/areaPersonalClub";
+        }
+
+        String cifClubActual = participante.getClubCif();
+        String nombreClub = null;
+
+        try {
+            Club clubActual = clubDao.getClub(cifClubActual);
+            if (clubActual != null) {
+                nombreClub = clubActual.getNombre();
+            }
+
+            participante.setClubCif(null);
+            participanteDao.updateParticipante(participante);
+
+            session.setAttribute("participante", participante);
+
+            redirectAttributes.addFlashAttribute("mensajeExito", "Has salido del club '" + nombreClub + "' correctamente.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError", "Error al salir del club '" + nombreClub + "': " + e.getMessage());
+        }
+
+        return "redirect:/club/areaPersonalClub";
+    }
+
+    @GetMapping("/salir")
+    public String initiateSalirClubConfirmation(HttpSession session,
+                                                RedirectAttributes redirectAttributes) {
+        Participante participante = (Participante) session.getAttribute("participante");
+        UserDetails user = (UserDetails) session.getAttribute("user");
+
+        if (participante == null || user == null || !user.getTipoUsuario().equals("participante")) {
+            redirectAttributes.addFlashAttribute("error", "Debes iniciar sesión como atleta para realizar esta acción.");
+            return "redirect:/login/participante";
+        }
+
+        if (participante.getClubCif() == null || participante.getClubCif().isEmpty()) {
+            redirectAttributes.addFlashAttribute("info", "Actualmente no estás asociado a ningún club para poder salir.");
+            return "redirect:/club/areaPersonalClub";
+        }
+
+        return "redirect:/club/areaPersonalClub?confirmSalirDni=" + participante.getDni();
     }
 }
 

@@ -187,6 +187,17 @@ public class CarreraController {
     }
 
 
+    @RequestMapping(value = "/delete/{cod}", method = RequestMethod.GET)
+    public String initiateDeleteConfirmation(@PathVariable String cod, RedirectAttributes redirectAttributes) {
+        Carrera carrera = carreraDao.getCarrera(cod);
+        if (carrera == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La carrera a eliminar no fue encontrada.");
+            return "redirect:/competicion/list";
+        }
+        return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion() + "?confirmDelete=" + cod;
+    }
+
+
     @RequestMapping("/porCompeticion/{codCompeticion}")
     public String listCarrerasPorCompeticion(
             @PathVariable String codCompeticion,
@@ -236,17 +247,6 @@ public class CarreraController {
         return "carrera/listByCompeticion";
     }
 
-
-    @RequestMapping(value = "/delete/{cod}", method = RequestMethod.GET)
-    public String initiateDeleteConfirmation(@PathVariable String cod, RedirectAttributes redirectAttributes) {
-        Carrera carrera = carreraDao.getCarrera(cod);
-        if (carrera == null) {
-            redirectAttributes.addFlashAttribute("mensajeError", "La carrera a eliminar no fue encontrada.");
-            return "redirect:/competicion/list";
-        }
-        return "redirect:/carrera/porCompeticion/" + carrera.getCodCompeticion() + "?confirmDelete=" + cod;
-    }
-
     @RequestMapping("/porCompeticionViewer/{codCompeticion}")
     public String listCarrerasPorCompeticionViewer(@PathVariable String codCompeticion,
                                                    @RequestParam String dniParticipante,
@@ -272,6 +272,8 @@ public class CarreraController {
     public String listCarrerasPorParticipante(@PathVariable String dni,
                                               @RequestParam(required = false) String orden,
                                               @RequestParam(required = false) String sexo,
+                                              @RequestParam(value = "confirmDesinscripcionCodCarrera", required = false) String confirmDesinscripcionCodCarrera,
+                                              @RequestParam(value = "confirmDesinscripcionDniParticipante", required = false) String confirmDesinscripcionDniParticipante,
                                               Model model) {
         List<Carrera> carreras = carreraDao.getCarrerasPorParticipante(dni);
 
@@ -291,6 +293,22 @@ public class CarreraController {
         model.addAttribute("carreras", carreras);
         model.addAttribute("orden", orden);
         model.addAttribute("sexo", sexo);
+
+        if (confirmDesinscripcionCodCarrera != null && !confirmDesinscripcionCodCarrera.isEmpty() &&
+                confirmDesinscripcionDniParticipante != null && !confirmDesinscripcionDniParticipante.isEmpty()) {
+
+            Inscripcion inscripcionToUnenroll = inscripcionDao.getInscripcionPorParticipanteYCarrera(confirmDesinscripcionDniParticipante, confirmDesinscripcionCodCarrera);
+            Carrera carreraToUnenroll = carreraDao.getCarrera(confirmDesinscripcionCodCarrera);
+
+            if (inscripcionToUnenroll != null && carreraToUnenroll != null) {
+                model.addAttribute("inscripcionToUnenroll", inscripcionToUnenroll);
+                model.addAttribute("carreraToUnenroll", carreraToUnenroll);
+                model.addAttribute("participanteToUnenrollDni", confirmDesinscripcionDniParticipante);
+                model.addAttribute("carreraToUnenrollNombre", carreraToUnenroll.getInicio());
+            } else {
+                model.addAttribute("mensajeError", "La inscripción o carrera a desinscribir no fue encontrada.");
+            }
+        }
 
         return "carrera/listByParticipante";
     }

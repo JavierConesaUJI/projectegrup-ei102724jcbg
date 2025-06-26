@@ -17,6 +17,7 @@ import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,6 +27,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 @Controller
@@ -98,18 +100,59 @@ public class InscripcionController {
         return "redirect:list";
     }
 
-    @RequestMapping(value="/delete/{cod}")
-    public String processDelete(@PathVariable String cod) {
-        inscripcionDao.deleteInscripcion(cod);
-        return "redirect:../list";
+    @PostMapping("/confirmDesinscripcion")
+    public String confirmDesinscripcion(@RequestParam("codCarreraToUnenroll") String codCarrera,
+                                        @RequestParam("dniParticipanteToUnenroll") String dniParticipante,
+                                        RedirectAttributes redirectAttributes) {
+
+        Inscripcion inscripcion = inscripcionDao.getInscripcionPorParticipanteYCarrera(dniParticipante, codCarrera);
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "No se encontró la inscripción para desinscribir.");
+            return "redirect:/carrera/porParticipante/" + dniParticipante;
+        }
+
+        String nombreCarrera = "desconocida";
+        try {
+            Carrera carrera = carreraDao.getCarrera(codCarrera);
+            if (carrera != null) {
+                nombreCarrera = carrera.getInicio();
+            }
+
+            inscripcionDao.deleteByCarreraAndParticipante(codCarrera, dniParticipante);
+            redirectAttributes.addFlashAttribute("mensajeExito", "Te has desinscrito de la carrera '" + nombreCarrera + "' correctamente.");
+
+        } catch (DataIntegrityViolationException e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se pudo completar la desinscripción de '" + nombreCarrera +
+                            "'. Hay datos asociados que impiden el borrado.");
+        } catch (Exception e) {
+            logger.error("Error al desinscribir participante {} de carrera {}: {}", dniParticipante, codCarrera, e.getMessage(), e);
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "Ocurrió un error inesperado al intentar desinscribirte de la carrera '" + nombreCarrera + "'.");
+        }
+
+        return "redirect:/carrera/porParticipante/" + dniParticipante;
     }
 
-    @RequestMapping(value="/delete/{codCarrera}/{dniParticipante}", method = RequestMethod.GET)
-    public String borrarInscripcion(@PathVariable String codCarrera,
-                                    @PathVariable String dniParticipante) {
+    @GetMapping("/delete/{codCarrera}/{dniParticipante}")
+    public String initiateDesinscripcionConfirmation(@PathVariable String codCarrera,
+                                                     @PathVariable String dniParticipante,
+                                                     RedirectAttributes redirectAttributes) {
+        Inscripcion inscripcion = inscripcionDao.getInscripcionPorParticipanteYCarrera(dniParticipante, codCarrera);
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La inscripción a desinscribir no fue encontrada.");
+            return "redirect:/carrera/porParticipante/" + dniParticipante;
+        }
 
-        inscripcionDao.deleteByCarreraAndParticipante(codCarrera, dniParticipante);
-        return "redirect:/carrera/porParticipante/"+dniParticipante;
+        Carrera carrera = carreraDao.getCarrera(codCarrera);
+        if (carrera == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "La carrera asociada a la inscripción no fue encontrada.");
+            return "redirect:/carrera/porParticipante/" + dniParticipante;
+        }
+
+        return "redirect:/carrera/porParticipante/" + dniParticipante +
+                "?confirmDesinscripcionCodCarrera=" + codCarrera +
+                "&confirmDesinscripcionDniParticipante=" + dniParticipante;
     }
 
 
@@ -252,6 +295,9 @@ public class InscripcionController {
         PdfWriter.getInstance(document, baos);
         document.open();
 
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+
         try {
             Image logo = Image.getInstance("src/main/resources/static/img/logo.png");
             logo.scaleToFit(250, 150);
@@ -275,8 +321,8 @@ public class InscripcionController {
         Font contentFont = new Font(Font.FontFamily.HELVETICA, 12, Font.NORMAL);
 
         document.add(new Paragraph("Nombre de la competición: " + competicion.getNombre(), contentFont));
-        document.add(new Paragraph("Fecha de inicio: " + competicion.getFechaInicio(), contentFont));
-        document.add(new Paragraph("Fecha de fin: " + competicion.getFechaFin(), contentFont));
+        document.add(new Paragraph("Fecha de inicio: " + competicion.getFechaInicio().format(dateFormatter), contentFont));
+        document.add(new Paragraph("Fecha de fin: " + competicion.getFechaFin().format(dateFormatter), contentFont));
 
         document.add(Chunk.NEWLINE);
 
@@ -289,7 +335,7 @@ public class InscripcionController {
         document.add(new Paragraph("Nombre del participante: " + participante.getNombre(), contentFont));
         document.add(new Paragraph("DNI del participante: " + dni, contentFont));
         document.add(new Paragraph("Dorsal asignado: " + dorsal, contentFont));
-        document.add(new Paragraph("Fecha de emisión: " + java.time.LocalDate.now(), contentFont));
+        document.add(new Paragraph("Fecha de emisión: " + java.time.LocalDate.now().format(dateFormatter), contentFont));
 
         document.add(Chunk.NEWLINE);
         document.add(Chunk.NEWLINE);

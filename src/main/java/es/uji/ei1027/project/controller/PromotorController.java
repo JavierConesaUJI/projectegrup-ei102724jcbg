@@ -86,7 +86,9 @@ public class PromotorController {
     @RequestMapping(value="/update", method = RequestMethod.POST)
     public String processUpdateSubmit(
             @ModelAttribute("promotor") Promotor promotor,
-            BindingResult bindingResult) {
+            BindingResult bindingResult,
+            HttpSession session) {
+
         PromotorValidator promotorValidator = new PromotorValidator();
         promotorValidator.validate(promotor, bindingResult);
         if (bindingResult.hasErrors()){
@@ -94,6 +96,8 @@ public class PromotorController {
         }
         try {
             promotorDao.updatePromotor(promotor);
+            session.setAttribute("promotor", promotor);
+
             return "redirect:areaPersonal";
         }catch (DuplicateKeyException e){
             bindingResult.rejectValue("dni", "duplicado", "Este DNI ya está registrado como promotor.");

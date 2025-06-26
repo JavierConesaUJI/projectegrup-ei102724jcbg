@@ -99,8 +99,8 @@
       <tr th:each="competicion : ${competicion}">
         <td th:text="${competicion.nombre}"></td>
         <td th:text="${competicion.localizacion}"></td>
-        <td th:text="${competicion.fechaInicio}"></td>
-        <td th:text="${competicion.fechaFin}"></td>
+        <td th:text="${#temporals.format(competicion.fechaInicio, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#temporals.format(competicion.fechaFin, 'dd/MM/yyyy')}"></td>
         <td th:text="${competicion.tasaDeRegistro}"></td>
         <td><a class="btn btn-warning" th:href="@{/competicion/update/{cod}(cod=${competicion.cod})}">Editar</a></td>
         <td><a class="btn btn-danger" th:href="@{/competicion/delete/{cod}(cod=${competicion.cod})}" >Borrar</a></td>

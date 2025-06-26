@@ -35,10 +35,6 @@
   <div class="competiciones">
     <h2>Modifica participante</h2>
 
-    <div class="alert alert-warning" role="alert">
-      ⚠️ Los cambios no serán visibles hasta volver a iniciar sesión.
-    </div>
-
     <form action="#" th:action="@{/participante/update}" th:object="${participante}" method="post">
       <table class="table">
         <tr>
@@ -72,7 +68,8 @@
         </tr>
         <tr>
           <td><label>Fecha de nacimiento</label></td>
-          <td><input type="date" th:field="*{fechaNacimiento}" required/></td>
+          <td><input type="date" name="fechaNacimiento"
+                     th:value="${participante.fechaNacimiento != null ? #temporals.format(participante.fechaNacimiento, 'yyyy-MM-dd') : ''}" required></td>
           <td th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}" class="error"></td>
 
         </tr>
@@ -87,7 +84,6 @@
           <td>
             <select th:field="*{metodoDePago}" class="form-control" required>
               <option value="Bizum">Bizum</option>
-              <option value="Efectivo">Efectivo</option>
               <option value="Tarjeta">Tarjeta</option>
               <option value="Paypal">Paypal</option>
             </select>
@@ -95,6 +91,12 @@
           <td th:if="${#fields.hasErrors('metodoDePago')}" th:errors="*{metodoDePago}" class="error"></td>
 
         </tr>
+        <tr>
+          <td colspan="2">
+            <input type="hidden" th:field="*{clubCif}"/>
+          </td>
+        </tr>
+
         <tr>
           <td><input type="submit" value="Modificar datos" class="btn btn-success" /></td>
         </tr>

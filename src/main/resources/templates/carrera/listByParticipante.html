@@ -6,7 +6,6 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="/img/montanas.png">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -38,6 +37,38 @@
     <h2 class="mb-4">Carreras en las que estás inscrito:</h2>
 
     <p><strong>DNI del participante:</strong> <span th:text="${codParticipante}"></span></p>
+
+    <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeExito}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${mensajeError}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div th:if="${info}" class="alert alert-info alert-dismissible fade show mt-3" role="alert">
+      <span th:text="${info}"></span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div th:if="${inscripcionToUnenroll}" class="alert alert-warning mt-3" role="alert">
+      <h4 class="alert-heading">Confirmar Desinscripción de Carrera</h4>
+      <p>¿Estás seguro de que quieres desinscribirte de la carrera **<span th:text="${carreraToUnenrollNombre}"></span>**?</p>
+      <p class="mb-0">Esta acción eliminará tu inscripción a esta carrera.</p>
+      <hr>
+      <form th:action="@{/inscripcion/confirmDesinscripcion}" method="post" class="d-inline-block">
+        <input type="hidden" name="codCarreraToUnenroll" th:value="${inscripcionToUnenroll.codCarrera}" />
+        <input type="hidden" name="dniParticipanteToUnenroll" th:value="${inscripcionToUnenroll.dniParticipante}" />
+        <button type="submit" class="btn btn-danger mr-2">Sí, Desinscribirme</button>
+      </form>
+      <a th:href="@{/carrera/porParticipante/{dni}(dni=${codParticipante})}" class="btn btn-secondary">No, Cancelar</a>
+    </div>
 
     <!-- Filtros de ordenación y por sexo -->
     <form method="get" class="form-inline mb-4" th:action="@{'/carrera/porParticipante/' + ${codParticipante}}">
@@ -88,8 +119,7 @@
         <td th:text="${carrera.precio}"></td>
         <td>
           <a class="btn btn-danger btn-sm"
-             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}"
-             onclick="return confirm('¿Está seguro de que quiere eliminar esta asignación?')">
+             th:href="@{'/inscripcion/delete/' + ${carrera.cod} + '/' + ${codParticipante}}">
             Desinscribirse
           </a>
         </td>

@@ -6,22 +6,18 @@ import es.uji.ei1027.project.model.Club;
 import es.uji.ei1027.project.model.UserDetails;
 import es.uji.ei1027.project.validator.ParticipanteValidator;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.Errors;
-import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
 import es.uji.ei1027.project.model.Participante;
 import es.uji.ei1027.project.dao.ParticipanteDao;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-import java.time.LocalDate;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 
 @Controller
@@ -30,6 +26,9 @@ public class ParticipanteController {
     private ParticipanteDao participanteDao;
     private UsuarioDao usuarioDao;
     private ClubDao clubDao;
+
+    private static final Logger LOG = LoggerFactory.getLogger(ParticipanteController.class);
+
 
     @Autowired
     public void setParticipanteDao(ParticipanteDao participanteDao) {
@@ -98,7 +97,14 @@ public class ParticipanteController {
     @PostMapping(value="/update")
     public String processUpdateSubmit(
             @ModelAttribute("participante") Participante participante,
-            BindingResult bindingResult, Model model) {
+            BindingResult bindingResult, Model model,
+            HttpSession session) {
+
+        if (participante.getClubCif() != null && participante.getClubCif().isEmpty()) {
+            participante.setClubCif(null);
+            LOG.info("ClubCif ajustado a null porque era una cadena vacía.");
+        }
+
         ParticipanteValidator validator = new ParticipanteValidator();
         validator.validate(participante, bindingResult);
         if (bindingResult.hasErrors()){
@@ -106,7 +112,9 @@ public class ParticipanteController {
             return "participante/update";
         }
         participanteDao.updateParticipante(participante);
-        return "participante/areaPersonalAtleta";
+        session.setAttribute("participante", participante);
+
+        return "redirect:/participante/areaPersonalAtleta";
     }
 
     @RequestMapping(value="/delete/{dni}")
@@ -137,10 +145,10 @@ public class ParticipanteController {
 
     @PostMapping("/guardar")
     public String guardarParticipante(@ModelAttribute Participante participante) {
-        if (participante.getClubCif() == null || participante.getClubCif().isEmpty()) {
-            participante.setClubCif("");
+        if (participante.getClubCif() != null || participante.getClubCif().isEmpty()) {
+            participante.setClubCif(null);
         }
-        participanteDao.updateParticipante(participante); // o insert
+        participanteDao.updateParticipante(participante);
         return "redirect:/participante/index";
     }
 
@@ -152,6 +160,10 @@ public class ParticipanteController {
         if (participante != null) {
             model.addAttribute("participante", participante);
 
+            if (participante.getClubCif() != null) {
+                Club club = clubDao.getClub(participante.getClubCif());
+                model.addAttribute("clubNombre", club.getNombre());
+            }
 
             return "participante/areaPersonalAtleta";
         } else {

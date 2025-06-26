@@ -71,7 +71,6 @@ public class LoginController {
         String nextUrl = (String) session.getAttribute("nextUrl");
         if (nextUrl != null) {
             session.removeAttribute("nextUrl");
-            // Cargar y setear promotor/participante en sesión antes de redirigir
             String promotorDni = loggedUser.getUsername();
             Promotor promotor = promotorDao.getPromotor(promotorDni);
             if (promotor != null) {

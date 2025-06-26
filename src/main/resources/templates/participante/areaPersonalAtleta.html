@@ -51,7 +51,7 @@
         </tr>
         <tr>
           <th>Fecha de nacimiento</th>
-          <td><span th:text="${session.participante.fechaNacimiento}"></span></td>
+          <td><span th:text="${#temporals.format(session.participante.fechaNacimiento, 'dd/MM/yyyy')}" ></span></td>
         </tr>
         <tr>
           <th>Sexo</th>
@@ -67,7 +67,7 @@
         </tr>
         <tr>
           <th>Club</th>
-          <td><span th:text="${club != null ? club.nombre : 'Sin club asignado'}"></span></td>
+          <td><span th:text="${participante.clubCif != null ? clubNombre : 'Sin club asignado'}"></span></td>
         </tr>
         <tr>
           <th></th>
