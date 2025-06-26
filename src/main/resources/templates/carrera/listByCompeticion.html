@@ -51,7 +51,8 @@
 
         <div th:if="${carreraToDelete}" class="alert alert-warning mt-3" role="alert">
             <h4 class="alert-heading">Confirmar Eliminación de Carrera</h4>
-            <p>¿Estás seguro de que quieres eliminar la carrera: <span th:text="${carreraToDelete.distancia} + 'km, ' + ${carreraToDelete.inicio}"></span>?</p>
+            <p>¿Estás seguro de que quieres eliminar la carrera:
+                <span th:text="${carreraToDelete.distancia} + 'km, ' + ${carreraToDelete.inicio}"></span>?</p>
             <p class="mb-0">Esta acción es irreversible.</p>
             <hr>
             <form th:action="@{/carrera/confirmDelete}" method="post" class="d-inline-block">
@@ -67,11 +68,6 @@
               class="form-inline mb-3 flex-wrap">
 
             <div class="form-group mr-3 mb-2">
-                <label for="nombre" class="mr-2">Nombre:</label>
-                <input type="text" name="nombre" id="nombre" class="form-control" th:value="${filtroNombre}">
-            </div>
-
-            <div class="form-group mr-3 mb-2">
                 <label for="sexo" class="mr-2">Sexo:</label>
                 <select name="sexo" id="sexo" class="form-control">
                     <option value="">Todos</option>
@@ -85,11 +81,12 @@
                 <label for="categoria" class="mr-2">Categoría:</label>
                 <select name="categoria" id="categoria" class="form-control">
                     <option value="">Todas</option>
-                    <option value="Sub 18" th:selected="${categoria == 'Sub 18'}">Sub 18 (0-17)</option>
-                    <option value="Junior" th:selected="${categoria == 'Junior'}">Junior (18-22)</option>
-                    <option value="Senior" th:selected="${categoria == 'Senior'}">Senior (23-39)</option>
-                    <option value="Veterano A" th:selected="${categoria == 'Veterano A'}">Veterano A (40-49)</option>
-                    <option value="Veterano B" th:selected="${categoria == 'Veterano B'}">Veterano B (50+)</option>
+                    <<option value="SUB18" th:selected="${categoria == 'SUB18'}">Sub 18 (0-17)</option>
+                    <option value="JUNIOR" th:selected="${categoria == 'JUNIOR'}">Junior (18-22)</option>
+                    <option value="SENIOR" th:selected="${categoria == 'SENIOR'}">Senior (23-39)</option>
+                    <option value="VET_A" th:selected="${categoria == 'VET_A'}">Veterano A (40-49)</option>
+                    <option value="VET_B" th:selected="${categoria == 'VET_B'}">Veterano B (50+)</option>
+
                 </select>
             </div>
 
@@ -118,6 +115,7 @@
                 <th>Editar</th>
                 <th>Borrar</th>
                 <th>Puntos de Control</th>
+                <th>Resultados</th>
             </tr>
             </thead>
             <tbody>
@@ -129,24 +127,24 @@
                 <td th:text="${carrera.categoriaSexo}"></td>
                 <td th:text="${carrera.getCategoriasEdadString}"></td>
                 <td th:text="${carrera.precio}"></td>
-                <td><a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a></td>
                 <td>
-                    <a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a> </td>
+                    <a class="btn btn-warning" th:href="@{/carrera/update/{cod}(cod=${carrera.cod})}">Editar</a>
+                </td>
+                <td>
+                    <a class="btn btn-danger" th:href="@{/carrera/delete/{cod}(cod=${carrera.cod})}">Borrar</a>
+                </td>
                 <td>
                     <a class="btn btn-primary"
                        th:href="@{/puntoControl/porCarrera/{cod}(cod=${carrera.cod}, codCompeticion=${codCompeticion})}">
                         Ver Puntos de Control
                     </a>
                 </td>
-
                 <td>
                     <a class="btn btn-info"
                        th:href="@{/carrera/{cod}/clasificacion(cod=${carrera.cod})}">
                         Ver Resultados
                     </a>
                 </td>
-
-
             </tr>
             </tbody>
         </table>

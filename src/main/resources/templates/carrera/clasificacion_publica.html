@@ -35,9 +35,11 @@
     <div class="competiciones container mt-4">
         <h1>Clasificación Final: <span th:text="${carrera.inicio}"></span></h1>
 
-        <form method="get" class="form-row my-3" th:action="@{/carrera/{cod}/clasificacion-publica(cod=${carrera.cod})}">
+        <form method="get" class="form-row my-3"
+              th:action="@{/carrera/{cod}/clasificacion_publica(cod=${carrera.cod})}">
             <div class="col-md-4">
-                <input class="form-control" type="text" name="nombre" placeholder="Buscar por participante..." th:value="${nombre}" />
+                <input class="form-control" type="text" name="nombre"
+                       placeholder="Buscar por participante..." th:value="${nombre}" />
             </div>
             <div class="col-md-4">
                 <select name="orden" class="form-control">
@@ -46,7 +48,7 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <button type="submit" class="btn btn-primary btn-block">Filtrar</button>
+                <button type="submit" class="btn btn-primary btn-block">Buscar</button>
             </div>
         </form>
 
@@ -69,14 +71,17 @@
                        th:href="@{/registroTiempo/detalle-publico/{dni}(dni=${insc.dniParticipante}, codCarrera=${carrera.cod})}">
                         Ver Tiempos
                     </a>
-                </td>            </tr>
+                </td>
+            </tr>
             <tr th:if="${#lists.isEmpty(clasificacion)}">
-                <td colspan="3" class="text-center text-muted">Aún no hay resultados finales para esta carrera.</td>
+                <td colspan="4" class="text-center text-muted">Aún no hay resultados finales para esta carrera.</td>
             </tr>
             </tbody>
         </table>
 
-        <a class="btn btn-info mt-3" th:href="@{/carrera/viewersList/{cod}(cod=${carrera.codCompeticion})}">Volver a Carreras</a>
+        <a class="btn btn-info mt-3" th:href="@{/carrera/viewersList/{cod}(cod=${carrera.codCompeticion})}">
+            Volver a Carreras
+        </a>
     </div>
 </section>
 </body>

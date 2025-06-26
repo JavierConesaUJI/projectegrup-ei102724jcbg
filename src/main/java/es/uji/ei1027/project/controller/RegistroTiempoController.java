@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.*;
 
@@ -140,25 +141,70 @@ public class RegistroTiempoController {
     }
 
     @GetMapping("/delete/{cod}")
-    public String processDelete(@PathVariable String cod,
-                                @RequestParam("codCarrera") String codCarrera,
-                                @RequestParam("codCompeticion") String codCompeticion) {
+    public String initiateDeleteTiempoConfirmation(
+            @PathVariable String cod,
+            @RequestParam("codCarrera") String codCarrera,
+            @RequestParam("codCompeticion") String codCompeticion,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
         RegistroTiempo registroABorrar = registroTiempoDao.getRegistroTiempo(cod);
-        if (registroABorrar == null) return "redirect:/";
+        if (registroABorrar == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "El tiempo de paso a borrar no fue encontrado.");
+            Inscripcion inscripcion = inscripcionDao.getInscripcion(registroABorrar != null ? registroABorrar.getCodInscripcion() : null);
+            String dniParticipante = (inscripcion != null) ? inscripcion.getDniParticipante() : "";
+            return "redirect:/registroTiempo/porParticipante/" + dniParticipante
+                    + "?codCarrera=" + codCarrera
+                    + "&codCompeticion=" + codCompeticion;
+        }
 
         Inscripcion inscripcion = inscripcionDao.getInscripcion(registroABorrar.getCodInscripcion());
-        if (inscripcion == null) return "redirect:/";
+        if (inscripcion == null) {
+            redirectAttributes.addFlashAttribute("mensajeError", "No se encontró la inscripción asociada al tiempo de paso.");
+            String dniParticipante = (inscripcion != null) ? inscripcion.getDniParticipante() : "";
+            return "redirect:/registroTiempo/porParticipante/" + dniParticipante
+                    + "?codCarrera=" + codCarrera
+                    + "&codCompeticion=" + codCompeticion;
+        }
 
-        String dniParticipante = inscripcion.getDniParticipante();
+        PuntoControl puntoControl = puntoControlDao.getPuntoControl(registroABorrar.getCodPuntoControl());
+        String nombrePuntoControl = (puntoControl != null) ? puntoControl.getLocalizacion() : "Desconocido";
+        Participante participante = participanteDao.getParticipante(inscripcion.getDniParticipante());
+        String nombreParticipante = (participante != null) ? participante.getNombre() + " " + participante.getApellido() : "Desconocido";
 
-        registroTiempoDao.deleteRegistroTiempo(cod);
+        model.addAttribute("registroTiempoToDelete", registroABorrar);
+        model.addAttribute("nombrePuntoControlToDelete", nombrePuntoControl);
+        model.addAttribute("nombreParticipanteToDelete", nombreParticipante);
+        model.addAttribute("codCarrera", codCarrera);
+        model.addAttribute("codCompeticion", codCompeticion);
+        model.addAttribute("dniParticipante", inscripcion.getDniParticipante()); // Para la redirección
+
+        listTiemposPorParticipante(inscripcion.getDniParticipante(), codCarrera, codCompeticion, model);
+
+        return "registroTiempo/detallePorParticipante";
+    }
+
+    @PostMapping("/confirmDeleteTiempoPaso")
+    public String processConfirmedDeleteTiempoPaso(
+            @RequestParam("codRegistroTiempo") String codRegistroTiempo,
+            @RequestParam("codCarrera") String codCarrera,
+            @RequestParam("codCompeticion") String codCompeticion,
+            @RequestParam("dniParticipante") String dniParticipante,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            registroTiempoDao.deleteRegistroTiempo(codRegistroTiempo);
+            redirectAttributes.addFlashAttribute("mensajeExito", "¡Tiempo de paso eliminado correctamente!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError",
+                    "No se pudo eliminar el tiempo de paso debido a restricciones de datos.");
+
+        }
 
         return "redirect:/registroTiempo/porParticipante/" + dniParticipante
                 + "?codCarrera=" + codCarrera
                 + "&codCompeticion=" + codCompeticion;
     }
-
 
     @GetMapping("/porCarrera/{codCarrera}")
     public String listByCarrera(
