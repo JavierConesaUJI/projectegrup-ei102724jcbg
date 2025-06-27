@@ -247,25 +247,6 @@ public class CarreraController {
         return "carrera/listByCompeticion";
     }
 
-    @RequestMapping("/porCompeticionViewer/{codCompeticion}")
-    public String listCarrerasPorCompeticionViewer(@PathVariable String codCompeticion,
-                                                   @RequestParam String dniParticipante,
-                                                   @RequestParam(required = false) String orden,
-                                                   Model model) {
-        List<Carrera> carreras = carreraDao.getCarrerasPorCompeticion(codCompeticion);
-
-        if ("asc".equalsIgnoreCase(orden)) {
-            carreras.sort(Comparator.comparing(Carrera::getDistancia));
-        } else if ("desc".equalsIgnoreCase(orden)) {
-            carreras.sort(Comparator.comparing(Carrera::getDistancia).reversed());
-        }
-
-        model.addAttribute("carreras", carreras);
-        model.addAttribute("codCompeticion", codCompeticion);
-        model.addAttribute("dniParticipante", dniParticipante);
-
-        return "carrera/listByCompeticionViewer";
-    }
 
 
     @RequestMapping("/porParticipante/{dni}")
