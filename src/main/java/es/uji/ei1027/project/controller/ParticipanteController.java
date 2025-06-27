@@ -74,6 +74,12 @@ public class ParticipanteController {
             user.setTipoUsuario("participante");
             usuarioDao.addUser(user);
 
+            if (participante.getClubCif() != null && participante.getClubCif().isEmpty()) {
+                participante.setClubCif(null);
+                LOG.info("ClubCif ajustado a null porque era una cadena vacía.");
+            }
+
+
             participanteDao.addParticipante(participante);
 
             session.setAttribute("user", user);

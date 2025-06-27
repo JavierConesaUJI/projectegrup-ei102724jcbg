@@ -13,6 +13,23 @@
   <div class="competiciones container mt-4">
     <h1>Resultados de la carrera <span th:text="${carrera.inicio}"></span></h1>
 
+    <form method="get" class="form-row my-3"
+          th:action="@{/carrera/{cod}/clasificacion_publica(cod=${carrera.cod})}">
+      <div class="col-md-4">
+        <input class="form-control" type="text" name="nombre"
+               placeholder="Buscar por punto de control..." th:value="${nombre}" />
+      </div>
+      <div class="col-md-4">
+        <select name="orden" class="form-control">
+          <option value="asc" th:selected="${orden == 'asc'}">Menor a mayor tiempo</option>
+          <option value="desc" th:selected="${orden == 'desc'}">Mayor a menor tiempo</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary btn-block">Buscar</button>
+      </div>
+    </form>
+
     <table class="table table-striped mt-4">
       <thead>
       <tr>

@@ -41,7 +41,7 @@
             <table class="table">
                 <tr>
                     <td><label>Dni</label></td>
-                    <td><input type="text" th:field="*{dni}" required/></td>
+                    <td><input type="text" th:field="*{dni}" readonly/></td>
                     <td th:if="${#fields.hasErrors('dni')}" th:errors="*{dni}" class="error"></td>
 
                 </tr>
@@ -65,6 +65,13 @@
                     <td><input type="text" th:field="*{disponibilidad}" required/></td>
                     <td th:if="${#fields.hasErrors('disponibilidad')}" th:errors="*{disponibilidad}" class="error"></td>
                 </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="hidden" th:field="*{estado}" />
+                    </td>
+                </tr>
+
                 <tr>
                     <td colspan="2"><input type="submit" value="Modificar voluntario" class="btn btn-success"/></td>
                 </tr>

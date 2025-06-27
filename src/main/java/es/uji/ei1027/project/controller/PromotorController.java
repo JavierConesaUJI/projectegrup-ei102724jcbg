@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -47,6 +48,7 @@ public class PromotorController {
         return "promotor/add";
     }
 
+    @Transactional
     @RequestMapping(value="/add", method= RequestMethod.POST)
     public String processAddSubmit(@ModelAttribute("promotor") Promotor promotor,
                                    @RequestParam("password") String password,
@@ -64,9 +66,11 @@ public class PromotorController {
             user.setTipoUsuario("promotor");
             usuarioDao.addUser(user);
             promotorDao.addPromotor(promotor);
+
             session.setAttribute("user", user);
             session.setAttribute("promotor", promotor);
-            return "redirect:list";
+
+            return "redirect:index";
         }catch (DuplicateKeyException e){
             bindingResult.rejectValue("dni", "duplicado", "Este DNI ya está registrado como promotor.");
             return "promotor/add";
